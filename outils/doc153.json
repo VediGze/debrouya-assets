@@ -1,0 +1,81 @@
+{
+ "images": {
+  "01-hero": [
+   "Édition #153. Ton salaire s’arrête, ce revenu continue."
+  ],
+  "00-will-salut": [
+   "*Salut la famille ! 🔥*"
+  ],
+  "02-pilier": [
+   "Ton budget aujourd’hui (dessin d’une personne qui porte tout à bout de bras) :",
+   "→ crédit ou loyer, courses, voiture, assurances, factures…",
+   "Tout repose sur un seul pilier, toi."
+  ],
+  "03-ij": [
+   "Si tu es en arrêt maladie (salarié du privé) (dessin d’un calendrier de 8 jours) :",
+   "→ 3 jours sans rien ;",
+   "→ puis la moitié du salaire.",
+   "Au maximum 42,97 € brut par jour, avant le complément éventuel de ton employeur."
+  ],
+  "04-coups-durs": [
+   "Les autres coups durs (4 dessins) :",
+   "→ une fin de contrat ;",
+   "→ ton entreprise qui ferme ;",
+   "→ un proche à aider ;",
+   "→ la retraite, avec une pension plus basse."
+  ],
+  "06-will": [
+   "*Tu vois où je veux en venir ?*"
+  ],
+  "05-qui-paie": [
+   "Qui paie quoi ? Ton salaire dépend de toi, ton loyer dépend du logement.",
+   "→ Tu travailles, salaire oui, loyer oui.",
+   "→ Tu es en arrêt, ton salaire baisse, le loyer oui.",
+   "→ Tu es à la retraite, ton salaire s’arrête, le loyer oui.",
+   "Le loyer du mois est dû, quoi qu’il t’arrive."
+  ],
+  "09-will-methode": [
+   "*On construit ta deuxième jambe ?*"
+  ],
+  "10-colonnes": [
+   "Ton mois sans salaire (deux colonnes à remplir) :",
+   "→ ce qui sort chaque mois, crédit ou loyer, courses, voiture, assurances, abonnements ;",
+   "→ ce qui rentre sans que tu travailles."
+  ],
+  "11-matelas": [
+   "→ 1. D’abord le matelas, il protège ta vie.",
+   "→ 2. Ensuite le bien, il construit ton avenir."
+  ],
+  "12-test": [
+   "Avant chaque offre :",
+   "→ le loyer réaliste : …… €",
+   "→ − ta mensualité, assurance comprise : …… €",
+   "→ − tes charges et ta taxe foncière : …… €",
+   "→ = ce qui reste chaque mois : …… €",
+   "Négatif ? Renégocie, ou passe au bien suivant."
+  ],
+  "13-protections": [
+   "Tes trois protections :",
+   "→ une réserve pour le bien (un mois vide, une réparation) ;",
+   "→ une garantie contre les loyers impayés, comme Visale ;",
+   "→ ton assurance emprunteur, qui peut payer ton crédit."
+  ],
+  "14-collegues": [
+   "→ **Thierry** a acheté vite. Crédit et charges, 800 € pour 650 € de loyer. **− 150 € par mois.**",
+   "→ **Maryse** a négocié et chiffré. Crédit et charges, 600 € pour 650 € de loyer. **+ 50 € par mois.**"
+  ],
+  "15-exemple": [
+   "Thierry, pendant 3 mois d’arrêt :",
+   "→ les loyers encaissés : 1 950 €",
+   "→ − son crédit et ses charges : 2 400 €",
+   "→ = sortis de sa poche : **− 450 €**",
+   "Maryse, pendant 3 mois d’arrêt :",
+   "→ les loyers encaissés : 1 950 €",
+   "→ − son crédit et ses charges : 1 800 €",
+   "→ = qui lui restent : **+ 150 €**"
+  ],
+  "17-will-fin": [
+   "*C’était Will. Ciao ! 🔥*"
+  ]
+ }
+}
