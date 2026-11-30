@@ -126,6 +126,12 @@ A(f'<p style="margin:0 0 28px 0;text-align:center;">{social_btn("Instagram",LINK
 # ---------------- ARTICLE (depuis le fichier réécrit) ----------------
 import re as _re
 ALTS={
+"03-piege":"Si ta maison passe en premier. Un, tu achètes ta maison. Deux, son crédit prend presque tout ton plafond de 35 %. Trois, ton projet d’investir reste dans le tiroir.",
+"04-banque":"Comment la banque compte. Pour ta maison, toute la mensualité pèse sur ton plafond de 35 %. Pour ton logement loué, 70 % du loyer s’ajoute à tes revenus.",
+"10-choisir":"Ta maison, avec ton cœur, la vue, ton quartier, la place pour les enfants. Ton investissement, avec une calculette, là où vivent les locataires, près de l’emploi et des écoles.",
+"11-couvrir":"Ce que le loyer doit couvrir. Le crédit, les charges, la taxe foncière, l’assurance, et une marge pour les mois sans locataire.",
+"12-dossier":"Ce que ta banque voudra voir. Une copie de chaque quittance et tes relevés de compte, ton dossier pour le deuxième achat.",
+"12b-ptz":"Le prêt à taux zéro reste possible. Pour ce prêt, tu ne dois pas avoir été propriétaire de ta résidence principale depuis 2 ans. Ton logement loué, où vit ton locataire, ne compte pas pour cette condition.",
 "06-will":"Will te demande « Alors, ta maison, c’est pour quand ? »",
 "02-qui-paie":"Qui paie le crédit, chaque mois ? Pour ta maison, c’est ton salaire qui rembourse le crédit. Le logement que tu mets en location, c’est le loyer de ton locataire qui le rembourse.",
 "09-will-methode":"Will te dit « D’abord, le bien que le loyer paie entièrement. »",

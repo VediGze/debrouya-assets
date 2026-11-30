@@ -65,6 +65,40 @@
    "→ − charges, taxe foncière, assurance : 150 €",
    "→ = ce qui lui reste : + 50 €",
    "De quoi tenir les mois sans locataire."
+  ],
+  "03-piege": [
+   "Si ta maison passe en premier (bande dessinée en 3 cases) :",
+   "→ 1. une maison avec un panneau « VENDU », « Tu achètes ta maison. »",
+   "→ 2. une jauge de 35 % presque pleine, « Son crédit prend presque tout. »",
+   "→ 3. un tiroir avec un dossier « INVESTIR » et des toiles d’araignée, « Ton projet reste dans le tiroir. »"
+  ],
+  "04-banque": [
+   "Comment la banque compte :",
+   "→ une maison, « Ta maison », jauge « Ton plafond de 35 % » presque pleine, « Toute la mensualité pèse sur ton plafond. »",
+   "→ un immeuble et un locataire qui tend des pièces, « Ton logement loué », jauge à moitié, « 70 % du loyer s’ajoute à tes revenus. »"
+  ],
+  "10-choisir": [
+   "→ un cœur, une maison face à la mer avec un palmier, « Ta maison, avec ton cœur », « la vue, ton quartier, la place pour les enfants. »",
+   "→ une calculette, un immeuble, une école et un bus, « Ton investissement, avec une calculette », « là où vivent les locataires, près de l’emploi et des écoles. »"
+  ],
+  "11-couvrir": [
+   "Ce que le loyer doit couvrir : ton locataire tend un sac « LOYER », des flèches partent vers 5 cases cochées :",
+   "→ une banque, « Le crédit » ;",
+   "→ un immeuble, « Les charges » ;",
+   "→ une feuille « TAXE », « La taxe foncière » ;",
+   "→ un parapluie, « L’assurance » ;",
+   "→ un calendrier, « Une marge pour les mois sans locataire »."
+  ],
+  "12-dossier": [
+   "Ce que ta banque voudra voir :",
+   "→ une feuille « QUITTANCE » tamponnée « PAYÉ », « Une copie de chaque quittance » ;",
+   "→ une feuille « RELEVÉ » avec « + 800 € », « Tes relevés de compte » ;",
+   "→ une flèche vers une banque, « Ton dossier pour le deuxième achat »."
+  ],
+  "12b-ptz": [
+   "Le prêt à taux zéro reste possible (une clé « 0 % » entre les deux) :",
+   "→ une maison avec toi devant, « Ta résidence principale, là où tu vis », « Pour ce prêt, tu ne dois pas en avoir été propriétaire depuis 2 ans. »",
+   "→ un immeuble avec ton locataire, « Ton logement loué, c’est ton locataire qui y vit », « Il ne compte pas pour cette condition. »"
   ]
  }
 }

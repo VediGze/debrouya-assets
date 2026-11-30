@@ -36,5 +36,7 @@ out["14-exemple"]=calc_image([
   ("S’IL ACHÈTE D’ABORD SA MAISON",[("","Ses revenus nets du mois","2 800 €"),("×","35 %, son maximum","980 €"),("−","la mensualité de sa maison","950 €"),("=","reste pour un nouveau crédit","30 €")],GREY_L,INK,None),
   ("S’IL MET D’ABORD UN T3 EN LOCATION",[("","Ses revenus nets du mois","2 800 €"),("+","70 % du loyer de 800 €","560 €"),("×","35 % de 3 360 €, son maximum","1 176 €"),("−","la mensualité du T3","600 €"),("=","reste pour un nouveau crédit","576 €")],TEAL,WHITE,None)],MANGO_L)
 
+exec(open(os.path.join(HERE,"_scenes157.py"),encoding="utf-8").read())
+
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 exec(open(os.path.join(HERE,"_tail.py")).read())
