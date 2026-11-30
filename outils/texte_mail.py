@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """Texte exact du mail (dans l'ordre de lecture) en HTML pour un Google Doc que Steny corrige au mot près.
-Usage : python3 texte_mail.py NNN mail.html docNNN.json sortie.html
+Usage : python3 texte_mail.py NNN mail.html docNNN.json sortie.html "Objet"
 Le texte vient du HTML du mail lui-même (donc identique au PDF et au code LearnyBox) ;
 le texte écrit dans chaque image vient de docNNN.json (clé "images"), à défaut du texte alternatif."""
 import sys, json, re, html as H
 from bs4 import BeautifulSoup
 
 num, src, dj, out = sys.argv[1:5]
+OBJET = sys.argv[5] if len(sys.argv) > 5 else ""
 IMG = json.load(open(dj, encoding="utf-8")).get("images", {})
 soup = BeautifulSoup(open(src, encoding="utf-8").read(), "html.parser")
 BLOCK = {"p", "h1", "h2", "h3", "h4", "li", "td", "div"}
@@ -44,7 +45,8 @@ for it in items:
         merged.append(it)
 
 P = []
-P.append(f"<h1>{num} — Texte du mail à corriger</h1>")
+P.append(f"<h1>LE JOURNAL DÉBROUYA Newsletter #{num}</h1>")
+if OBJET: P.append(f"<h2>OBJET : {H.escape(OBJET)}</h2>")
 P.append("<p><i>Ce document reprend mot pour mot le texte du mail, du PDF et du code LearnyBox, dans l'ordre de lecture. "
          "Corrige directement ici, y compris le texte des images (encadrés orange). Dis-moi quand c'est fini : je reporte tout dans le mail, le PDF et le code LearnyBox.</i></p>")
 for kind, a, b in merged:
