@@ -1,7 +1,7 @@
 {
  "images": {
   "01-hero": [
-   "Édition #153. Ton salaire s’arrête, ce revenu continue."
+   "Édition #153. Le revenu qui continue même quand tu es malade."
   ],
   "00-will-salut": [
    "*Salut la famille ! 🔥*"
@@ -76,6 +76,16 @@
   ],
   "17-will-fin": [
    "*C’était Will. Ciao ! 🔥*"
+  ],
+  "01b-coach": [
+   "(Dessin sans texte : un investisseur, devant la maison qu’il a achetée, pose la main sur l’épaule d’un débutant, au pied d’un escalier.)"
+  ],
+  "01c-apports": [
+   "Ce qu’Outsider School t’apporte (4 dessins) :",
+   "→ les clients à accompagner ;",
+   "→ sa méthode et ses outils ;",
+   "→ de la formation continue ;",
+   "→ l’appui de l’équipe."
   ]
  }
 }

@@ -12,7 +12,7 @@ out["17-will-fin"]=will_panel(P["signature"],["C’était Will.","Ciao ! 🔥"],
 # 01 COUVERTURE
 ban=base64.b64encode(open(sys.argv[2],"rb").read()).decode()
 ico=case_creole(250,500,0.42,WALL,PEACH)+piece(340,446,16)+piece(372,470,14)+piece(352,500,15)
-out["01-hero"]=hero(ban,153,"Ton salaire s’arrête,","ce revenu continue.",ico)
+out["01-hero"]=hero(ban,153,"Le revenu qui continue","même quand tu es malade.",ico)
 
 def perso_bras_haut(x,y,s=1,shirt=MANGO):
     i=(f'<path d="M-24 -66 L-48 -150" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M-24 -66 L-48 -150" stroke="{SKIN}" stroke-width="8" stroke-linecap="round"/>'
@@ -118,6 +118,25 @@ out["14-collegues"]=svg(600,404,g,MANGO_L)
 out["15-exemple"]=calc_image([
   ("THIERRY, PENDANT 3 MOIS D’ARRÊT",[("","Les loyers encaissés","1 950 €"),("−","son crédit et ses charges","2 400 €"),("=","sortis de sa poche","− 450 €")],GREY_L,INK,None),
   ("MARYSE, PENDANT 3 MOIS D’ARRÊT",[("","Les loyers encaissés","1 950 €"),("−","son crédit et ses charges","1 800 €"),("=","qui lui restent","+ 150 €")],TEAL,WHITE,None)],MANGO_L)
+
+# 01b-01c MISSION DE COACH
+def coeur(x,y,s=1): return G(x,y,s,f'<path d="M0 0 C-30 -22 -40 -44 -22 -56 C-10 -64 0 -54 0 -46 C0 -54 10 -64 22 -56 C40 -44 30 -22 0 0 Z" fill="{MANGO}" stroke="{INK}" stroke-width="3"/>')
+g=soleil(520,62,22)
+g+=f'<rect x="0" y="232" width="600" height="28" fill="{PEACH}"/>'
+g+=case_creole(118,232,0.62)
+g+=perso(270,232,1.05,TEAL,bras="tend")
+g+=f'<path d="M346 232 h70 v-26 h60 v-26 h60 v-26 h64" fill="none" stroke="{MANGO_D}" stroke-width="6" stroke-linejoin="round"/>'
+g+=perso(352,232,0.86,MANGO,skin=SKIN_D)
+out["01b-coach"]=svg(600,260,g,MANGO_L)
+tiles=[(lambda cx,cy: perso(cx-52,cy,0.5,MANGO)+perso(cx,cy,0.58,PEACH,skin=SKIN_D)+perso(cx+52,cy,0.5,TEAL_M),["Les clients","à accompagner"]),
+       (lambda cx,cy: document(cx-34,cy,0.62,titre="MÉTHODE",lignes=4)+calculette(cx+46,cy,0.78),["Sa méthode","et ses outils"]),
+       (lambda cx,cy: ecole(cx,cy,0.74),["De la formation","continue"]),
+       (lambda cx,cy: perso(cx-34,cy,0.58,TEAL)+perso(cx+34,cy,0.58,MANGO,skin=SKIN_D)+coeur(cx,cy-92,0.5),["L’appui","de l’équipe"])]
+g=txt(300,46,"CE QU’OUTSIDER SCHOOL T’APPORTE",19,MANGO_D,800,ls=1)
+for k,(f,lab) in enumerate(tiles):
+    x=24+(k%2)*282; y=70+(k//2)*222
+    g+=f'<rect x="{x}" y="{y}" width="270" height="210" rx="16" fill="{WHITE}"/>'+f(x+135,y+124)+lignes(x+135,y+160,lab,23,INK,800,29)
+out["01c-apports"]=svg(600,516,g,MANGO_L)
 
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 dest=sys.argv[1]; os.makedirs(dest,exist_ok=True)

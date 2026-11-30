@@ -106,7 +106,14 @@ def bigbtn(label,href=LINK_COACH,mb=26):
             f'<a href="{href}" target="_blank" style="display:block;background:{ORANGE};border:2px solid {ORANGE};color:{INK};text-decoration:none;font-family:{FONT};font-size:18px;font-weight:bold;line-height:1.25;border-radius:32px;padding:16px 8px;text-align:center;">{label}</a></td></tr></table>')
 PRE="Si tu ne pouvais plus travailler pendant trois mois, qu’est-ce qui continuerait d’arriver sur ton compte ?"
 A('<div style="display:none;font-size:1px;line-height:1px;color:'+BG+';max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">'+PRE+"&zwnj;&nbsp;"*60+'</div>')
-A(png("01-hero","Le Journal Débrouya, édition #153. Ton salaire s’arrête, ce revenu continue.",mb=20))
+A(png("01-hero","Le Journal Débrouya, édition #153. Le revenu qui continue même quand tu es malade.",mb=20))
+A(kicker("Mission de coach · Outsider School",ORANGE)+h3("Tes loyers t’ont déjà aidé à traverser un coup dur ?"))
+A(P("Si tes biens t’ont aidé à tenir pendant une période difficile, et si ton patrimoine locatif atteint aujourd’hui au moins 500&nbsp;000&nbsp;€, ce que tu as appris en chemin peut aider d’autres investisseurs à se lancer.",mb=18,maxc=400))
+A(png("01b-coach","Dessin. Un investisseur, devant la maison qu’il a achetée, pose la main sur l’épaule d’un débutant, au pied d’un escalier.",mb=20))
+A(P(f"Avec {b('MentorExpert Outsider School')}, tu mets cette expérience au service de la communauté, que ton parcours ait commencé avec nous ou ailleurs. C’est une collaboration indépendante, dans laquelle Outsider School t’apporte quatre choses.",mb=18))
+A(png("01c-apports","Ce qu’Outsider School t’apporte. Les clients à accompagner, sa méthode et ses outils, de la formation continue, et l’appui de l’équipe.",mb=20))
+A(card(p("De ton côté, tu choisis un rythme qui colle à tes disponibilités. Sur la page, une vidéo te présente la mission, et tu peux réserver un entretien directement.",size=17,mb=16)+
+       bigbtn("Découvrir la mission de coach&nbsp;→",mb=0),bg=ORANGE_L,pad=22,mb=34))
 A(png("00-will-salut","Will te dit « Salut la famille ! »",mb=20))
 nb=b(NB) if NB else PH("[NB ABONNÉS]")
 A(P(f"Bienvenue aux {nb} nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Si tu en fais partie, on est très heureux de te compter parmi les membres de la communauté des Débrouya.",size=17,mb=14))
@@ -194,7 +201,7 @@ A(card(kicker("Tu veux être accompagné ?")+
        f'<p style="margin:0 0 14px 0;text-align:center;"><span style="display:inline-block;background:{ORANGE};color:{INK};border-radius:30px;padding:14px 30px;font-family:{FONT};font-size:22px;letter-spacing:2px;font-weight:bold;">MENTORAT</span></p>'+
        p("…et je te recontacterai pour en discuter. <em>Aucun engagement. Juste une conversation.</em>",size=15,color=MUTED,align="center",mb=0),bl=ORANGE,pad=22,mb=28))
 A(png("17-will-fin","C'était Will. Ciao !",mb=22))
-A(card(p(f"{b('P.S.')} Tes loyers t’ont déjà aidé à traverser un coup dur ? Si ton patrimoine locatif atteint au moins 500&nbsp;000&nbsp;€, cette expérience peut servir à d’autres investisseurs, en devenant coach chez MentorExpert Outsider School.",size=17,mb=16)+bigbtn("Découvrir la mission de coach&nbsp;→",mb=0),bg=ORANGE_L,pad=22,mb=26))
+A(card(p(f"{b('P.S.')} Si ton patrimoine locatif atteint au moins 500&nbsp;000&nbsp;€, la mission de coach présentée en haut de ce mail peut t’intéresser. Tu peux réserver un entretien directement sur la page.",size=17,mb=16)+bigbtn("Découvrir la mission de coach&nbsp;→",mb=0),bg=ORANGE_L,pad=22,mb=26))
 A(f'<div style="border-top:1px solid #E3DBCF;margin:0 0 16px 0;"></div>')
 A(P("Qu'as-tu pensé de cette édition ? Dis-le-nous en répondant à ce mail (on lit tout !).",size=14,color=MUTED,align="center"))
 
