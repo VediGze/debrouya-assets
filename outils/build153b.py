@@ -108,7 +108,7 @@ PRE="Si tu ne pouvais plus travailler pendant trois mois, qu’est-ce qui contin
 A('<div style="display:none;font-size:1px;line-height:1px;color:'+BG+';max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">'+PRE+"&zwnj;&nbsp;"*60+'</div>')
 A(png("01-hero","Le Journal Débrouya, édition #153. Le revenu qui continue même quand tu es malade.",mb=20))
 A(kicker("Mission de coach · Outsider School",ORANGE)+h3("Tes loyers t’ont déjà aidé à traverser un coup dur ?"))
-A(P("Si tes biens t’ont aidé à tenir pendant une période difficile, et si ton patrimoine locatif atteint aujourd’hui au moins 500&nbsp;000&nbsp;€, ce que tu as appris en chemin peut aider d’autres investisseurs à se lancer.",mb=18,maxc=400))
+A(P("Si tes biens t’ont permis de tenir pendant cette période, et si ton patrimoine locatif atteint aujourd’hui au moins 500&nbsp;000&nbsp;€, ce que tu as appris en chemin peut aider d’autres investisseurs à se lancer.",mb=18,maxc=400))
 A(png("01b-coach","Dessin. Un investisseur, devant la maison qu’il a achetée, pose la main sur l’épaule d’un débutant, au pied d’un escalier.",mb=20))
 A(P(f"Avec {b('MentorExpert Outsider School')}, tu mets cette expérience au service de la communauté, que ton parcours ait commencé avec nous ou ailleurs. C’est une collaboration indépendante, dans laquelle Outsider School t’apporte quatre choses.",mb=18))
 A(png("01c-apports","Ce qu’Outsider School t’apporte. Les clients à accompagner, sa méthode et ses outils, de la formation continue, et l’appui de l’équipe.",mb=20))
