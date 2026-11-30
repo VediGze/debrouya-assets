@@ -4,7 +4,7 @@ out={}
 P=json.loads(sys.argv[3]); ONLY=P.get("only")
 out["00-will-salut"]=will_panel(P["accueil"],["Salut","la famille ! 🎄"],h=330)
 out["06-will"]=will_panel(P["relance"],["« Alors,","ta maison,","c’est pour","quand ? »"])
-out["09-will-methode"]=will_panel(P["methode"],["D’abord,","le bien que","le loyer paie","en entier."])
+out["09-will-methode"]=will_panel(P["methode"],["D’abord,","le bien que","le loyer paie","entièrement."])
 out["17-will-fin"]=will_panel(P["signature"],["C’était Will.","Ciao, et","bon Nwèl ! 🎄"],h=330)
 
 def key(cx,cy,s=1,col=PEACH):
@@ -21,7 +21,7 @@ out["01-hero"]=hero(ban,157,"Le bien à acheter","avant ta maison.",house(250,46
 def ic2(cx,cy,k,h):
     if k==0: return house(cx,cy+6,0.42,MANGO,door=WHITE)
     return house(cx,cy+6,0.42,WHITE if h else TEAL,door=TEAL if h else WHITE)
-rows=[("Ta maison",["Chaque mois, c’est ton salaire","qui rembourse le crédit."]),
+rows=[("Pour ta maison",["C’est ton salaire","qui rembourse le crédit."]),
       ("Le logement que tu mets en location",["C’est le loyer de ton locataire","qui le rembourse."])]
 out["02-qui-paie"]=rowcards(rows,MANGO_L,icon_fn=ic2,accent=1,head="QUI PAIE LE CRÉDIT, CHAQUE MOIS ?")
 

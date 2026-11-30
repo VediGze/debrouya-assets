@@ -127,8 +127,8 @@ A(f'<p style="margin:0 0 28px 0;text-align:center;">{social_btn("Instagram",LINK
 import re as _re
 ALTS={
 "06-will":"Will te demande « Alors, ta maison, c’est pour quand ? »",
-"02-qui-paie":"Qui paie le crédit, chaque mois ? Ta maison, chaque mois, c’est ton salaire qui rembourse le crédit. Le logement que tu mets en location, c’est le loyer de ton locataire qui le rembourse.",
-"09-will-methode":"Will te dit « D’abord, le bien que le loyer paie en entier. »",
+"02-qui-paie":"Qui paie le crédit, chaque mois ? Pour ta maison, c’est ton salaire qui rembourse le crédit. Le logement que tu mets en location, c’est le loyer de ton locataire qui le rembourse.",
+"09-will-methode":"Will te dit « D’abord, le bien que le loyer paie entièrement. »",
 "07-calcul-max":"Ton maximum chez la banque. Tes revenus nets du mois, multipliés par 35 %, donnent ta mensualité maximale.",
 "08-calcul-ordres":"Si ta maison passe en premier, ta mensualité maximale moins la mensualité de ta maison donne ce qui reste pour la suite. Si la location passe en premier, tes revenus nets plus 70 % du loyer prévu, multipliés par 35 %, moins la mensualité du logement, donnent ce qui reste pour la suite.",
 "13-t3":"Le T3 de Johan, chaque mois. Le loyer de 800 €, moins le crédit de 600 €, moins 150 € de charges, taxe foncière et assurance, laisse 50 € de marge pour les mois sans locataire.",
