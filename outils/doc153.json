@@ -27,24 +27,10 @@
   "06-will": [
    "*Tu vois où je veux en venir ?*"
   ],
-  "05-qui-paie": [
-   "Qui paie quoi ? Ton salaire dépend de toi, ton loyer dépend du logement.",
-   "→ Tu travailles, salaire oui, loyer oui.",
-   "→ Tu es en arrêt, ton salaire baisse, le loyer oui.",
-   "→ Tu es à la retraite, ton salaire s’arrête, le loyer oui.",
-   "Le loyer du mois est dû, quoi qu’il t’arrive."
-  ],
-  "09-will-methode": [
-   "*On construit ta deuxième jambe ?*"
-  ],
   "10-colonnes": [
    "Ton mois sans salaire (deux colonnes à remplir) :",
    "→ ce qui sort chaque mois, crédit ou loyer, courses, voiture, assurances, abonnements ;",
    "→ ce qui rentre sans que tu travailles."
-  ],
-  "11-matelas": [
-   "→ 1. D’abord le matelas, il protège ta vie.",
-   "→ 2. Ensuite le bien, il construit ton avenir."
   ],
   "12-test": [
    "Avant chaque offre :",
@@ -81,7 +67,7 @@
    "(Dessin sans texte : un investisseur, devant la maison qu’il a achetée, pose la main sur l’épaule d’un débutant, au pied d’un escalier.)"
   ],
   "01c-apports": [
-   "Ce qu’Outsider School t’apporte (4 dessins) :",
+   "(4 dessins) :",
    "→ les clients à accompagner ;",
    "→ sa méthode et ses outils ;",
    "→ de la formation continue ;",

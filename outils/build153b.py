@@ -111,8 +111,8 @@ A(kicker("Mission de coach · Outsider School",ORANGE)+h3("Tes loyers t’ont d�
 A(P("Si tes biens t’ont permis de tenir pendant cette période, et si ton patrimoine locatif atteint aujourd’hui au moins 500&nbsp;000&nbsp;€, ce que tu as appris en chemin peut aider d’autres investisseurs à se lancer.",mb=18,maxc=400))
 A(png("01b-coach","Dessin. Un investisseur, devant la maison qu’il a achetée, pose la main sur l’épaule d’un débutant, au pied d’un escalier.",mb=20))
 A(P(f"Avec {b('MentorExpert Outsider School')}, tu mets cette expérience au service de la communauté, que ton parcours ait commencé avec nous ou ailleurs. C’est une collaboration indépendante, dans laquelle Outsider School t’apporte quatre choses.",mb=18))
-A(png("01c-apports","Ce qu’Outsider School t’apporte. Les clients à accompagner, sa méthode et ses outils, de la formation continue, et l’appui de l’équipe.",mb=20))
-A(card(p("De ton côté, tu choisis un rythme qui colle à tes disponibilités. Sur la page, une vidéo te présente la mission, et tu peux réserver un entretien directement.",size=17,mb=16)+
+A(png("01c-apports","Les clients à accompagner, sa méthode et ses outils, de la formation continue, et l’appui de l’équipe.",mb=20))
+A(card(p("De ton côté, tu choisis un rythme qui colle à tes disponibilités.",size=17,mb=12)+p("Donc si ça t’intéresse, clique sur le bouton ci-dessous pour réserver un entretien et voir la vidéo de présentation.",size=17,mb=16)+
        bigbtn("Découvrir la mission de coach&nbsp;→",mb=0),bg=ORANGE_L,pad=22,mb=34))
 A(png("00-will-salut","Will te dit « Salut la famille ! »",mb=20))
 nb=b(NB) if NB else PH("[NB ABONNÉS]")

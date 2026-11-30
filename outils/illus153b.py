@@ -132,11 +132,11 @@ tiles=[(lambda cx,cy: perso(cx-52,cy,0.5,MANGO)+perso(cx,cy,0.58,PEACH,skin=SKIN
        (lambda cx,cy: document(cx-34,cy,0.62,titre="MÉTHODE",lignes=4)+calculette(cx+46,cy,0.78),["Sa méthode","et ses outils"]),
        (lambda cx,cy: ecole(cx,cy,0.74),["De la formation","continue"]),
        (lambda cx,cy: perso(cx-34,cy,0.58,TEAL)+perso(cx+34,cy,0.58,MANGO,skin=SKIN_D)+coeur(cx,cy-92,0.5),["L’appui","de l’équipe"])]
-g=txt(300,46,"CE QU’OUTSIDER SCHOOL T’APPORTE",19,MANGO_D,800,ls=1)
+g=""
 for k,(f,lab) in enumerate(tiles):
-    x=24+(k%2)*282; y=70+(k//2)*222
+    x=24+(k%2)*282; y=24+(k//2)*222
     g+=f'<rect x="{x}" y="{y}" width="270" height="210" rx="16" fill="{WHITE}"/>'+f(x+135,y+124)+lignes(x+135,y+160,lab,23,INK,800,29)
-out["01c-apports"]=svg(600,516,g,MANGO_L)
+out["01c-apports"]=svg(600,470,g,MANGO_L)
 
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 dest=sys.argv[1]; os.makedirs(dest,exist_ok=True)
