@@ -22,14 +22,49 @@
   "02-qui-paie": [
    "Qui paie le crédit, chaque mois ?",
    "→ **Ta maison**, chaque mois, c’est ton salaire qui rembourse le crédit.",
-   "→ **Le logement que tu mets en location**, le loyer de ton locataire en rembourse une bonne partie."
+   "→ **Le logement que tu mets en location**, c’est le loyer de ton locataire qui le rembourse."
   ],
   "09-will-methode": [
-   "*D’abord, le bien que le loyer aide à payer.*"
+   "*D’abord, le bien que le loyer paie en entier.*"
   ],
   "14-exemple": [
-   "→ S’il achète d’abord sa maison, **30 € par mois** restent pour un nouveau crédit, soit les 980 € acceptés moins les 950 € de sa maison.",
-   "→ S’il met d’abord un T2 en location, **539 € par mois** restent pour un nouveau crédit, soit les 1 139 € acceptés moins les 600 € du T2."
+   "S’il achète d’abord sa maison :",
+   "→ ses revenus nets du mois : 2 800 €",
+   "→ × 35 %, son maximum : 980 €",
+   "→ − la mensualité de sa maison : 950 €",
+   "→ = reste pour un nouveau crédit : **30 €**",
+   "S’il met d’abord un T3 en location :",
+   "→ ses revenus nets du mois : 2 800 €",
+   "→ + 70 % du loyer de 800 € : 560 €",
+   "→ × 35 % de 3 360 €, son maximum : 1 176 €",
+   "→ − la mensualité du T3 : 600 €",
+   "→ = reste pour un nouveau crédit : **576 €**"
+  ],
+  "07-calcul-max": [
+   "Ton maximum chez la banque :",
+   "→ tes revenus nets du mois : …… €",
+   "→ × la règle des 35 %",
+   "→ = ta mensualité maximale : …… €"
+  ],
+  "08-calcul-ordres": [
+   "Si ta maison passe en premier :",
+   "→ ta mensualité maximale : …… €",
+   "→ − la mensualité de ta maison : …… €",
+   "→ = ce qui reste pour la suite : …… €",
+   "Si la location passe en premier :",
+   "→ tes revenus nets du mois : …… €",
+   "→ + 70 % du loyer prévu : …… €",
+   "→ × la règle des 35 %",
+   "→ − la mensualité du logement : …… €",
+   "→ = ce qui reste pour la suite : …… €"
+  ],
+  "13-t3": [
+   "Le T3 de Johan, chaque mois :",
+   "→ le loyer qu’il touche : 800 €",
+   "→ − son crédit : 600 €",
+   "→ − charges, taxe foncière, assurance : 150 €",
+   "→ = ce qui lui reste : + 50 €",
+   "De quoi tenir les mois sans locataire."
   ]
  }
 }

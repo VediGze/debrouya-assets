@@ -121,9 +121,11 @@ import re as _re
 ALTS={
 "06-will":"Will s’exclame « Des travaux ? Je n’ai rien voté ! »",
 "02-regle":"Qui paie les travaux déjà votés ? En mars, l’assemblée vote des travaux sur le toit. Quelques mois plus tard, tu achètes l’appartement. L’année suivante, l’argent est demandé. C’est toi qui paies ta part, puisque c’est toi le propriétaire.",
+"03-milliemes":"Avec 30 millièmes, quand la copropriété dépense 1 000 €, tu paies 30 €.",
 "09-will-methode":"Will te dit « Une heure de lecture peut t’éviter la facture. »",
-"10-mots":"Les mots à repérer dans les procès-verbaux. Toiture, étanchéité, façade, ascenseur, mise aux normes, ravalement.",
-"14-exemple":"Sans lire les procès-verbaux, 126 000 €, les 120 000 € du prix, plus 6 000 € de travaux demandés après ta signature. En les lisant avant ton offre, 120 000 €, tu obtiens que le vendeur paie ces travaux, ou qu’il baisse son prix d’autant.",
+"10-mots":"Ces mots annoncent de gros travaux. Toiture, étanchéité, le toit à refaire ou à rendre étanche. Façade, ravalement, les murs extérieurs à remettre à neuf. Ascenseur, à réparer ou à remplacer. Mise aux normes, des travaux imposés par la loi.",
+"13-part":"Ta part des travaux du toit. 200 000 € de travaux votés en mars, multipliés par tes 30 millièmes, donnent 6 000 € réclamés par le syndic, soit 10 mois de ton loyer de 600 €.",
+"14-exemple":"Sans lire les procès-verbaux, 126 000 € au total, les 120 000 € du prix plus 6 000 € de travaux demandés après ta signature. En les lisant avant ton offre, 120 000 € au total, si tu obtiens que le vendeur paie ces travaux ou qu’il baisse son prix d’autant.",
 }
 def _md(t):
     t=_re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",t)

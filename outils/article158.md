@@ -11,7 +11,8 @@
 § Une facture pareille peut te tomber dessus parce qu’avec un appartement, tu n’achètes pas seulement tes murs.
 § Tu deviens aussi copropriétaire de tout le reste, comme le toit, la façade, les escaliers ou le parking. On appelle ça les **parties communes**.
 § Leurs dépenses sont partagées entre les propriétaires. Chacun paie selon sa part, qui est écrite dans le règlement de la copropriété.
-§ Cette part se compte en **tantièmes**, le plus souvent en millièmes. Avec 30&nbsp;millièmes, par exemple, tu paies 30 € sur chaque tranche de 1 000 € dépensés.
+§ Cette part se compte en **tantièmes**, le plus souvent en millièmes. Concrètement, ça donne ceci.
+[IMAGE 03-milliemes]
 § Quant aux dépenses elles-mêmes, elles se décident en assemblée générale, la réunion annuelle des copropriétaires.
 § Et pour les gros travaux, ce n’est pas celui qui a voté qui paie, mais **celui qui est propriétaire le jour où le syndic réclame l’argent**.
 [IMAGE 02-regle]
@@ -42,10 +43,11 @@
 ## L’exemple chiffré, pour que ce soit&nbsp;clair
 § Pour voir ce que ça change sur ta facture, reprenons ton T2, disons en Guadeloupe, affiché 120 000 €. Ton appartement représente 30&nbsp;millièmes de la résidence, et tu comptes le louer 600 € par mois.
 § *(C’est un exemple fictif aux chiffres ronds, pas des prix de marché.)*
-§ En mars dernier, l’assemblée générale a voté 200 000 € de travaux d’étanchéité du toit. Ils sont payables en deux fois l’année prochaine.
-§ Ta part, c’est 30&nbsp;millièmes de 200 000 €, soit 6 000 €. Et le syndic te la réclamera après ta signature.
+§ En mars dernier, l’assemblée générale a voté 200 000 € de travaux d’étanchéité du toit, payables en deux fois l’année prochaine. Et comme l’argent sera demandé après ta signature, c’est à toi que le syndic écrira.
+[IMAGE 13-part]
+§ Selon que tu as lu ou non les procès-verbaux avant de signer, ton appartement ne te coûte donc pas le même prix.
 [IMAGE 14-exemple]
-§ Ces 6 000 €, c’est l’équivalent de 10 mois de loyer à 600 €. Et pour les éviter, il suffit de lire les procès-verbaux avant de faire ton offre.
+§ Et pour éviter ces 6 000 €, il suffit de lire ces documents avant de faire ton offre.
 § Soyons honnêtes, tous les vendeurs n’accepteront pas de baisser leur prix. Mais au pire, tu sais exactement ce que tu achètes, et tu décides en connaissant la vraie facture.
 § L’agent te fait visiter l’appartement.
 !! Les procès-verbaux te font visiter&nbsp;l’immeuble.

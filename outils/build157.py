@@ -127,9 +127,12 @@ A(f'<p style="margin:0 0 28px 0;text-align:center;">{social_btn("Instagram",LINK
 import re as _re
 ALTS={
 "06-will":"Will te demande « Alors, ta maison, c’est pour quand ? »",
-"02-qui-paie":"Qui paie le crédit, chaque mois ? Ta maison, chaque mensualité sort de ton salaire. Ton logement en location, le loyer de ton locataire en paie une bonne partie.",
-"09-will-methode":"Will te dit « D’abord, le bien que le loyer aide à payer. »",
-"14-exemple":"S’il achète d’abord sa maison, 30 € par mois restent pour un nouveau crédit, sur les 980 € que la banque accepte. S’il achète d’abord le T2 à louer, 539 € par mois restent pour un nouveau crédit, sur les 1 139 € que la banque accepte.",
+"02-qui-paie":"Qui paie le crédit, chaque mois ? Ta maison, chaque mois, c’est ton salaire qui rembourse le crédit. Le logement que tu mets en location, c’est le loyer de ton locataire qui le rembourse.",
+"09-will-methode":"Will te dit « D’abord, le bien que le loyer paie en entier. »",
+"07-calcul-max":"Ton maximum chez la banque. Tes revenus nets du mois, multipliés par 35 %, donnent ta mensualité maximale.",
+"08-calcul-ordres":"Si ta maison passe en premier, ta mensualité maximale moins la mensualité de ta maison donne ce qui reste pour la suite. Si la location passe en premier, tes revenus nets plus 70 % du loyer prévu, multipliés par 35 %, moins la mensualité du logement, donnent ce qui reste pour la suite.",
+"13-t3":"Le T3 de Johan, chaque mois. Le loyer de 800 €, moins le crédit de 600 €, moins 150 € de charges, taxe foncière et assurance, laisse 50 € de marge pour les mois sans locataire.",
+"14-exemple":"S’il achète d’abord sa maison, 35 % de 2 800 € font 980 €, moins 950 € de mensualité, il reste 30 € pour un nouveau crédit. S’il met d’abord un T3 en location, 2 800 € plus 560 € (70 % du loyer de 800 €) font 3 360 €, dont 35 % font 1 176 €, moins 600 € de mensualité, il reste 576 € pour un nouveau crédit.",
 }
 def _md(t):
     t=_re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",t)

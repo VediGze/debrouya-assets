@@ -4,7 +4,7 @@ out={}
 P=json.loads(sys.argv[3]); ONLY=P.get("only")
 out["00-will-salut"]=will_panel(P["accueil"],["Salut","la famille ! 🎄"],h=330)
 out["06-will"]=will_panel(P["relance"],["« Alors,","ta maison,","c’est pour","quand ? »"])
-out["09-will-methode"]=will_panel(P["methode"],["D’abord,","le bien que","le loyer aide","à payer."])
+out["09-will-methode"]=will_panel(P["methode"],["D’abord,","le bien que","le loyer paie","en entier."])
 out["17-will-fin"]=will_panel(P["signature"],["C’était Will.","Ciao, et","bon Nwèl ! 🎄"],h=330)
 
 def key(cx,cy,s=1,col=PEACH):
@@ -22,13 +22,19 @@ def ic2(cx,cy,k,h):
     if k==0: return house(cx,cy+6,0.42,MANGO,door=WHITE)
     return house(cx,cy+6,0.42,WHITE if h else TEAL,door=TEAL if h else WHITE)
 rows=[("Ta maison",["Chaque mois, c’est ton salaire","qui rembourse le crédit."]),
-      ("Le logement que tu mets en location",["Le loyer de ton locataire","en rembourse une bonne partie."])]
+      ("Le logement que tu mets en location",["C’est le loyer de ton locataire","qui le rembourse."])]
 out["02-qui-paie"]=rowcards(rows,MANGO_L,icon_fn=ic2,accent=1,head="QUI PAIE LE CRÉDIT, CHAQUE MOIS ?")
 
 # 14 L'EXEMPLE
-rows=[("S’il achète d’abord sa maison","30 € par mois",["restent pour un nouveau crédit, soit les 980 €","acceptés moins les 950 € de sa maison."],GREY_L,INK),
-      ("S’il met d’abord un T2 en location","539 € par mois",["restent pour un nouveau crédit, soit les 1 139 €","acceptés moins les 600 € du T2."],TEAL,WHITE)]
-out["14-exemple"]=bigcards(rows,MANGO_L)
+exec(open(os.path.join(HERE,"_calc.py"),encoding="utf-8").read())
+out["07-calcul-max"]=calc_image([("TON MAXIMUM CHEZ LA BANQUE",[("","Tes revenus nets du mois","…… €"),("×","la règle des 35 %","35 %"),("=","ta mensualité maximale","…… €")],WHITE,INK,None)],TEAL_L)
+out["08-calcul-ordres"]=calc_image([
+  ("SI TA MAISON PASSE EN PREMIER",[("","Ta mensualité maximale","…… €"),("−","la mensualité de ta maison","…… €"),("=","ce qui reste pour la suite","…… €")],WHITE,INK,None),
+  ("SI LA LOCATION PASSE EN PREMIER",[("","Tes revenus nets du mois","…… €"),("+","70 % du loyer prévu","…… €"),("×","la règle des 35 %","35 %"),("−","la mensualité du logement","…… €"),("=","ce qui reste pour la suite","…… €")],WHITE,INK,None)],TEAL_L)
+out["13-t3"]=calc_image([("LE T3 DE JOHAN, CHAQUE MOIS",[("","Le loyer qu’il touche","800 €"),("−","son crédit","600 €"),("−","charges, taxe foncière, assurance","150 €"),("=","ce qui lui reste","+ 50 €")],WHITE,INK,"De quoi tenir les mois sans locataire.")],MANGO_L)
+out["14-exemple"]=calc_image([
+  ("S’IL ACHÈTE D’ABORD SA MAISON",[("","Ses revenus nets du mois","2 800 €"),("×","35 %, son maximum","980 €"),("−","la mensualité de sa maison","950 €"),("=","reste pour un nouveau crédit","30 €")],GREY_L,INK,None),
+  ("S’IL MET D’ABORD UN T3 EN LOCATION",[("","Ses revenus nets du mois","2 800 €"),("+","70 % du loyer de 800 €","560 €"),("×","35 % de 3 360 €, son maximum","1 176 €"),("−","la mensualité du T3","600 €"),("=","reste pour un nouveau crédit","576 €")],TEAL,WHITE,None)],MANGO_L)
 
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 exec(open(os.path.join(HERE,"_tail.py")).read())

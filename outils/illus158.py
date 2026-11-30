@@ -47,5 +47,8 @@ rows=[("Sans lire les procès-verbaux","126 000 € au total",["les 120 000 € 
       ("En les lisant avant ton offre","120 000 € au total",["si tu obtiens que le vendeur paie ces travaux,","ou qu’il baisse son prix d’autant."],TEAL,WHITE)]
 out["14-exemple"]=bigcards(rows,MANGO_L)
 
+exec(open(os.path.join(HERE,"_calc.py"),encoding="utf-8").read())
+out["03-milliemes"]=calc_image([("AVEC 30 MILLIÈMES",[("","La copropriété dépense","1 000 €"),("×","ta part, 30 millièmes","30/1 000"),("=","ce que tu paies","30 €")],WHITE,INK,None)],TEAL_L)
+out["13-part"]=calc_image([("TA PART DES TRAVAUX DU TOIT",[("","Les travaux votés en mars","200 000 €"),("×","ta part, 30 millièmes","30/1 000"),("=","ce que le syndic te réclamera","6 000 €")],WHITE,INK,"Soit 10 mois de ton loyer de 600 €.")],MANGO_L)
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 exec(open(os.path.join(HERE,"_tail.py")).read())
