@@ -98,5 +98,25 @@
    "carnet",
    "bras-croises"
   ]
+ },
+ {
+  "date": "2026-12-15",
+  "edition": 157,
+  "poses": [
+   "noel",
+   "menton",
+   "pouce",
+   "clin"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "edition": 158,
+  "poses": [
+   "noel",
+   "surpris",
+   "carnet",
+   "salut"
+  ]
  }
 ]
