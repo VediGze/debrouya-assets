@@ -74,14 +74,14 @@ out["04-lettre"]=svg(600,330,g,MANGO_L)
 
 # 05 LES PARTIES COMMUNES
 g=f'<rect x="0" y="372" width="600" height="28" fill="{PEACH}"/>'+immeuble(300,372,1.45)
-g+=f'<path d="M402 372 l0 -34 h24 v-34 h24 v-34 h24 v-34" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+g+=f'<path d="M402 372 l0 -34 h24 v-34 h24 v-34 h24" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
 for cx in (110,190):
     g+=f'<rect x="{cx-34}" y="338" width="68" height="26" rx="8" fill="{MANGO}" stroke="{INK}" stroke-width="3"/><rect x="{cx-20}" y="322" width="40" height="20" rx="6" fill="{WHITE}" stroke="{INK}" stroke-width="3"/><circle cx="{cx-18}" cy="366" r="8" fill="{INK}"/><circle cx="{cx+18}" cy="366" r="8" fill="{INK}"/>'
 lab=lambda x,y,t,a="start": f'<rect x="{x-(0 if a=="start" else 176)}" y="{y-30}" width="176" height="44" rx="22" fill="{WHITE}" stroke="{TEAL}" stroke-width="3"/>'+txt(x+(88 if a=="start" else -88),y+0,t,24,TEAL,800)
-g+=lab(24,44,"Le toit")+fleche(200,36,238,64,TEAL)
-g+=lab(584,116,"La façade","end")+fleche(430,130,390,168,TEAL)
-g+=lab(584,222,"L’escalier","end")+fleche(470,236,460,267,TEAL)
-g+=lab(16,274,"Le parking")+fleche(110,288,110,320,TEAL)
+g+=lab(24,44,"Le toit")+fleche(200,36,250,66,TEAL,6,gap=7)
+g+=lab(584,116,"La façade","end")+fleche(432,130,402,162,TEAL,6,gap=7)
+g+=lab(584,222,"L’escalier","end")+fleche(498,236,468,268,TEAL,6,gap=7)
+g+=lab(16,274,"Le parking")+fleche(110,288,110,322,TEAL,6,gap=7)
 out["05-communes"]=svg(600,400,g,MANGO_L)
 
 exec(open(os.path.join(HERE,"_calc.py"),encoding="utf-8").read())

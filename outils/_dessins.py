@@ -166,10 +166,17 @@ def cle(x, y, s=1, tag=""):
         i += f'<path d="M-58 -16 l-22 -30" stroke="{INK}" stroke-width="2"/><g transform="translate(-96 -66) rotate(-12)"><rect x="-38" y="-20" width="76" height="40" rx="8" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>' + txt(0, 8, tag, 18, MANGO_D, 800) + '</g>'
     return G(x, y, s, i)
 
-def fleche(x1, y1, x2, y2, col=MANGO, w=5):
-    a = math.atan2(y2 - y1, x2 - x1); L = 14
-    p1 = (x2 - L*math.cos(a - 0.5), y2 - L*math.sin(a - 0.5)); p2 = (x2 - L*math.cos(a + 0.5), y2 - L*math.sin(a + 0.5))
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/><polygon points="{x2},{y2} {p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}" fill="{col}"/>'
+def fleche(x1, y1, x2, y2, col=MANGO, w=5, gap=0):
+    """Flèche de (x1,y1) vers (x2,y2). La pointe est exactement au bout du trait (le trait s'arrête
+    à la base de la pointe, sans dépasser). gap : espace laissé avant la cible (règle 61)."""
+    a = math.atan2(y2 - y1, x2 - x1)
+    tx, ty = x2 - gap*math.cos(a), y2 - gap*math.sin(a)          # pointe
+    L = max(14, 3.4*w); half = max(7, 1.7*w)                     # longueur et demi-largeur de la pointe
+    bx, by = tx - L*math.cos(a), ty - L*math.sin(a)              # base de la pointe
+    p1 = (bx + half*math.sin(a), by - half*math.cos(a)); p2 = (bx - half*math.sin(a), by + half*math.cos(a))
+    ex, ey = tx - (L-2)*math.cos(a), ty - (L-2)*math.sin(a)      # le trait s'arrête sous la pointe
+    return (f'<line x1="{x1}" y1="{y1}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{col}" stroke-width="{w}" stroke-linecap="butt"/>'
+            f'<polygon points="{tx:.1f},{ty:.1f} {p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}" fill="{col}" stroke="{col}" stroke-width="1" stroke-linejoin="round"/>')
 
 def lignes(x, y, ls, size=19, col=INK, w=700, lh=25, anchor="middle"):
     return "".join(txt(x, y + k*lh, l, size, col, w, anchor=anchor) for k, l in enumerate(ls))
