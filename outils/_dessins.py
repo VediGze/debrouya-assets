@@ -33,14 +33,51 @@ def banque(x, y, s=1):
          + txt(0, -126, "BANQUE", 17, WHITE, 800, ls=2))
     return G(x, y, s, i)
 
-def perso(x, y, s=1, shirt=MANGO, skin=SKIN, bras="bas", objet=""):
-    i = (f'<path d="M-30 0 v-54 q0 -26 30 -26 q30 0 30 26 v54 z" fill="{shirt}" stroke="{INK}" stroke-width="3"/>'
-         f'<circle cx="0" cy="-104" r="24" fill="{skin}" stroke="{INK}" stroke-width="3"/>'
-         f'<path d="M-24 -110 q2 -24 24 -24 q22 0 24 24 q-10 -10 -24 -10 q-14 0 -24 10 z" fill="{HAIR}"/>'
-         f'<circle cx="-8" cy="-104" r="2.8" fill="{INK}"/><circle cx="8" cy="-104" r="2.8" fill="{INK}"/>'
-         f'<path d="M-8 -94 q8 7 16 0" stroke="{INK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+# Peaux et cheveux (règle 60 : diversité et cohérence des personnages)
+PEAU = {"noir": "#6E4530", "brun": "#8A5A3C", "metis": "#B9845A", "blanc": "#F2CDAE"}
+CHEV = {"noir": "#2B1D17", "chatain": "#6B4226", "blond": "#D9A441"}
+
+def _visage(humeur):
+    yeux = '<circle cx="-8" cy="-104" r="2.8" fill="#1E1E1E"/><circle cx="8" cy="-104" r="2.8" fill="#1E1E1E"/>'
+    b = 'stroke="#1E1E1E" stroke-width="2.5" fill="none" stroke-linecap="round"'
+    if humeur == "triste":
+        return yeux + f'<path d="M-14 -114 l8 -3" {b}/><path d="M14 -114 l-8 -3" {b}/><path d="M-8 -90 q8 -7 16 0" {b}/>'
+    if humeur == "colere":
+        return yeux + f'<path d="M-15 -116 l10 5" {b}/><path d="M15 -116 l-10 5" {b}/><path d="M-8 -91 q8 -5 16 0" {b}/>'
+    if humeur == "surpris":
+        return yeux + f'<path d="M-14 -116 q6 -5 11 -2" {b}/><path d="M14 -116 q-6 -5 -11 -2" {b}/><ellipse cx="0" cy="-92" rx="5" ry="6" fill="#1E1E1E"/>'
+    if humeur == "neutre":
+        return yeux + f'<path d="M-7 -93 h14" {b}/>'
+    return yeux + f'<path d="M-8 -94 q8 7 16 0" {b}/>'
+
+def _cheveux(style, col, front):
+    if style == "long":      # femme, cheveux longs (derrière la tête)
+        return ('<path d="M-27 -104 q-4 34 6 50 h42 q10 -16 6 -50 z" fill="%s"/>' % col) if not front else \
+               ('<path d="M-25 -106 q0 -30 25 -30 q25 0 25 30 q-12 -14 -30 -14 q-8 6 -20 14 z" fill="%s"/>' % col)
+    if style == "chignon":   # femme, chignon
+        return ('<circle cx="0" cy="-136" r="12" fill="%s"/>' % col) if not front else \
+               ('<path d="M-24 -108 q2 -24 24 -24 q22 0 24 24 q-10 -12 -24 -12 q-14 0 -24 12 z" fill="%s"/>' % col)
+    if style == "afro":      # cheveux frisés volumineux
+        return ('<circle cx="0" cy="-114" r="33" fill="%s"/>' % col) if not front else ""
+    # court (homme)
+    return "" if not front else ('<path d="M-24 -110 q2 -24 24 -24 q22 0 24 24 q-10 -10 -24 -10 q-14 0 -24 10 z" fill="%s"/>' % col)
+
+def perso(x, y, s=1, shirt=MANGO, skin=SKIN, bras="bas", objet="", humeur="joie", cheveux="court", chev=None, femme=False):
+    """humeur : joie, triste, colere, surpris, neutre. cheveux : court, long, chignon, afro.
+    femme=True ajoute des boucles d'oreilles et une encolure arrondie."""
+    skin = PEAU.get(skin, skin)
+    col = CHEV.get(chev, chev) if chev else HAIR
+    i = _cheveux(cheveux, col, False)
+    i += f'<path d="M-30 0 v-54 q0 -26 30 -26 q30 0 30 26 v54 z" fill="{shirt}" stroke="#1E1E1E" stroke-width="3"/>'
+    if femme:
+        i += f'<path d="M-12 -80 q12 12 24 0" fill="none" stroke="#1E1E1E" stroke-width="2.5"/>'
+    i += f'<circle cx="0" cy="-104" r="24" fill="{skin}" stroke="#1E1E1E" stroke-width="3"/>'
+    i += _cheveux(cheveux, col, True)
+    if femme:
+        i += '<circle cx="-24" cy="-96" r="3.2" fill="#F2C14E" stroke="#1E1E1E" stroke-width="1.5"/><circle cx="24" cy="-96" r="3.2" fill="#F2C14E" stroke="#1E1E1E" stroke-width="1.5"/>'
+    i += _visage(humeur)
     if bras == "tend":
-        i += f'<path d="M24 -64 q22 4 34 -6" stroke="{INK}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M24 -64 q22 4 34 -6" stroke="{skin}" stroke-width="6" stroke-linecap="round" fill="none"/>'
+        i += f'<path d="M24 -64 q22 4 34 -6" stroke="#1E1E1E" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M24 -64 q22 4 34 -6" stroke="{skin}" stroke-width="6" stroke-linecap="round" fill="none"/>'
     return G(x, y, s, i + objet)
 
 def piece(x, y, r=16):

@@ -25,7 +25,7 @@ g+=case_creole(159,226,0.78)
 g+=lignes(159,264,["Ta maison"],22,INK,800)
 g+=txt(44,302,"Ton plafond de 35 %",16,GREY,800,anchor="start")+jauge(44,312,230,30,0.96,MANGO)
 g+=lignes(159,370,["Toute la mensualité","pèse sur ton plafond."],18,INK,700)
-g+=immeuble(400,226,0.72)+perso(512,226,0.92,PEACH,bras="tend")+piece(474,150,14)+piece(452,168,12)
+g+=immeuble(400,226,0.72)+perso(512,226,0.92,MANGO,bras="tend",skin="blanc",cheveux="long",chev="chatain",femme=True)+piece(474,150,14)+piece(452,168,12)
 g+=lignes(441,264,["Ton logement loué"],22,WHITE,800)
 g+=txt(326,302,"Ton plafond de 35 %",16,TEAL_M,800,anchor="start")+jauge(326,312,230,30,0.55,PEACH,WHITE)
 g+=lignes(441,370,["70 % du loyer s’ajoute","à tes revenus."],18,WHITE,700)
@@ -43,7 +43,7 @@ out["10-choisir"]=svg(600,438,g,MANGO_L)
 
 # 11 CE QUE LE LOYER DOIT COUVRIR
 g=txt(300,44,"CE QUE LE LOYER DOIT COUVRIR",17,TEAL,800,ls=1)
-g+=perso(196,196,0.9,PEACH,bras="tend")+sac(300,196,0.95)+txt(100,150,"ton locataire",16,GREY,800)
+g+=perso(196,196,0.9,PEACH,bras="tend",skin="metis")+sac(300,196,0.95)+txt(100,150,"ton locataire",16,GREY,800)
 items=[lambda x,y: banque(x,y,0.34),lambda x,y: immeuble(x,y,0.28),lambda x,y: document(x,y,0.42,"TAXE",3),lambda x,y: parapluie(x,y,0.6),lambda x,y: calendrier(x,y,0.62)]
 labels=[["Le crédit"],["Les charges"],["La taxe","foncière"],["L’assurance"],["Une marge","pour les mois","sans locataire"]]
 for k,f in enumerate(items):
@@ -63,10 +63,10 @@ out["12-dossier"]=svg(600,328,g,MANGO_L)
 # 12b LE PRÊT À TAUX ZÉRO
 g=txt(300,44,"LE PRÊT À TAUX ZÉRO RESTE POSSIBLE",17,TEAL,800,ls=1)
 g+=f'<rect x="24" y="64" width="270" height="336" rx="16" fill="{WHITE}"/><rect x="306" y="64" width="270" height="336" rx="16" fill="{TEAL}"/>'
-g+=case_creole(159,226,0.7)+perso(232,226,0.6,MANGO)
+g+=case_creole(159,226,0.7)+perso(232,226,0.6,MANGO,skin="noir",cheveux="chignon",femme=True)
 g+=lignes(159,262,["Ta résidence principale,","là où tu vis"],18,INK,800,24)
 g+=lignes(159,322,["Pour ce prêt, tu ne dois","pas en avoir été","propriétaire depuis 2 ans."],16,MANGO_D,800,21)
-g+=immeuble(400,226,0.62)+perso(500,226,0.6,PEACH)
+g+=immeuble(400,226,0.62)+perso(500,226,0.6,MANGO,skin="blanc",chev="chatain")
 g+=lignes(441,262,["Ton logement loué,","c’est ton locataire qui y vit"],18,WHITE,800,24)
 g+=lignes(441,322,["Il ne compte pas","pour cette condition."],16,PEACH,800,21)
 g+=cle(300,120,0.75,"0 %")

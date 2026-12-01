@@ -47,7 +47,7 @@ cards=[(24,GREY_L,INK,"Sans lire","les procès-verbaux","126 000 €",["120 000 
 for x,fill,col,t1,t2,amt,note,bad in cards:
     cx=x+135
     g+=f'<rect x="{x}" y="20" width="270" height="436" rx="18" fill="{fill}"/>'
-    g+=perso(cx-46,204,0.86,MANGO if bad else PEACH,skin=SKIN if bad else SKIN_D)
+    g+=perso(cx-46,204,0.86,MANGO,skin="noir",humeur=("triste" if bad else "joie"))
     g+=document(cx+50,204,0.62,titre=("SYNDIC" if bad else "PV"),lignes=3,tampon="")
     if bad: g+=f'<circle cx="{cx+50}" cy="178" r="15" fill="{MANGO}" stroke="{INK}" stroke-width="2.5"/>'+txt(cx+50,185,"€",19,WHITE,800)
     if not bad: g+=f'<circle cx="{cx+76}" cy="{192}" r="18" fill="{MANGO}" stroke="{INK}" stroke-width="2.5"/><path d="M{cx+67} {192} l6 7 l12 -13" stroke="{WHITE}" stroke-width="4" fill="none" stroke-linecap="round"/>'
@@ -59,7 +59,7 @@ out["14-exemple"]=svg(600,476,g,MANGO_L)
 
 # 12 LA CLAUSE DANS L'ACTE
 g=f'<rect x="0" y="392" width="600" height="28" fill="{PEACH}"/>'
-g+=perso(80,392,1.0,TEAL)+perso(520,392,1.0,MANGO,skin=SKIN_D)
+g+=perso(80,392,1.0,TEAL,skin="noir",cheveux="afro",femme=True)+perso(520,392,1.0,MANGO,skin="blanc",chev="chatain")
 g+=f'<rect x="150" y="34" width="300" height="358" rx="10" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>'+txt(300,76,"ACTE DE VENTE",20,TEAL,800,ls=1)
 for k in range(3): g+=f'<rect x="182" y="{100+k*22}" width="{236 if k%2==0 else 180}" height="8" rx="4" fill="{GREY_L}"/>'
 g+=f'<rect x="170" y="172" width="260" height="128" rx="10" fill="#FFE7C2"/>'+lignes(300,206,["Les travaux votés","avant la vente restent","à la charge","du vendeur."],21,INK,800,26)
@@ -68,7 +68,7 @@ out["12-clause"]=svg(600,420,g,TEAL_L)
 
 # 04 LA LETTRE DU SYNDIC
 g=f'<rect x="0" y="300" width="600" height="30" fill="{PEACH}"/>'+immeuble(150,300,1.2)
-g+=perso(372,300,1.1,TEAL,bras="tend")+document(468,262,0.72,titre="SYNDIC",lignes=3,tampon="")+f'<circle cx="468" cy="232" r="16" fill="{MANGO}" stroke="{INK}" stroke-width="2.5"/>'+txt(468,240,"€",20,WHITE,800)
+g+=perso(372,300,1.1,TEAL,bras="tend",skin="metis",cheveux="long",femme=True,humeur="colere")+document(468,262,0.72,titre="SYNDIC",lignes=3,tampon="")+f'<circle cx="468" cy="232" r="16" fill="{MANGO}" stroke="{INK}" stroke-width="2.5"/>'+txt(468,240,"€",20,WHITE,800)
 g+=txt(372,150,"?!",34,MANGO_D,800)
 out["04-lettre"]=svg(600,330,g,MANGO_L)
 
@@ -78,10 +78,10 @@ g+=f'<path d="M402 372 l0 -34 h24 v-34 h24 v-34 h24 v-34" fill="none" stroke="{I
 for cx in (110,190):
     g+=f'<rect x="{cx-34}" y="338" width="68" height="26" rx="8" fill="{MANGO}" stroke="{INK}" stroke-width="3"/><rect x="{cx-20}" y="322" width="40" height="20" rx="6" fill="{WHITE}" stroke="{INK}" stroke-width="3"/><circle cx="{cx-18}" cy="366" r="8" fill="{INK}"/><circle cx="{cx+18}" cy="366" r="8" fill="{INK}"/>'
 lab=lambda x,y,t,a="start": f'<rect x="{x-(0 if a=="start" else 176)}" y="{y-30}" width="176" height="44" rx="22" fill="{WHITE}" stroke="{TEAL}" stroke-width="3"/>'+txt(x+(88 if a=="start" else -88),y+0,t,24,TEAL,800)
-g+=lab(24,44,"Le toit")+fleche(200,38,228,64,TEAL)
-g+=lab(584,116,"La façade","end")+fleche(410,110,404,150,TEAL)
-g+=lab(584,222,"L’escalier","end")+fleche(470,232,452,262,TEAL)
-g+=lab(16,274,"Le parking")+fleche(110,290,124,316,TEAL)
+g+=lab(24,44,"Le toit")+fleche(200,36,238,64,TEAL)
+g+=lab(584,116,"La façade","end")+fleche(430,130,390,168,TEAL)
+g+=lab(584,222,"L’escalier","end")+fleche(470,236,460,267,TEAL)
+g+=lab(16,274,"Le parking")+fleche(110,288,110,320,TEAL)
 out["05-communes"]=svg(600,400,g,MANGO_L)
 
 exec(open(os.path.join(HERE,"_calc.py"),encoding="utf-8").read())
