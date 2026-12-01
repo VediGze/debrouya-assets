@@ -23,7 +23,7 @@ def building(cx,cy,col=WHITE):
 
 # 01 COUVERTURE
 ban=base64.b64encode(open(sys.argv[2],"rb").read()).decode()
-out["01-hero"]=hero(ban,158,"Tes voisins ont voté,","c’est toi qui paies.",building(262,462)+bill(372,452,0.9))
+out["01-hero"]=hero(ban,158,"Tes voisins font des travaux,","c’est toi qui paies.",building(262,462)+bill(372,452,0.9))
 
 
 def ic_toit(x,y): return f'<polygon points="{x-26},{y+2} {x},{y-20} {x+26},{y+2}" fill="{ROOF}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="{x-18}" y="{y+2}" width="36" height="18" fill="{WALL}" stroke="{INK}" stroke-width="2.5"/>'
