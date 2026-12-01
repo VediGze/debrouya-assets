@@ -106,7 +106,7 @@ def bigbtn(label,href=LINK_COACH,mb=26):
             f'<a href="{href}" target="_blank" style="display:block;background:{ORANGE};border:2px solid {ORANGE};color:{INK};text-decoration:none;font-family:{FONT};font-size:18px;font-weight:bold;line-height:1.25;border-radius:32px;padding:16px 8px;text-align:center;">{label}</a></td></tr></table>')
 PRE="Des travaux votés avant ton achat, c’est toi qui risques de les payer. Voici où regarder avant ton offre."
 A('<div style="display:none;font-size:1px;line-height:1px;color:'+BG+';max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">'+PRE+"&zwnj;&nbsp;"*60+'</div>')
-A(png("01-hero","Le Journal Débrouya, édition #158. Tes voisins font des travaux, c’est toi qui paies.",mb=20))
+A(png("01-hero","Le Journal Débrouya, édition #158. Tes voisins font des travaux, et c’est toi qui paies.",mb=20))
 A(png("00-will-salut","Will te dit « Salut la famille ! »",mb=20))
 nb=b(NB) if NB else PH("[NB ABONNÉS]")
 A(P(f"Bienvenue aux {nb} nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Si tu en fais partie, on est très heureux de te compter parmi les membres de la communauté des Débrouya.",size=17,mb=14))
