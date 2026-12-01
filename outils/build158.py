@@ -125,7 +125,10 @@ ALTS={
 "09-will-methode":"Will te dit « Une heure de lecture peut t’éviter la facture. »",
 "10-mots":"Ces mots annoncent de gros travaux. Toiture, étanchéité, le toit à refaire ou à rendre étanche. Façade, ravalement, les murs extérieurs à remettre à neuf. Ascenseur, à réparer ou à remplacer. Mise aux normes, des travaux imposés par la loi.",
 "13-part":"Ta part des travaux du toit. 200 000 € de travaux votés en mars, multipliés par tes 30 millièmes, donnent 6 000 € réclamés par le syndic, soit 10 mois de ton loyer de 600 €.",
-"14-exemple":"Sans lire les procès-verbaux, 126 000 € au total, les 120 000 € du prix plus 6 000 € de travaux demandés après ta signature. En les lisant avant ton offre, 120 000 € au total, si tu obtiens que le vendeur paie ces travaux ou qu’il baisse son prix d’autant.",
+"14-exemple":"Sans lire les procès-verbaux, 126 000 €, soit 120 000 € de prix plus 6 000 € de travaux réclamés après la signature. En les lisant avant ton offre, 120 000 €, si le vendeur paie les travaux ou s’il baisse son prix d’autant.",
+"12-clause":"Dessin de l’acte de vente, avec une clause surlignée. Les travaux votés avant la vente restent à la charge du vendeur.",
+"04-lettre":"Dessin. Devant la résidence, tu tiens la lettre du syndic qui te réclame de l’argent.",
+"05-communes":"Dessin de l’immeuble. Le toit, la façade, l’escalier et le parking sont des parties communes.",
 }
 def _md(t):
     t=_re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",t)

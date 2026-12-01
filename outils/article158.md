@@ -3,19 +3,19 @@
 § Tu as enfin trouvé ton T2, dans une petite résidence bien placée. Le prix est correct, et le vendeur a l’air pressé de vendre.
 § Alors tu fais ton offre, tu signes, et tu récupères les clés juste à temps pour les fêtes.
 § Quelques mois plus tard, tu reçois une lettre du **syndic**. C’est la société qui gère l’immeuble pour le compte de tous les propriétaires.
+[IMAGE 04-lettre]
 § Cette lettre te réclame ta part des travaux d’étanchéité du toit, pour qu’il ne laisse plus passer la pluie. Il y en a pour plusieurs milliers d’euros.
 [IMAGE 06-will]
 § Le pire, c’est que ces travaux ont été votés avant ton arrivée, et que c’est pourtant toi qui paies.
 !! Cette facture était écrite noir sur blanc dans les documents de la copropriété, bien avant ton&nbsp;offre.
 ## En copropriété, tu achètes aussi les comptes de l’immeuble
 § Une facture pareille peut te tomber dessus parce qu’avec un appartement, tu n’achètes pas seulement tes murs.
-§ Tu deviens aussi copropriétaire de tout le reste, comme le toit, la façade, les escaliers ou le parking. On appelle ça les **parties communes**.
-§ Leurs dépenses sont partagées entre les propriétaires. Chacun paie selon sa part, qui est écrite dans le règlement de la copropriété.
-§ Cette part se compte en **tantièmes**, le plus souvent en millièmes. Concrètement, ça donne ceci.
+§ Tu deviens aussi copropriétaire de tout le reste de l’immeuble, ce qu’on appelle les **parties communes**.
+[IMAGE 05-communes]
+§ Leurs dépenses sont partagées entre les propriétaires, selon une part écrite dans le règlement de la copropriété. Cette part se compte en **tantièmes**, le plus souvent en millièmes.
 [IMAGE 03-milliemes]
 § Quant aux dépenses elles-mêmes, elles se décident en assemblée générale, la réunion annuelle des copropriétaires.
 § Et pour les gros travaux, ce n’est pas celui qui a voté qui paie, mais **celui qui est propriétaire le jour où le syndic réclame l’argent**.
-[IMAGE 02-regle]
 § Heureusement, cette règle n’est pas obligatoire. Tu peux convenir d’autre chose avec le vendeur, à condition de l’écrire dans l’acte de vente, le contrat que tu signes chez le notaire.
 § Pour repérer ces travaux à temps, la loi oblige aussi le vendeur à te remettre un dossier sur la copropriété, au plus tard le jour où tu signes la promesse de vente. C’est le premier contrat, celui qui vient avant l’acte définitif chez le notaire.
 § Après cette promesse, tu as 10&nbsp;jours pour changer d’avis, c’est le délai de rétractation. Et tant que tu n’as pas reçu les pièces principales du dossier, ces 10&nbsp;jours ne commencent même pas.
@@ -37,6 +37,7 @@
 § Enfin, compare les charges vraiment payées ces 2 dernières années avec celles de l’annonce, qui doit indiquer ce que le vendeur paie chaque année. Tu verras vite si elle les a sous-estimées.
 ### Étape 4 — Négocie, et fais-le écrire dans&nbsp;l’acte
 § Si tu trouves des travaux votés mais pas encore réclamés, tu as deux options. Soit tu fais baisser le prix du montant de ta part, soit tu demandes que le vendeur la paie, avec une clause écrite dans l’acte de vente.
+[IMAGE 12-clause]
 § Et si une assemblée générale tombe entre la promesse et la signature chez le notaire, demande au vendeur un **pouvoir**, une autorisation écrite pour voter à sa place à cette assemblée. Après tout, c’est toi qui vivras avec ces décisions.
 § Et si le vendeur te demande de lui rembourser ce qu’il a déjà versé au fonds de travaux, sache que ça se négocie aussi, puisque cet argent reste à la copropriété.
 !! En copropriété, le prix affiché n’est jamais tout le&nbsp;prix.
@@ -47,7 +48,6 @@
 [IMAGE 13-part]
 § Selon que tu as lu ou non les procès-verbaux avant de signer, ton appartement ne te coûte donc pas le même prix.
 [IMAGE 14-exemple]
-§ Et pour éviter ces 6 000 €, il suffit de lire ces documents avant de faire ton offre.
 § Soyons honnêtes, tous les vendeurs n’accepteront pas de baisser leur prix. Mais au pire, tu sais exactement ce que tu achètes, et tu décides en connaissant la vraie facture.
 § L’agent te fait visiter l’appartement.
 !! Les procès-verbaux te font visiter&nbsp;l’immeuble.
