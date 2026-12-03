@@ -47,7 +47,7 @@ def iconlist(rows, bg, head=None, rh=86):
 # 01 COUVERTURE
 ban=base64.b64encode(open(sys.argv[2],"rb").read()).decode()
 ico=immeuble(300,520,0.5)+perso(372,520,0.5,MANGO,skin="metis")
-out["01-hero"]=hero(ban,154,P.get("t1","Acheter un appart"),P.get("t2","avec le locataire dedans"),ico)
+out["01-hero"]=hero(ban,154,P.get("t1","Acheter un appart"),P.get("t2","avec un locataire dedans"),ico)
 
 # 01b-01c MISSION DE COACH (dessin propre au #154, 01c repris du #153)
 g=f'<rect x="0" y="232" width="600" height="28" fill="{PEACH}"/>'
@@ -94,9 +94,9 @@ out["04-decote"]=svg(600,y+66,g,TEAL_L)
 
 # 05 CE QUI SE PASSE À LA SIGNATURE
 out["05-loi"]=iconlist([
-  (lambda cx,cy: document(cx,cy+30,0.44,titre="",lignes=3)+badge_ok(cx+22,cy-20),"Le bail continue avec toi,","même loyer, même durée, mêmes clauses."),
+  (lambda cx,cy: document(cx,cy+30,0.44,titre="",lignes=3)+badge_ok(cx+22,cy-20),"Le bail continue avec toi, donc","même loyer, même durée, mêmes clauses."),
   (lambda cx,cy: perso(cx,cy+34,0.42,TEAL_M,skin="noir",cheveux="chignon",femme=True)+badge_ok(cx+22,cy-20),"Le garant du locataire reste","en principe engagé, sauf clause contraire."),
-  (lambda cx,cy: parapluie(cx,cy+30,0.5)+badge_warn(cx+22,cy-20),"L’assurance impayés du vendeur","ne te suit pas forcément. Demande le contrat."),
+  (lambda cx,cy: parapluie(cx,cy+30,0.5)+badge_warn(cx+22,cy-20),"L’assurance impayés du vendeur ne te","suivra pas forcément. Donc demande le contrat."),
   (lambda cx,cy: sac(cx,cy+30,0.42,label="")+badge_warn(cx+22,cy-20),"Le dépôt de garantie, c’est toi","qui le rendras, même sans l’avoir reçu."),
 ],TEAL_L,rh=92)
 
@@ -124,7 +124,7 @@ out["11-bail"]=iconlist([
   (lambda cx,cy: calendrier(cx,cy+28,0.42),"La date de fin du bail,","pour savoir où tu en es."),
   (lambda cx,cy: canape(cx,cy+20,0.8),"Le type de location, vide ou meublée,","car les règles ne sont pas les mêmes."),
   (lambda cx,cy: piece(cx-8,cy+4,17)+piece(cx+14,cy-10,15),"Le loyer,","comparé à ceux du quartier."),
-],MANGO_L)
+],MANGO_L,head="REGARDE CES TROIS CHOSES SUR LE BAIL")
 
 # 12 UNE RELATION QUI COMMENCE
 g=f'<rect x="0" y="232" width="600" height="28" fill="{PEACH}"/>'+immeuble(130,232,0.62)

@@ -1,7 +1,7 @@
 {
  "images": {
   "01-hero": [
-   "Édition #154. Acheter un appart avec le locataire dedans."
+   "Édition #154. Acheter un appart avec un locataire dedans."
   ],
   "00-will-salut": [
    "Will : « Salut la famille ! 🔥 »"
@@ -37,9 +37,9 @@
    "Ce sont des repères nationaux, pas des chiffres antillais."
   ],
   "05-loi": [
-   "→ Le bail continue avec toi, même loyer, même durée, mêmes clauses.",
+   "→ Le bail continue avec toi, donc même loyer, même durée, mêmes clauses.",
    "→ Le garant du locataire reste en principe engagé, sauf clause contraire.",
-   "→ L’assurance impayés du vendeur ne te suit pas forcément. Demande le contrat.",
+   "→ L’assurance impayés du vendeur ne te suivra pas forcément. Donc demande le contrat.",
    "→ Le dépôt de garantie, c’est toi qui le rendras, même sans l’avoir reçu."
   ],
   "06-will": [
@@ -58,6 +58,7 @@
    "→ L’acte de caution du garant, s’il y en a un."
   ],
   "11-bail": [
+   "Regarde ces trois choses sur le bail.",
    "→ La date de fin du bail, pour savoir où tu en es.",
    "→ Le type de location, vide ou meublée, car les règles ne sont pas les mêmes.",
    "→ Le loyer, comparé à ceux du quartier."
