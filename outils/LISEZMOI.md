@@ -12,7 +12,7 @@ Règles d'affichage téléphone (à respecter dans tout nouveau bloc) :
 - Casser la détection de date d'Apple Mail : `1&zwnj;er janvier`.
 - Texte dans les illustrations : 20 px minimum (image de 600 px réduite à ~360 px sur téléphone).
 - Images publiées dans `NNN/` de ce dépôt. Dans le HTML, toujours épingler les adresses sur le commit exact : `https://cdn.jsdelivr.net/gh/VediGze/debrouya-assets@<SHA du commit>/NNN/` — jamais `@main`, que jsDelivr garde en cache plusieurs jours (images périmées).
-- Après l'épinglage, toujours passer le HTML LearnyBox dans `python3 outils/lignes.py fichier.html` (aucune ligne de plus de 998 caractères, sinon le test de spam signale « Excessively long line »).
+- Après l'épinglage, toujours passer le HTML LearnyBox dans `python3 outils/antispam.py fichier.html` : ajoute `background-color:` à côté de chaque `background:` (sinon SpamAssassin lit le texte blanc des boutons comme du texte caché), retire la couleur du texte d'aperçu caché et coupe les lignes sous 998 caractères. Sans ça, le test de spam de LearnyBox affiche « Excessively long line + hidden text » (2,5 points).
 
 Règles éditoriales du format visuel :
 - Une illustration remplace le texte qu'elle montre : ne jamais répéter dans le texte ce que l'image dit déjà (et inversement).
