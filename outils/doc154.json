@@ -1,0 +1,92 @@
+{
+ "images": {
+  "01-hero": [
+   "Édition #154. Acheter un appart avec le locataire dedans."
+  ],
+  "00-will-salut": [
+   "Will : « Salut la famille ! 🔥 »"
+  ],
+  "01b-coach": [
+   "(Dessin sans texte : un investisseur expérimenté explique un bail à une débutante, de l’autre côté de la table.)"
+  ],
+  "01c-apports": [
+   "(4 dessins) :",
+   "→ les clients à accompagner ;",
+   "→ sa méthode et ses outils ;",
+   "→ de la formation continue ;",
+   "→ l’appui de l’équipe."
+  ],
+  "02a-annonce": [
+   "(Dessin : sur ton téléphone, une annonce marquée « VENDU LOUÉ », et toi qui hésites.)"
+  ],
+  "02-vide": [
+   "→ 1. Tu fais les petits travaux.",
+   "→ 2. Tu publies l’annonce.",
+   "→ 3. Tu fais les visites.",
+   "→ 4. Tu choisis ton locataire."
+  ],
+  "03-atouts": [
+   "→ Un loyer encaissé dès le premier mois.",
+   "→ Un locataire dont tu connais les paiements depuis des mois.",
+   "→ Un prix souvent plus bas."
+  ],
+  "04-decote": [
+   "DE COMBIEN LE PRIX BAISSE, EN GÉNÉRAL",
+   "→ La plupart des logements loués vides, 10 à 15 %",
+   "→ Un studio ou une petite surface, 5 à 10 %",
+   "Ce sont des repères nationaux, pas des chiffres antillais."
+  ],
+  "05-loi": [
+   "→ Le bail continue avec toi, même loyer, même durée, mêmes clauses.",
+   "→ Le garant du locataire reste en principe engagé, sauf clause contraire.",
+   "→ L’assurance impayés du vendeur ne te suit pas forcément. Demande le contrat.",
+   "→ Le dépôt de garantie, c’est toi qui le rendras, même sans l’avoir reçu."
+  ],
+  "06-will": [
+   "Will : « On achète loué pour le garder loué. »"
+  ],
+  "07-delais": [
+   "Tu veux le vendre libre ? Si le bail se termine moins de 3 ans après ton achat, tu attends la fin du bail suivant.",
+   "Tu veux y habiter, ou y loger un proche ? Si le bail se termine moins de 2 ans après ton achat, tu dois attendre 2 ans à compter de l’achat.",
+   "Et dans tous les cas, préviens ton locataire au moins 6 mois avant la fin du bail."
+  ],
+  "10-dossier": [
+   "→ Le bail signé et ses éventuels avenants.",
+   "→ L’état des lieux d’entrée signé à l’arrivée du locataire.",
+   "→ Les paiements des 12 derniers mois, avec les quittances ou les relevés.",
+   "→ Le montant du dépôt de garantie versé par le locataire à son entrée.",
+   "→ L’acte de caution du garant, s’il y en a un."
+  ],
+  "11-bail": [
+   "→ La date de fin du bail, pour savoir où tu en es.",
+   "→ Le type de location, vide ou meublée, car les règles ne sont pas les mêmes.",
+   "→ Le loyer, comparé à ceux du quartier."
+  ],
+  "12-relation": [
+   "(Dessin sans texte : toi, le nouveau propriétaire, tu salues ton locataire devant l’immeuble.)"
+  ],
+  "13-exemple": [
+   "LE T3 ACHETÉ LIBRE",
+   "Le prix d’achat 120 000 €",
+   "+ 2 mois sans loyer (2 × 700 €) 1 400 €",
+   "= ton coût réel 121 400 €",
+   "LE MÊME T3 ACHETÉ LOUÉ",
+   "Le prix d’achat (10 % de décote) 108 000 €",
+   "+ mois sans loyer 0 €",
+   "= ton coût réel 108 000 €"
+  ],
+  "13b-renta": [
+   "LA RENTABILITÉ BRUTE",
+   "Le loyer du mois 700 €",
+   "× 12 mois",
+   "= les loyers de l’année 8 400 €",
+   "DIVISÉE PAR LE PRIX",
+   "Loué : 8 400 € ÷ 108 000 € 7,8 %",
+   "− Libre : 8 400 € ÷ 120 000 € 7 %",
+   "= ce que tu gagnes en plus ≈ 0,8 point"
+  ],
+  "17-will-fin": [
+   "Will : « C’était Will. Ciao ! 🔥 »"
+  ]
+ }
+}

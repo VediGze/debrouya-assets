@@ -2,13 +2,14 @@
 ## L’annonce que tu fais défiler trop vite
 § Imagine. Tu cherches un bien pour investir, et tu fais défiler les annonces sur ton téléphone.
 § Et d’un coup, tu tombes sur cette petite mention, **« vendu loué »**.
+[IMAGE 02a-annonce]
 § Ton premier réflexe ? Passer à l’annonce suivante. Parce que dans ta tête, un locataire déjà dans les murs, ça sent les ennuis, et tout de suite tu te dis :
 → « Je ne vais pas pouvoir choisir mon locataire. »
 → « Et si c’est un mauvais payeur ? »
 § Ces craintes, je les comprends, et on va y répondre une par une. Mais avant, je veux que tu regardes les choses dans l’autre sens.
 § Prends un bien libre, que tu achètes pour le louer. Qu’est-ce qui se passe, le lendemain de la signature ?
 [IMAGE 02-vide]
-!! Et ces mensualités-là, tu les paies de ta poche.
+!! Et pendant tout ce temps, tes mensualités, tu les paies de ta poche.
 ## Le locataire en place joue pour toi
 § Avec un bien déjà loué, ce problème-là n’existe pas. Alors pourquoi tant d’acheteurs passent à côté de ce genre d’annonce ?
 § Parce que la plupart des gens achètent pour y habiter. Et pour eux, un locataire en place, c’est un obstacle.
@@ -32,12 +33,10 @@
 § En meublé, c’est plus simple, puisqu’il n’y a pas de délai spécial après l’achat. Tu peux donner congé pour la fin du bail, avec 3 mois de préavis.
 § Et que ce soit vide ou meublé, un locataire âgé aux revenus modestes est **protégé**.
 § Alors si tu tombes sur ce profil, pose la question à ton notaire ou à l’ADIL (l’agence départementale d’information sur le logement) avant d’acheter.
-§ Tu l’as compris, tout ça mène à une seule règle.
 [IMAGE 06-will]
 !! Pas pour le reprendre l’année prochaine.
 ## Ta méthode en 4 étapes pour acheter loué
 § Maintenant que tu connais le cadre, voyons comment t’y prendre le jour où tu tombes sur la bonne annonce.
-[IMAGE 09-will-methode]
 ### Étape 1 — Demande le dossier locatif complet avant ton offre
 § Le principe est simple, ne fais jamais d’offre à l’aveugle sur un bien loué. Avant même de parler prix, le vendeur ou l’agence doit pouvoir te fournir tous ces documents.
 [IMAGE 10-dossier]
@@ -64,6 +63,7 @@
 → assure le logement à ton nom avec une assurance propriétaire non occupant, obligatoire en copropriété ;
 → et si l’assurance impayés du vendeur ne te suit pas, souscris la tienne tout de suite.
 § Parce qu’au fond, tu n’achètes pas seulement un bien. Tu reprends aussi une **relation**.
+[IMAGE 12-relation]
 !! Alors commence-la bien.
 ## L’exemple chiffré avec un T3 en Martinique
 § Tout ça, c’est la théorie. Mais concrètement, qu’est-ce que ça change pour ton portefeuille ?
@@ -72,8 +72,9 @@
 § Seulement, celui-ci est vendu loué. Alors tu t’en sers pour négocier, et tu l’obtiens avec 10 % de décote, soit 108 000 €.
 § Maintenant, compare avec le même T3 acheté libre. Là, il faut compter 2 mois sans loyer, le temps de le préparer et de trouver ton locataire.
 [IMAGE 13-exemple]
-§ Tu te demandes d’où sortent ces pourcentages ? La rentabilité brute, ce sont les loyers de l’année (700 € × 12 = 8 400 €) divisés par le prix. Ça donne 8 400 € ÷ 120 000 € d’un côté, et 8 400 € ÷ 108 000 € de l’autre.
-[ENCADRÉ] Au final, tu mets 13 400 € de moins sur la table pour le même loyer, et tu gagnes près de 0,8 point de rentabilité brute.
+§ Et côté rentabilité brute, c’est-à-dire les loyers de l’année divisés par le prix, l’écart se voit aussi.
+[IMAGE 13b-renta]
+[ENCADRÉ] Au final, tu mets 13 400 € de moins sur la table pour le même loyer.
 § Et encore, je ne compte pas les frais de notaire, qui baissent eux aussi avec le prix.
 § Pense aussi au dépôt de garantie, ici 700 €, soit le maximum en location vide. Si tu as fait écrire dans l’acte que le vendeur te le reverse, tu le récupères dès la vente.
 § Attention quand même, tout ça ne marche que si le dossier tient la route. Car il y a des choses que la décote ne rattrape pas, comme :
