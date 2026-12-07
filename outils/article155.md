@@ -4,6 +4,7 @@
 [IMAGE 01b-route]
 § Et peut-être même que l’une d’elles, c’est la tienne, ou celle de tes parents. Et rassure-toi, je ne dis pas ça pour dénigrer. Parce que chez nous, construire petit à petit, c’est une vraie **fierté**.
 § On avance sans passer par la banque. On achète un sac de ciment quand il y a un peu d’argent, on coule une dalle quand la prime tombe, et on pose les fenêtres l’année d’après.
+[IMAGE 02a-petit]
 § Ça demande du courage, de la patience, et souvent, c’est la maison de toute une vie. Seulement, à force d’avancer comme ça, on oublie de se poser une question.
 !! Combien coûte un chantier qui n’en&nbsp;finit&nbsp;pas ?
 § Je ne parle pas du prix des parpaings, ça, tu le connais par cœur. Je parle de tout l’argent que tu as déjà versé dans ce chantier, et qui reste **immobilisé** dans le béton tant que la maison n’est pas finie. Parce que pendant tout ce temps…
@@ -37,6 +38,7 @@
 § Ensuite, fais chiffrer **uniquement** cette partie par des professionnels, avec des devis détaillés. Et garde en tête qu’elle devra respecter les critères d’un logement décent, sinon tu ne pourras pas la louer.
 ### Étape 4 — Compare deux façons de financer les&nbsp;travaux
 § Soit tu continues comme avant, au rythme de ton épargne. Soit tu finances cette partie d’un coup, avec ce que tu as déjà mis de côté et, si besoin, un prêt travaux, pour la louer plus vite.
+[IMAGE 12b-chemins]
 § Dans les deux cas, note ce que ça te coûte et le **premier mois** où ça te rapporte. Bien souvent, la différence saute aux yeux.
 § Et si tu penses au prêt, tes devis de l’étape 3 vont te servir une deuxième fois. Parce que c’est sur eux que la banque s’appuiera pour décider de te financer.
 [IMAGE 13-banque]
@@ -47,7 +49,9 @@
 § Prenons Rodrigue. Il est locataire à Petit-Bourg, en Guadeloupe, et il construit sa maison sur un terrain que ses parents lui ont donné.
 § *(C’est un exemple fictif aux chiffres ronds, juste pour illustrer.)*
 § Depuis 8 ans, il avance petit à petit, et il y a déjà mis 60 000 €. Les murs et la dalle du rez-de-chaussée sont faits, mais rien n’est fini à l’intérieur, et l’étage attend toujours.
-§ Donc il lui reste environ 45 000 € de travaux, et comme il met environ 8 000 € de côté chaque année, il lui faudra encore 5 ou 6 ans pour tout finir. Et pendant ce temps, il continue de payer son propre loyer.
+[IMAGE 13c-calcul]
+§ Et pendant ces 5 ou 6 ans, il continue de payer son propre loyer.
+[IMAGE 13d-loyer]
 § Maintenant, imagine qu’il change l’ordre de ses travaux. Il fait chiffrer la fin du rez-de-chaussée en T2 indépendant (un salon et une chambre), et les 25 000 € de travaux, il les finance avec son épargne et un petit prêt. Six mois plus tard, il loue ce T2 600 € par mois.
 [IMAGE 14-rodrigue]
 § Bien sûr, il faudra retirer de ces 18 000 € le coût du prêt, l’assurance et l’entretien. Et l’étage attendra encore un peu, mais au lieu d’un chantier qui dort, Rodrigue a maintenant des loyers pour le financer.

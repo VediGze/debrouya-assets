@@ -161,6 +161,43 @@ for y,fill,col,t,amt,ls_,bad in [(20,GREY_L,INK,"S’il continue comme avant","0
     g+=txt(420,y+134,amt,40,(MANGO_D if bad else PEACH),800)+lignes(420,y+170,ls_,17,col,600,23)
 out["14-rodrigue"]=svg(600,512,g,MANGO_L)
 
+# ---- ajouts du 07/12 (Steny : pas assez d'images) ----
+def sac_ciment(x,y,s=1):
+    return G(x,y,s,f'<path d="M-40 0 l6 -78 q34 -10 68 0 l6 78 z" fill="#D8D2C4" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-30 -78 q30 -12 60 0" fill="none" stroke="{INK}" stroke-width="3"/><rect x="-24" y="-52" width="48" height="22" rx="4" fill="{MANGO}"/>')
+def fenetre(x,y,s=1):
+    return G(x,y,s,f'<rect x="-40" y="-96" width="80" height="96" rx="4" fill="{TEAL}" stroke="{INK}" stroke-width="3"/><rect x="-30" y="-86" width="27" height="76" fill="#CFE8F2"/><rect x="3" y="-86" width="27" height="76" fill="#CFE8F2"/>')
+# 02a PETIT À PETIT : un sac, une dalle, des fenêtres
+g=f'<rect x="0" y="236" width="600" height="34" fill="{PEACH}"/>'
+g+=sac_ciment(100,236,1.0)+piece(150,216,14)
+g+=maison_fers(300,236,0.48)
+g+=maison_fers(500,236,0.48,rdc_fini=False)+fenetre(460,214,0.42)+fenetre(540,214,0.42)
+g+=fleche(160,150,214,150,MANGO,5,gap=6)+fleche(372,150,426,150,MANGO,5,gap=6)
+out["02a-petit"]=svg(600,270,g,MANGO_L)
+
+# 12b DEUX FAÇONS DE FINANCER : même personne, deux rythmes
+g=""
+for x,fill,col,t,res,bad in [(24,GREY_L,INK,["Au rythme","de ton épargne"],"dans des années",True),
+                             (306,TEAL,WHITE,["D’un coup,","avec un prêt travaux"],"dans quelques mois",False)]:
+    cx=x+135
+    g+=f'<rect x="{x}" y="20" width="270" height="330" rx="18" fill="{fill}"/>'
+    if bad:
+        g+=calendrier(cx+52,190,0.62)+TU(cx-46,206,0.92,"triste")
+    else:
+        g+=banque(cx+56,206,0.48)+cle(cx+10,104,0.4)+TU(cx-50,206,0.92,"joie")
+    g+=f'<rect x="{x}" y="206" width="270" height="4" fill="{PEACH if bad else TEAL_M}"/>'
+    g+=lignes(cx,252,t,19,col,800,25)
+    g+=lignes(cx,312,["Premier loyer",res],18,(MANGO_D if bad else PEACH),800,24)
+out["12b-chemins"]=svg(600,370,g,MANGO_L)
+
+# 13c LE CALCUL DE RODRIGUE
+out["13c-calcul"]=calc_image([("LE CHANTIER DE RODRIGUE",[("","Les travaux qui restent","45 000 €"),("÷","ce qu’il met de côté par an","8 000 €"),("=","le temps qu’il lui faut","5 ou 6 ans")],WHITE,INK,None)],TEAL_L)
+
+# 13d PENDANT CE TEMPS, RODRIGUE PAIE SON LOYER
+g=f'<rect x="0" y="320" width="600" height="50" fill="{PEACH}"/>'
+g+=maison_fers(120,320,0.5)+RODRIGUE(270,320,1.0,"triste")+immeuble(492,320,0.9)
+g+=fleche(310,214,418,214,MANGO,6,gap=8)+piece(344,180,15)+piece(384,180,15)
+out["13d-loyer"]=svg(600,370,g,TEAL_L)
+
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 dest=sys.argv[1]; os.makedirs(dest,exist_ok=True)
 with sync_playwright() as p:
