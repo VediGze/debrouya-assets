@@ -1,6 +1,7 @@
 [PROGRAMME] La maison qui pousse depuis des&nbsp;années | Un mur ne te paie pas, un&nbsp;loyer&nbsp;si | Ta méthode en 4&nbsp;étapes pour remettre ton chantier au&nbsp;travail | Concrètement, à quoi ça&nbsp;ressemble ?
 ## La maison qui pousse depuis des&nbsp;années
 § Si tu prends la route en Guadeloupe ou en Martinique, tu les as forcément remarquées, ces maisons avec des fers à béton qui dépassent du toit. Elles attendent l’étage du dessus, parfois depuis cinq ans, parfois depuis quinze.
+[IMAGE 01b-route]
 § Peut-être que l’une d’elles, c’est la tienne, ou celle de tes parents. Et rassure-toi, je ne me moque pas. Chez nous, construire petit à petit, c’est même une vraie **fierté**.
 § On avance sans passer par la banque. On achète un sac de ciment quand il y a un peu d’argent, on coule une dalle quand la prime tombe, et on pose les fenêtres l’année d’après.
 § Ça demande du courage et de la patience, et souvent, c’est la maison de toute une vie. Seulement, à force d’avancer comme ça, on oublie de se poser une question.
@@ -10,7 +11,6 @@
 § Et comme si ça ne suffisait pas, ton permis de construire, lui, n’attend pas.
 [IMAGE 03-permis]
 § Et une fois ton permis périmé, tu risques de devoir redéposer une demande pour l’étage que tu attendais.
-[IMAGE 06-will]
 § Le problème, ce n’est donc pas de construire petit à petit.
 !! Le problème, c’est le temps pendant lequel ton argent&nbsp;dort.
 ## Un mur ne te paie pas, un&nbsp;loyer&nbsp;si
@@ -30,6 +30,7 @@
 § Si c’est le cas, tant mieux. Et s’il arrive bientôt à sa date limite, sache qu’il peut être prolongé.
 [IMAGE 11-prolonger]
 § Et s’il est périmé, mieux vaut le découvrir maintenant que le jour où le maçon arrive pour l’étage.
+[IMAGE 11b-macon]
 ### Étape 3 — Choisis la partie qui peut rapporter en&nbsp;premier
 § Une fois tes papiers en ordre, regarde ton chantier avec les yeux d’un propriétaire qui veut louer. Quelle partie pourrait devenir un logement indépendant le plus vite, avec le moins de travaux ?
 [IMAGE 12-parties]
@@ -38,6 +39,7 @@
 § Reste à savoir comment payer ces travaux. Soit tu continues comme avant, au rythme de ton épargne. Soit tu finances cette partie d’un coup, avec ce que tu as déjà mis de côté et, si besoin, un prêt travaux, pour la louer plus vite.
 § Dans les deux cas, note ce que ça te coûte et le **premier mois** où ça te rapporte. Bien souvent, la différence saute aux yeux.
 § Et si tu penses au prêt, tes devis de l’étape 3 vont te servir une deuxième fois. C’est sur eux que la banque s’appuiera pour décider de te financer.
+[IMAGE 13-banque]
 § Dans ce calcul, n’oublie pas non plus le coup de pouce dont on a parlé fin octobre. Pendant 2 ans, tu ne paies pas de taxe foncière sur la partie neuve, ou tu en paies moins, selon ta commune. Pour en profiter, déclare la partie terminée aux impôts dans les **90 jours** qui suivent la fin des travaux.
 § Tu vois, ton chantier n’a pas besoin d’être fini pour commencer à travailler.
 !! Il a juste besoin d’un&nbsp;plan.
