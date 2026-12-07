@@ -122,7 +122,7 @@ import re as _re
 ALTS={
 "01b-route":"Dessin. Au bord de la route, des maisons en béton dont les fers dépassent du toit, en attendant l’étage.",
 "02-dort":"Ton argent ne te rapporte aucun loyer. Il ne t’apporte ni confort, ni toit. Et il vieillit avec le chantier, au soleil, sous la pluie et dans l’air marin.",
-"03-permis":"Ton permis n’est plus valable dans deux cas. Un, les travaux n’ont pas commencé dans les 3 ans qui suivent son obtention. Deux, passé ces 3 ans, le chantier s’arrête pendant plus d’un an d’affilée.",
+"03-permis":"Ton chantier a déjà commencé ? Après les 3 premières années du permis, s’il s’arrête plus d’un an d’affilée, ton permis n’est plus valable. Ton chantier n’a pas encore commencé ? S’il ne démarre pas dans les 3 ans qui suivent l’obtention du permis, ton permis n’est plus valable.",
 "04-abri":"Ce qu’on croit, ton argent est à l’abri. En réalité, ton argent est à l’arrêt.",
 "09-will-methode":"Will te dit « Il te faut juste le bon ordre. »",
 "10-compte":"Ce qui dort dans ton chantier. Ce que tu as mis, hors terrain. Depuis combien d’années. Ce que ça t’a rapporté, 0 €.",

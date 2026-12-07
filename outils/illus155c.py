@@ -94,11 +94,16 @@ out["02-dort"]=iconlist([
   (lambda cx,cy: soleil(cx-14,cy-14,12)+nuage(cx+8,cy+6,0.6),"Il vieillit avec le chantier, au soleil,","sous la pluie et dans l’air marin."),
 ],MANGO_L)
 
-# 03 LES DEUX CAS OÙ LE PERMIS N'EST PLUS VALABLE
-out["03-permis"]=iconlist([
-  (lambda cx,cy: calendrier(cx,cy+28,0.45),"Les travaux n’ont pas commencé","dans les 3 ans qui suivent son obtention."),
-  (lambda cx,cy: maison_fers(cx-4,cy+30,0.2)+f'<circle cx="{cx+22}" cy="{cy-20}" r="13" fill="{MANGO}"/><rect x="{cx+16}" y="{cy-27}" width="4" height="14" fill="{WHITE}"/><rect x="{cx+24}" y="{cy-27}" width="4" height="14" fill="{WHITE}"/>',"Passé ces 3 ans, le chantier s’arrête","pendant plus d’un an d’affilée."),
-],MANGO_L,head="TON PERMIS N’EST PLUS VALABLE DANS DEUX CAS")
+# 03 QUAND LE PERMIS N'EST PLUS VALABLE (le cas du lecteur, chantier commencé, en premier)
+g=""; y=24
+for ic,t,ls_ in [(lambda cx,cy: maison_fers(cx,cy+46,0.36)+f'<circle cx="{cx+34}" cy="{cy-44}" r="15" fill="{MANGO}"/><rect x="{cx+27}" y="{cy-52}" width="5" height="16" fill="{WHITE}"/><rect x="{cx+36}" y="{cy-52}" width="5" height="16" fill="{WHITE}"/>',
+                  "Ton chantier a déjà commencé ?",["Après les 3 premières années du permis,","s’il s’arrête plus d’un an d’affilée,","ton permis n’est plus valable."]),
+                 (lambda cx,cy: calendrier(cx,cy+40,0.62),
+                  "Ton chantier n’a pas encore commencé ?",["S’il ne démarre pas dans les 3 ans","qui suivent l’obtention du permis,","ton permis n’est plus valable."])]:
+    g+=f'<rect x="24" y="{y}" width="552" height="150" rx="14" fill="{WHITE}"/>'+ic(96,y+72)
+    g+=txt(176,y+40,t,19,MANGO_D,800,anchor="start")+lignes(176,y+72,ls_,18,INK,600,25,anchor="start")
+    y+=162
+out["03-permis"]=svg(600,y+12,g,MANGO_L)
 
 # 04 À L'ABRI OU À L'ARRÊT : même personne, deux réalités
 g=""
