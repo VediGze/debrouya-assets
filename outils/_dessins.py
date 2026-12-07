@@ -180,3 +180,44 @@ def fleche(x1, y1, x2, y2, col=MANGO, w=5, gap=0):
 
 def lignes(x, y, ls, size=19, col=INK, w=700, lh=25, anchor="middle"):
     return "".join(txt(x, y + k*lh, l, size, col, w, anchor=anchor) for k, l in enumerate(ls))
+
+# ---------- Décor tropical (demande de Steny du 07/12/2026 : on doit sentir les Antilles, positif, jamais un désert) ----------
+SKY = "#BDE6F6"; SKY_H = "#E3F5FB"; GRASS = "#86CB6E"; GRASS_D = "#5AAE55"; MORNE = "#4FA35C"; MORNE_C = "#7CC47A"
+MER = "#3FC1D6"; BOUGAIN = "#E8508F"; HIBISCUS = "#F05A4A"; FEUILLE = "#3E9B4F"
+PASTELS = ["#F7D47A", "#F5A9B8", "#9ED9CF", "#F9C38F", "#BFD8F2"]
+
+def nuage_blanc(x, y, s=1):
+    return G(x, y, s, f'<path d="M-36 0 q-22 0 -18 -18 q4 -16 22 -12 q8 -22 32 -16 q20 6 18 24 q20 -4 22 14 q0 8 -12 8 z" fill="{WHITE}" opacity="0.95"/>')
+
+def bananier(x, y, s=1):
+    i = f'<path d="M0 0 v-70" stroke="#8B9A46" stroke-width="10" stroke-linecap="round"/>'
+    for a, d in ((-1, 0), (1, 6), (-1, 18), (1, 26)):
+        i += f'<path d="M0 {-66+d} q{a*30} {-40+d/3} {a*62} {-22+d}" stroke="{FEUILLE}" stroke-width="16" fill="none" stroke-linecap="round"/>'
+    return G(x, y, s, i)
+
+def buisson_fleuri(x, y, s=1, fleur=BOUGAIN):
+    i = (f'<ellipse cx="0" cy="-22" rx="40" ry="24" fill="{FEUILLE}"/><ellipse cx="-22" cy="-14" rx="22" ry="16" fill="{GRASS_D}"/><ellipse cx="22" cy="-14" rx="22" ry="16" fill="{GRASS_D}"/>'
+         + "".join(f'<circle cx="{a}" cy="{b}" r="5" fill="{fleur}"/>' for a, b in ((-24, -26), (-8, -38), (10, -30), (26, -22), (-14, -16), (16, -12), (0, -22))))
+    return G(x, y, s, i)
+
+def palmier_vert(x, y, s=1):
+    """Cocotier plus touffu que palmier(), avec noix de coco."""
+    i = f'<path d="M0 0 q-10 -60 8 -120" stroke="#9A6B42" stroke-width="10" fill="none" stroke-linecap="round"/>'
+    for dx, dy in ((-58, 10), (58, 14), (-40, -26), (44, -24), (-6, -46), (22, -44), (-66, 34), (66, 38)):
+        i += f'<path d="M8 -120 q{dx*0.55} {dy-14} {dx} {dy}" stroke="{FEUILLE}" stroke-width="11" fill="none" stroke-linecap="round"/>'
+    i += '<circle cx="2" cy="-114" r="6" fill="#7A5230"/><circle cx="14" cy="-112" r="6" fill="#7A5230"/>'
+    return G(x, y, s, i)
+
+def decor(w, h, sol, mer=True, mornes=True, soleil_x=None, nuages=((120, 60), (430, 44))):
+    """Fond tropical : ciel clair, nuages, soleil, mornes verts, mer turquoise, herbe. sol = hauteur du sol."""
+    g = f'<rect width="{w}" height="{h}" fill="{SKY}"/><rect width="{w}" height="{sol*0.45:.0f}" fill="{SKY_H}" opacity="0.6"/>'
+    if soleil_x is not None: g += soleil(soleil_x, 58, 24)
+    for a, b in nuages: g += nuage_blanc(a, b, 0.9)
+    if mornes:
+        g += f'<path d="M0 {sol-40} Q {w*0.18} {sol-120} {w*0.36} {sol-52} T {w*0.72} {sol-70} T {w} {sol-48} V {sol} H 0 Z" fill="{MORNE_C}"/>'
+        g += f'<path d="M0 {sol-18} Q {w*0.28} {sol-78} {w*0.55} {sol-26} T {w} {sol-30} V {sol} H 0 Z" fill="{MORNE}"/>'
+    if mer:
+        g += f'<rect x="0" y="{sol-14}" width="{w}" height="14" fill="{MER}"/>'
+    g += f'<rect x="0" y="{sol}" width="{w}" height="{h-sol}" fill="{GRASS}"/>'
+    g += "".join(f'<path d="M{a} {sol+10} l-4 -8 M{a} {sol+10} l0 -10 M{a} {sol+10} l4 -8" stroke="{GRASS_D}" stroke-width="2.5" stroke-linecap="round"/>' for a in range(20, w, 70))
+    return g

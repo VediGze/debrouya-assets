@@ -45,26 +45,29 @@ def iconlist(rows, bg, head=None, rh=86):
 
 # ---------- dessins propres à cette édition ----------
 BETON="#C9C4BA"; BETON_D="#A9A398"; TROU="#5E6468"
-def maison_fers(x,y,s=1,rdc_fini=False,hl=None):
-    """Maison en béton pas finie : dalle du toit avec fers qui dépassent. rdc_fini : rez-de-chaussée peint et habitable.
+def maison_fers(x,y,s=1,rdc_fini=True,hl=None,mur="#F7D47A"):
+    """Maison antillaise dont l'étage attend : fers à béton sur la dalle, étage en pointillés.
+    rdc_fini=True : rez-de-chaussée peint, persiennes, habité (vue positive, règle du 07/12).
+    rdc_fini=False : béton brut clair, volets en bois fermés (intérieur pas fini, sans air de ruine).
     hl : 'rdc', 'studio' ou 'etage' pour surligner la partie qui peut se louer en premier."""
-    i=""
-    # étage attendu (pointillés)
-    i+=f'<rect x="-104" y="-236" width="208" height="104" fill="none" stroke="{GREY}" stroke-width="2.5" stroke-dasharray="8 7"/>'
-    if hl=="etage": i+=f'<rect x="-104" y="-236" width="208" height="104" fill="{MANGO}" opacity="0.85" stroke="{INK}" stroke-width="3"/>'
-    wall = WALL if rdc_fini else BETON
+    i=f'<rect x="-104" y="-236" width="208" height="104" fill="none" stroke="#7E8A8E" stroke-width="2.5" stroke-dasharray="8 7"/>'
+    if hl=="etage": i+=f'<rect x="-104" y="-236" width="208" height="104" fill="{MANGO}" opacity="0.9" stroke="{INK}" stroke-width="3"/>'
+    wall = mur if rdc_fini else "#DDD7CB"
     i+=f'<rect x="-110" y="-130" width="220" height="130" fill="{wall}" stroke="{INK}" stroke-width="3"/>'
-    if hl=="rdc": i+=f'<rect x="-110" y="-130" width="220" height="130" fill="{MANGO}" opacity="0.85" stroke="{INK}" stroke-width="3"/>'
-    if hl=="studio": i+=f'<rect x="20" y="-130" width="90" height="130" fill="{MANGO}" opacity="0.85" stroke="{INK}" stroke-width="3"/>'
-    i+=f'<rect x="-120" y="-142" width="240" height="14" fill="{BETON_D}" stroke="{INK}" stroke-width="3"/>'
+    if hl=="rdc": i+=f'<rect x="-110" y="-130" width="220" height="130" fill="{MANGO}" opacity="0.9" stroke="{INK}" stroke-width="3"/>'
+    if hl=="studio": i+=f'<rect x="20" y="-130" width="90" height="130" fill="{MANGO}" opacity="0.9" stroke="{INK}" stroke-width="3"/>'
+    i+=f'<rect x="-120" y="-142" width="240" height="14" fill="#D9D3C7" stroke="{INK}" stroke-width="3"/>'
     for k in range(7):
         xx=-108+k*36
-        i+=f'<path d="M{xx} -142 v-34 q0 -6 5 -8" stroke="#7A4E2D" stroke-width="4" fill="none" stroke-linecap="round"/>'
-    if rdc_fini:
-        i+=f'<rect x="-86" y="-100" width="46" height="40" fill="{TEAL_M}" stroke="{INK}" stroke-width="3"/><rect x="40" y="-100" width="46" height="40" fill="{TEAL_M}" stroke="{INK}" stroke-width="3"/>'
-        i+=f'<rect x="-18" y="-80" width="36" height="80" fill="{TEAL}" stroke="{INK}" stroke-width="3"/>'
-    else:
-        i+=f'<rect x="-86" y="-100" width="46" height="40" fill="{TROU}"/><rect x="40" y="-100" width="46" height="40" fill="{TROU}"/><rect x="-18" y="-80" width="36" height="80" fill="{TROU}"/>'
+        i+=f'<path d="M{xx} -142 v-30 q0 -6 5 -8" stroke="#8A5A3C" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    for wx in (-86,40):
+        if rdc_fini:
+            i+=(f'<rect x="{wx}" y="-100" width="46" height="40" fill="#CFEAF4" stroke="{INK}" stroke-width="3"/><path d="M{wx+23} -100 v40" stroke="{INK}" stroke-width="2"/>'
+                f'<rect x="{wx-14}" y="-100" width="14" height="40" fill="{TEAL}" stroke="{INK}" stroke-width="2.5"/><rect x="{wx+46}" y="-100" width="14" height="40" fill="{TEAL}" stroke="{INK}" stroke-width="2.5"/>')
+        else:
+            i+=f'<rect x="{wx}" y="-100" width="46" height="40" fill="#C9A27A" stroke="{INK}" stroke-width="3"/>'+"".join(f'<path d="M{wx+4} {-92+k*9} h38" stroke="#9C7652" stroke-width="2.5"/>' for k in range(4))
+    door = TEAL if rdc_fini else "#B88A5E"
+    i+=f'<rect x="-18" y="-80" width="36" height="80" fill="{door}" stroke="{INK}" stroke-width="3"/><circle cx="10" cy="-40" r="3" fill="{WHITE}"/>'
     return G(x,y,s,i)
 def zzz(x,y,s=1,col=TEAL_D):
     return txt(x,y,"z",22*s,col,800)+txt(x+16*s,y-18*s,"z",28*s,col,800)+txt(x+36*s,y-42*s,"z",34*s,col,800)
@@ -78,25 +81,26 @@ RODRIGUE=lambda x,y,s,h: perso(x,y,s,TEAL_M,skin="metis",humeur=h)
 
 # 01 COUVERTURE
 ban=base64.b64encode(open(sys.argv[2],"rb").read()).decode()
-ico=maison_fers(300,520,0.55)+piece(392,478,15)+piece(414,462,13)+zzz(430,448,0.8,PEACH)
+ico=palmier_vert(196,520,0.62)+maison_fers(300,520,0.55,mur="#F5A9B8")+buisson_fleuri(238,520,0.6)+piece(392,478,15)+piece(414,462,13)+zzz(430,448,0.8,PEACH)
 out["01-hero"]=hero(ban,155,P.get("t1","L’argent qui dort"),P.get("t2","dans les fers à béton"),ico)
 
-# 01b LA ROUTE : ces maisons qu'on voit partout
-g=f'<rect x="0" y="280" width="600" height="90" fill="#9AA0A3"/><path d="M0 322 H600" stroke="{WHITE}" stroke-width="5" stroke-dasharray="30 22"/>'
-g+=f'<rect x="0" y="262" width="600" height="20" fill="{PEACH}"/>'+soleil(540,56,24)
-g+=maison_fers(130,272,0.62)+palmier(262,272,0.8)+maison_fers(400,272,0.72)+maison_fers(560,272,0.42)
-out["01b-route"]=svg(600,370,g,TEAL_L)
+# 01b LA ROUTE : ces maisons qu'on voit partout, sous le soleil des Antilles
+g=decor(600,370,262,soleil_x=540)
+g+=f'<rect x="0" y="286" width="600" height="64" fill="#8D9397"/><path d="M0 318 H600" stroke="{WHITE}" stroke-width="5" stroke-dasharray="30 22"/><rect x="0" y="350" width="600" height="20" fill="{GRASS}"/>'
+g+=palmier_vert(28,272,0.85)+maison_fers(150,272,0.6,mur="#F7D47A")+bananier(256,272,0.85)+buisson_fleuri(234,276,0.7)
+g+=maison_fers(388,272,0.68,mur="#9ED9CF")+buisson_fleuri(470,278,0.65,HIBISCUS)+palmier_vert(500,272,0.9)+maison_fers(590,272,0.5,mur="#F5A9B8")
+out["01b-route"]=svg(600,370,g)
 
 # 02 CE QUE FAIT TON ARGENT PENDANT CE TEMPS
 out["02-dort"]=iconlist([
   (lambda cx,cy: piece(cx-12,cy+12,17)+piece(cx+10,cy-2,15)+zzz(cx+14,cy-14,0.55),"Ton argent ne te rapporte","aucun loyer."),
-  (lambda cx,cy: maison_fers(cx,cy+30,0.22),"Il ne t’apporte","ni confort, ni toit."),
+  (lambda cx,cy: maison_fers(cx,cy+30,0.22,rdc_fini=False),"Il ne t’apporte","ni confort, ni toit."),
   (lambda cx,cy: soleil(cx-14,cy-14,12)+nuage(cx+8,cy+6,0.6),"Il vieillit avec le chantier, au soleil,","sous la pluie et dans l’air marin."),
 ],MANGO_L)
 
 # 03 QUAND LE PERMIS N'EST PLUS VALABLE (le cas du lecteur, chantier commencé, en premier)
 g=""; y=24
-for ic,t,ls_ in [(lambda cx,cy: maison_fers(cx,cy+46,0.36)+f'<circle cx="{cx+34}" cy="{cy-44}" r="15" fill="{MANGO}"/><rect x="{cx+27}" y="{cy-52}" width="5" height="16" fill="{WHITE}"/><rect x="{cx+36}" y="{cy-52}" width="5" height="16" fill="{WHITE}"/>',
+for ic,t,ls_ in [(lambda cx,cy: maison_fers(cx,cy+46,0.36,rdc_fini=False)+f'<circle cx="{cx+34}" cy="{cy-44}" r="15" fill="{MANGO}"/><rect x="{cx+27}" y="{cy-52}" width="5" height="16" fill="{WHITE}"/><rect x="{cx+36}" y="{cy-52}" width="5" height="16" fill="{WHITE}"/>',
                   "Ton chantier a déjà commencé ?",["Après les 3 premières années du permis,","s’il s’arrête plus d’un an d’affilée,","ton permis n’est plus valable."]),
                  (lambda cx,cy: calendrier(cx,cy+40,0.62),
                   "Ton chantier n’a pas encore commencé ?",["S’il ne démarre pas dans les 3 ans","qui suivent l’obtention du permis,","ton permis n’est plus valable."])]:
@@ -133,11 +137,11 @@ g+=lignes(300,262,["Tu peux le prolonger d’un an, jusqu’à 2 fois,","si les 
 out["11-prolonger"]=svg(600,330,g,TEAL_L)
 
 # 11b LE JOUR OÙ LE MAÇON ARRIVE
-g=f'<rect x="0" y="320" width="600" height="50" fill="{PEACH}"/>'+maison_fers(512,320,0.5)
+g=decor(600,370,320,soleil_x=60,nuages=((200,50),(420,70)))+palmier_vert(590,320,0.8)+maison_fers(512,320,0.5,mur="#9ED9CF")
 g+=perso(372,320,1.0,TEAL,skin="blanc",chev="blond",humeur="surpris")+casque(372,320,1.0)
 g+=G(416,252,0.55,f'<rect x="-40" y="-36" width="80" height="36" rx="5" fill="{MANGO_D}" stroke="{INK}" stroke-width="3"/><path d="M-18 -36 v-10 h36 v10" fill="none" stroke="{INK}" stroke-width="4"/>')
 g+=TU(112,320,1.0,"triste",bras="tend")+document(214,300,0.72,lignes=4)+f'<g transform="translate(216 236) rotate(-14)"><rect x="-50" y="-17" width="100" height="34" rx="5" fill="{WHITE}" stroke="{MANGO}" stroke-width="3.5"/>'+txt(0,8,"PÉRIMÉ",20,MANGO_D,800,ls=1)+"</g>"
-out["11b-macon"]=svg(600,370,g,TEAL_L)
+out["11b-macon"]=svg(600,370,g)
 
 # 12 CE QUI PEUT SE LOUER EN PREMIER
 out["12-parties"]=iconlist([
@@ -147,16 +151,17 @@ out["12-parties"]=iconlist([
 ],TEAL_L,head="CE QUI PEUT SE LOUER EN PREMIER",rh=106)
 
 # 13 LES DEVIS SERVENT AUSSI À LA BANQUE
-g=f'<rect x="0" y="320" width="600" height="50" fill="{PEACH}"/>'+banque(450,320,1.0)
+g=decor(600,370,320,mer=False,soleil_x=548)+palmier_vert(310,320,0.75)+buisson_fleuri(570,324,0.7)+banque(450,320,1.0)
 g+=TU(170,320,1.05,"joie",bras="tend")+document(258,276,0.4,titre="DEVIS",lignes=3)+document(282,290,0.4,titre="DEVIS",lignes=3)
-out["13-banque"]=svg(600,370,g,MANGO_L)
+out["13-banque"]=svg(600,370,g)
 
 # 14 RODRIGUE, DEUX FAÇONS DE CONSTRUIRE
 g=""
 for y,fill,col,t,amt,ls_,bad in [(20,GREY_L,INK,"S’il continue comme avant","0 €",["de loyers sur les","3 prochaines années."],True),
                                  (262,TEAL,WHITE,"S’il met le rez-de-chaussée au travail","18 000 €",["de loyers sur 3 ans, soit 30 mois","à 600 €, après 6 mois de travaux."],False)]:
     g+=f'<rect x="24" y="{y}" width="552" height="230" rx="18" fill="{fill}"/>'
-    g+=maison_fers(208,y+206,0.5,rdc_fini=not bad)+RODRIGUE(82,y+206,0.82,"triste" if bad else "joie")
+    g+=f'<ellipse cx="150" cy="{y+206}" rx="122" ry="12" fill="{GRASS}"/>'
+    g+=maison_fers(208,y+206,0.5,rdc_fini=not bad,mur="#F7D47A")+RODRIGUE(82,y+206,0.82,"triste" if bad else "joie")
     g+=lignes(420,y+56,[t] if len(t)<26 else ["S’il met le rez-de-chaussée","au travail"],19,col,800,25)
     g+=txt(420,y+134,amt,40,(MANGO_D if bad else PEACH),800)+lignes(420,y+170,ls_,17,col,600,23)
 out["14-rodrigue"]=svg(600,512,g,MANGO_L)
@@ -167,12 +172,12 @@ def sac_ciment(x,y,s=1):
 def fenetre(x,y,s=1):
     return G(x,y,s,f'<rect x="-40" y="-96" width="80" height="96" rx="4" fill="{TEAL}" stroke="{INK}" stroke-width="3"/><rect x="-30" y="-86" width="27" height="76" fill="#CFE8F2"/><rect x="3" y="-86" width="27" height="76" fill="#CFE8F2"/>')
 # 02a PETIT À PETIT : un sac, une dalle, des fenêtres
-g=f'<rect x="0" y="236" width="600" height="34" fill="{PEACH}"/>'
+g=decor(600,270,236,soleil_x=None,nuages=((90,40),(520,34)))
 g+=sac_ciment(100,236,1.0)+piece(150,216,14)
-g+=maison_fers(300,236,0.48)
+g+=maison_fers(300,236,0.48,rdc_fini=False)
 g+=maison_fers(500,236,0.48,rdc_fini=False)+fenetre(460,214,0.42)+fenetre(540,214,0.42)
 g+=fleche(160,150,214,150,MANGO,5,gap=6)+fleche(372,150,426,150,MANGO,5,gap=6)
-out["02a-petit"]=svg(600,270,g,MANGO_L)
+out["02a-petit"]=svg(600,270,g)
 
 # 12b DEUX FAÇONS DE FINANCER : même personne, deux rythmes
 g=""
@@ -193,10 +198,10 @@ out["12b-chemins"]=svg(600,370,g,MANGO_L)
 out["13c-calcul"]=calc_image([("LE CHANTIER DE RODRIGUE",[("","Les travaux qui restent","45 000 €"),("÷","ce qu’il met de côté par an","8 000 €"),("=","le temps qu’il lui faut","5 ou 6 ans")],WHITE,INK,None)],TEAL_L)
 
 # 13d PENDANT CE TEMPS, RODRIGUE PAIE SON LOYER
-g=f'<rect x="0" y="320" width="600" height="50" fill="{PEACH}"/>'
-g+=maison_fers(120,320,0.5)+RODRIGUE(270,320,1.0,"triste")+immeuble(492,320,0.9)
+g=decor(600,370,320,soleil_x=300,nuages=((140,60),(470,40)))+bananier(40,320,0.7)
+g+=maison_fers(130,320,0.5,rdc_fini=False)+RODRIGUE(270,320,1.0,"triste")+immeuble(492,320,0.9)
 g+=fleche(310,214,418,214,MANGO,6,gap=8)+piece(344,180,15)+piece(384,180,15)
-out["13d-loyer"]=svg(600,370,g,TEAL_L)
+out["13d-loyer"]=svg(600,370,g)
 
 if ONLY: out={k:v for k,v in out.items() if k in ONLY}
 dest=sys.argv[1]; os.makedirs(dest,exist_ok=True)
