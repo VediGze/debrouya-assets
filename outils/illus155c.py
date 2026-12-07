@@ -81,7 +81,14 @@ RODRIGUE=lambda x,y,s,h: perso(x,y,s,TEAL_M,skin="metis",humeur=h)
 
 # 01 COUVERTURE
 ban=base64.b64encode(open(sys.argv[2],"rb").read()).decode()
-ico=palmier_vert(196,520,0.62)+maison_fers(300,520,0.55,mur="#F5A9B8")+buisson_fleuri(238,520,0.6)+piece(392,478,15)+piece(414,462,13)+zzz(430,448,0.8,PEACH)
+_hc=os.path.join(os.path.dirname(sys.argv[2]),"..","155","hero-scene.jpg")
+if os.path.exists(_hc):
+    _b=base64.b64encode(open(_hc,"rb").read()).decode()
+    ico=(f'<defs><clipPath id="hc"><rect x="176" y="382" width="248" height="122" rx="16"/></clipPath></defs>'
+         f'<image href="data:image/jpeg;base64,{_b}" x="176" y="382" width="248" height="122" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc)"/>'
+         f'<rect x="176" y="382" width="248" height="122" rx="16" fill="none" stroke="{WHITE}" stroke-width="4"/>')
+else:
+    ico=palmier_vert(196,520,0.62)+maison_fers(300,520,0.55,mur="#F5A9B8")+buisson_fleuri(238,520,0.6)+piece(392,478,15)+piece(414,462,13)+zzz(430,448,0.8,PEACH)
 out["01-hero"]=hero(ban,155,P.get("t1","L’argent qui dort"),P.get("t2","dans les fers à béton"),ico)
 
 # 01b LA ROUTE : ces maisons qu'on voit partout, sous le soleil des Antilles
