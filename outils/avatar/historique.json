@@ -118,5 +118,25 @@
    "carnet",
    "salut"
   ]
+ },
+ {
+  "date": "2026-12-22",
+  "edition": 159,
+  "poses": [
+   "noel",
+   "pointe",
+   "pouce",
+   "bras-croises"
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "edition": 160,
+  "poses": [
+   "noel",
+   "telephone",
+   "menton",
+   "clin"
+  ]
  }
 ]
