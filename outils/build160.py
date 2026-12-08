@@ -119,6 +119,10 @@ A(f'<p style="margin:0 0 28px 0;text-align:center;">{social_btn("Instagram",LINK
 # ---------------- ARTICLE (depuis le fichier réécrit) ----------------
 import re as _re
 ALTS={
+"02b-annonce": "Dessin en trois cases. Ton annonce « T2 à louer » à 780 €, puis 3 mois sans appel, puis le bail signé à 680 €.",
+"05b-compare": "Dessin. Le locataire compare plusieurs annonces sur son téléphone.",
+"11b-carte": "Carte des loyers de la Martinique et de la Guadeloupe, commune par commune.",
+"12b-fourchette": "Ta fourchette va de 680 € à 790 €. Le loyer que tu gardes, 680 €. 11 mois loués, 1 mois vide.",
 "04-agent": "Dessin. À la fin de la visite, l’agent te dit « Celui-là, il se loue 780 € sans problème ! »",
 "05-deux-loyers": "Le loyer promis, c’est ce que l’agent t’annonce. Le loyer signé, c’est ce que le locataire accepte de payer.",
 "06-will": "Will, son téléphone à la main, te dit « Le marché a toujours le dernier mot. »",
