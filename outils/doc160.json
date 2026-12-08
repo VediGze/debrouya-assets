@@ -1,11 +1,63 @@
-{"images":{
-"04-agent":["(Dessin : à la fin de la visite, l’agent te dit)","*« Celui-là, il se loue 780 € sans problème ! »*"],
-"05-deux-loyers":["→ **Le loyer promis**, c’est ce que l’agent t’annonce.","→ **Le loyer signé**, c’est ce que le locataire accepte de payer."],
-"06-will":["*Le marché a toujours le dernier mot.*"],
-"09-will-methode":["*Quelques soirées de recherche, et ton calcul tient.*"],
-"10-grille":["Pour chaque annonce, note…","→ La commune et le quartier.","→ Le nombre de pièces et la surface.","→ Vide ou meublé.","→ Le loyer, et s’il comprend les charges.","→ La date de mise en ligne."],
-"11-semaines":["Trois semaines plus tard…","→ T2 vide à 680 €, LOUÉ. Partie vite.","→ T2 vide à 790 €, EN LIGNE. Toujours là."],
-"12-appel":["(Dessin : au téléphone avec une agence de gestion locative)","*« À quel loyer le mettre en location ? »*","*« Et en combien de temps il trouve preneur ? »*"],
-"13-calc":["Avec le loyer de l’agent :","→ 780 € × 12 mois : 9 360 €","→ − ce que coûte le bien sur l’année : 8 400 €","→ = ce qui reste sur l’année : **+ 960 €**","Avec le vrai loyer, et un mois vide :","→ 680 € × 11 mois : 7 480 €","→ − ce que coûte le bien sur l’année : 8 400 €","→ = ce qui reste sur l’année : **− 920 €**"],
-"14-exemple":["→ Au prix affiché, **− 920 €** par an, payés par ton salaire. Sur 20 ans de crédit, 18 400 €.","→ Au prix renégocié, **+ 280 €** par an, avec un crédit à 480 € par mois, mois sans locataire compris."]
-}}
+{
+"images": {
+"04-agent": [
+"(Dessin : à la fin de la visite, l’agent te dit)",
+"*« Celui-là, il se loue 780 € sans problème ! »*"
+],
+"05-deux-loyers": [
+"→ **Le loyer promis**, c’est ce que l’agent t’annonce.",
+"→ **Le loyer signé**, c’est ce que le locataire accepte de payer."
+],
+"06-will": [
+"*Le marché a toujours le dernier mot.*"
+],
+"09-will-methode": [
+"*Quelques soirées de recherche, et ton calcul tient.*"
+],
+"10-grille": [
+"Pour chaque annonce, note…",
+"→ La commune et le quartier.",
+"→ Le nombre de pièces et la surface.",
+"→ Vide ou meublé.",
+"→ Le loyer, et s’il comprend les charges.",
+"→ La date de mise en ligne."
+],
+"11-semaines": [
+"Trois semaines plus tard…",
+"→ T2 vide à 680 €, LOUÉ. Partie vite.",
+"→ T2 vide à 790 €, EN LIGNE. Toujours là."
+],
+"12-appel": [
+"(Dessin : au téléphone avec une agence de gestion locative)",
+"*« À quel loyer le mettre en location ? »*",
+"*« Et en combien de temps il trouve preneur ? »*"
+],
+"13-calc": [
+"Avec le loyer de l’agent :",
+"→ 780 € × 12 mois : 9 360 €",
+"→ − ce que coûte le bien sur l’année : 8 400 €",
+"→ = ce qui reste sur l’année : **+ 960 €**",
+"Avec le vrai loyer, et un mois vide :",
+"→ 680 € × 11 mois : 7 480 €",
+"→ − ce que coûte le bien sur l’année : 8 400 €",
+"→ = ce qui reste sur l’année : **− 920 €**"
+],
+"14-exemple": [
+"→ Au prix affiché, **− 920 €** par an, payés par ton salaire. Sur 20 ans de crédit, 18 400 €.",
+"→ Au prix renégocié, **+ 280 €** par an, avec un crédit à 480 € par mois, mois sans locataire compris."
+],
+"02b-annonce": [
+"(Dessin en trois cases : ton annonce « T2 à louer » à 780 €, puis « 3 mois » sans appel, puis le bail signé à 680 €)"
+],
+"05b-compare": [
+"(Dessin : le locataire compare plusieurs annonces sur son téléphone)"
+],
+"11b-carte": [
+"(Dessin : carte de la Martinique et de la Guadeloupe par commune, titre « Carte des loyers »)"
+],
+"12b-fourchette": [
+"→ Ta fourchette, de 680 € à 790 € : le loyer que tu gardes, 680 €.",
+"→ 11 mois loués, 1 mois vide."
+]
+}
+}

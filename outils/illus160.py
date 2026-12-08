@@ -30,7 +30,7 @@ def annonce(loyer,tag,tagcol,ok):
 # 01 COUVERTURE : le loyer rêvé, dans un nuage, au-dessus de l'immeuble
 ban=base64.b64encode(open(sys.argv[2],"rb").read()).decode()
 ic=immeuble(392,508,0.55)+perso(232,508,0.95,MANGO,skin="noir",cheveux="afro",femme=True,humeur="joie")+nuage(330,448,0.62)+txt(330,458,"780 € ?",26,MANGO_D,800)
-out["01-hero"]=hero(ban,160,"Ton loyer imaginaire","va te ruiner.",ic)
+out["01-hero"]=hero(ban,160,"Ce loyer imaginaire","va te ruiner",ic)
 if P.get("hero_only"):
     out={"01-hero":out["01-hero"]}
 else:
