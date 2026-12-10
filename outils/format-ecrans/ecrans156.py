@@ -126,7 +126,7 @@ S4 = f"""<div id="c" style="width:1200px;background:{CREAM};padding:60px 46px 70
  <div class="h" style="font-size:76px;margin-bottom:50px">Les 3&nbsp;protections que la loi te&nbsp;donne</div>
  {prot(1, "La réception")}
  <div style="position:relative;border:7px solid {INK};border-radius:30px;overflow:hidden">
-  <img src="{b64('src/04-reception.png')}" style="display:block;width:100%">
+  <img src="{b64('src/04-reception-haut.png')}" style="display:block;width:100%">
   <div class="cap" style="position:absolute;left:26px;right:26px;top:24px;font-size:40px;padding:20px 26px;box-shadow:8px 8px 0 {INK}">À la fin, tu signes le procès-verbal de réception. Si tu vois des défauts, tu les notes dessus <span style="color:{TEAL}">(les réserves).</span></div>
  </div>
  <div class="cap" style="margin-top:46px;font-size:44px;background:{OR};padding:26px 30px"><div style="font-size:30px;letter-spacing:3px;margin-bottom:8px">⚠️ LE PIÈGE</div>Un défaut visible non noté ce jour-là est considéré comme accepté. Tu ne pourras plus le faire réparer ensuite.</div>
