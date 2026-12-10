@@ -6,8 +6,11 @@ Hors-série du 30/12/2026 (origine du format) : `hs_ecrans.py` + `hs_mail.py`.
 - `ecransNNN.py` : chaque écran est une page HTML/CSS (police Inter, palette TEAL #136D68, TEALD #0D524E,
   OR #E57638, ORD #C65F25, INK #1E2A2F, CREAM #FBF5EC, MINT #D9EDEC, PEACH #FFD3AE) rendue en PNG 1200 px
   par Playwright (`locator("#c").screenshot`), puis compressée en JPG. Les illustrations Gemini (sans texte)
-  sont dans `src/`, les poses de Will dans `outils/avatar/`. GIF : 600 px, palette commune, 1re image = état final
-  (Outlook n'anime pas).
+  sont dans `src/`, les poses de Will dans `outils/avatar/`.
+- PAS D'ANIMATION dans le mail (décision de Steny du 10/12/2026 : pénible à la lecture). Les écrans qui avaient un GIF
+  (accroche, calcul) sont envoyés en JPG fixe = dernière image (état final) rendue en 1200 px.
+- BOUTONS : toujours dans `CELL` = cellule `align="center"` + `text-align:center` en ligne + tableau intérieur
+  `align="center"` `margin:0 auto`. Avec `align` seul, Apple Mail les affichait collés à gauche (10/12/2026).
 - `mailNNN.py <BASE>` : assemble le code LearnyBox (tableau crème max 600 px, aperçu caché, images collées sans
   espace, boutons HTML dans une cellule de la couleur des écrans voisins, texte complet de chaque écran dans `alt`).
   Sans argument : version locale + aperçu PDF d'une seule page (Playwright 414 px, `page_ranges="1"`).

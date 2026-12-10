@@ -21,7 +21,7 @@ for _n, _q in (("11-avant-apres", 58), ("12-mentorat", 66), ("00-bienvenue", 68)
     Image.open(f"{D}/work/{_n}.png").convert("RGB").save(f"{O}/{_n}.jpg", quality=_q, optimize=True, progressive=True)
 
 ALT = {
- "01-accroche.gif": "Ton conjoint te dit « Investir ? Ah non, pas question ! ». Ce « non » peut encore devenir un oui. Voici comment faire sans forcer.",
+ "01-accroche.jpg": "Ton conjoint te dit « Investir ? Ah non, pas question ! ». Ce « non » peut encore devenir un oui. Voici comment faire sans forcer.",
  "00-bienvenue.jpg": "Will te dit « Salut la famille ! ». Et bienvenue aux nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
  "00a-reseaux.jpg": "Et pour voir nos contenus avant tout le monde, rejoins-nous sur Instagram et YouTube.",
  "00b-programme.jpg": "Au programme aujourd’hui. 1, le projet qui s’arrête à cause de ton couple. 2, son « non » n’est pas un mur, c’est une question. 3, ta méthode en 4 étapes pour avancer à deux. 4, l’exemple chiffré, pour que ce soit clair.",
@@ -36,7 +36,7 @@ ALT = {
  "07-etape3.jpg": "Étape 3, écrivez vos règles du jeu. Un, le bien se paie à 100 % tout seul, sinon c’est non. Deux, notre épargne de sécurité, on n’y touche pas. Trois, avant chaque offre, on décide à deux. Ces règles le rassurent, car il sait où tu t’arrêtes. Et toi, tu n’as plus à tout renégocier.",
  "08-etape4.jpg": "Étape 4, faites le premier pas ensemble. « Et nous, combien pourrait-on emprunter ? » Un rendez-vous à deux avec la banque ou un courtier, ou une visite ensemble. Rien qui vous engage. Un projet que vous décidez à deux, vous le tenez à deux.",
  "09-didier.jpg": "Partie 4. L’exemple chiffré, pour que ce soit clair. Stéphanie veut un T2 à louer, Didier refuse. Pendant deux ans, ça bloque. Un jour, elle lui demande ce qui lui fait peur. « Mon frère paie chaque mois un appartement que le loyer ne couvre pas. Je ne veux pas vivre ça. » C’est un exemple fictif aux chiffres ronds, pas des prix de marché.",
- "10-calcul.gif": "Le T2 de Stéphanie et Didier, chaque mois. Le loyer, 700 €, moins le crédit, 490 €, moins les charges, la taxe foncière et l’assurance, 110 €. Il reste 100 €. Même avec un mois vide par an, il reste positif. Et leurs 6 000 € d’épargne restent à part.",
+ "10-calcul.jpg": "Le T2 de Stéphanie et Didier, chaque mois. Le loyer, 700 €, moins le crédit, 490 €, moins les charges, la taxe foncière et l’assurance, 110 €. Il reste 100 €. Même avec un mois vide par an, il reste positif. Et leurs 6 000 € d’épargne restent à part.",
  "11-avant-apres.jpg": "Le loyer couvre tout, leur budget est protégé. Alors Didier dit oui. Avant, deux ans à insister, 0 € par mois, aucun bien, et des disputes. Après, avec leurs règles écrites, 100 € de plus par mois, un T2 qui se paie tout seul. Même couple, même salaire, même île. Seule la question posée a changé. Donc non, ton conjoint ne freine pas ton projet. Il t’aide à le solidifier.",
  "13-fin.jpg": "C’était Will. Ciao, et bon Nwèl !",
 }
@@ -78,14 +78,16 @@ else:
     tem = p(PH("[TÉMOIGNAGE À AJOUTER]"), size=16)
 nbab = f"<strong>{NB}</strong>" if NB else PH("[NB ABONNÉS]")
 
-CELL = lambda inner, pb: f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BG}" align="center" style="background:{BG};padding:0 8px {pb}px 8px;">{inner}</td></tr></table>'
-B = [img("01-accroche.gif"), img("00-bienvenue.jpg"),
+# boutons centrés : align + text-align en ligne + tableau centré (certaines messageries ignorent align seul)
+CELL = lambda inner, pb: (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BG}" align="center" style="background:{BG};padding:0 8px {pb}px 8px;text-align:center;">'
+                          f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td align="center" style="text-align:center;">{inner}</td></tr></table></td></tr></table>')
+B = [img("01-accroche.jpg"), img("00-bienvenue.jpg"),
      CELL(btn("Invite tes amis à&nbsp;s’abonner&nbsp;→", LINK_SUB, ORANGE, INK, INK), 4),
      img("00a-reseaux.jpg"),
      CELL(social("Instagram", LINK_IG, "instagram") + social("YouTube", LINK_YT, "youtube"), 18),
      img("00b-programme.jpg"), img("00c-temoignage.jpg"),
      img("02-tiroir.jpg"), img("03-bien-commun.jpg"), img("04-iceberg.jpg"), img("05-etape1.jpg"), img("06-etape2.jpg"),
-     img("07-etape3.jpg"), img("08-etape4.jpg"), img("09-didier.jpg"), img("09b-methode.jpg"), img("10-calcul.gif"), img("11-avant-apres.jpg"),
+     img("07-etape3.jpg"), img("08-etape4.jpg"), img("09-didier.jpg"), img("09b-methode.jpg"), img("10-calcul.jpg"), img("11-avant-apres.jpg"),
      img("12-mentorat.jpg"),
      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#F4E6D2" align="center" style="background:#F4E6D2;padding:18px 20px 20px 20px;">'
      + p("Qu’as-tu pensé de cette édition ? Dis-le-nous en répondant à ce mail (on lit tout !).", size=15, color=INK, align="center", mb=0) + '</td></tr></table>']

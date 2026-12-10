@@ -19,7 +19,7 @@ PH = lambda t: f'<span style="background:#FFF3A0;color:#B00020;font-weight:bold;
 # poids : l'image la plus lourde repasse sous 300 Ko
 
 ALT = {
- "01-accroche.gif": "Au début, l’artisan te dit « Paie la moitié et je commence demain ! ». Il démolit, revient une fois, puis deux… Et puis… plus rien. Ton chantier peut ruiner ton investissement. Et voici comment te protéger.",
+ "01-accroche.jpg": "Au début, l’artisan te dit « Paie la moitié et je commence demain ! ». Il démolit, revient une fois, puis deux… Et puis… plus rien. Ton chantier peut ruiner ton investissement. Et voici comment te protéger.",
  "00-bienvenue.jpg": "Will te dit « Salut la famille ! ». Et bienvenue aux 74 nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
  "00a-reseaux.jpg": "Et pour voir nos contenus avant tout le monde, rejoins-nous sur Instagram et YouTube.",
  "00b-programme.jpg": "Au programme aujourd’hui. 1, le chantier qui s’arrête. 2, les 3 protections que la loi te donne. 3, ta méthode en 4 étapes pour sécuriser tes travaux. 4, l’exemple chiffré, pour que ce soit clair.",
@@ -35,7 +35,7 @@ ALT = {
  "10-etape3.jpg": "Étape 3, réceptionne par écrit, sans te presser. Ouvre les robinets, teste chaque prise, manœuvre les fenêtres, vérifie les joints et prends des photos datées. Si tu es loin, fais-toi accompagner ce jour-là par un architecte ou un expert en bâtiment.",
  "11-etape4.jpg": "Étape 4, garde ton dossier chantier 10 ans. Devis signé, attestation d’assurance, factures, photos et procès-verbal de réception, tout au même endroit. Si un défaut apparaît, écris en recommandé avec accusé de réception en fixant un délai pour réparer. Un chantier, ça se surveille avec un stylo autant qu’avec un niveau.",
  "12-exemple.jpg": "Partie 4. L’exemple chiffré, pour que ce soit clair. Prenons un T2 en Martinique, un devis de 20 000 € TTC et un loyer prévu de 650 € par mois (exemple fictif). Tu verses soit 10 000 € dès la signature, soit 3 000 € au départ puis au fur et à mesure. L’artisan disparaît après la démolition, avec seulement 2 000 € de travaux faits.",
- "13-calcul.gif": "Si tu verses la moitié au départ : 10 000 € versés moins 2 000 € de travaux faits, 8 000 € payés pour rien. Si tu paies au fur et à mesure : 3 000 € versés moins 2 000 €, 1 000 € payés pour rien. Dans les deux cas, 4 mois de retard, soit 2 600 € de loyers perdus.",
+ "13-calcul.jpg": "Si tu verses la moitié au départ : 10 000 € versés moins 2 000 € de travaux faits, 8 000 € payés pour rien. Si tu paies au fur et à mesure : 3 000 € versés moins 2 000 €, 1 000 € payés pour rien. Dans les deux cas, 4 mois de retard, soit 2 600 € de loyers perdus.",
  "14-fin.jpg": "Je ne vais pas te raconter d’histoires, aucun chantier n’est garanti sans souci. Mais quand chaque euro suit l’avancement, tu risques moins gros. Ton artisan construit les murs. Toi, tu construis les protections.",
  "15-mentorat.jpg": "Tu veux être accompagné ? 1, on regarde ta situation. 2, on définit ta stratégie. 3, on crée ton plan d’action sur mesure. Et surtout, on avance ensemble. Intéressé ? Réponds simplement à ce mail avec ce mot, MENTORAT. Et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation. C’était Will. Ciao !",
  "16-ps.jpg": "P.S. Ton patrimoine locatif atteint au moins 500 000 € ? Mets ton expérience chantier au service d’autres investisseurs comme coach chez MentorExpert Outsider School.",
@@ -78,14 +78,16 @@ else:
     tem = p(PH("[TÉMOIGNAGE À AJOUTER]"), size=16)
 nbab = f"<strong>{NB}</strong>" if NB else PH("[NB ABONNÉS]")
 
-CELL = lambda inner, pb: f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BG}" align="center" style="background:{BG};padding:0 8px {pb}px 8px;">{inner}</td></tr></table>'
-B = [img("01-accroche.gif"), img("00-bienvenue.jpg"),
+# boutons centrés : align + text-align en ligne + tableau centré (certaines messageries ignorent align seul)
+CELL = lambda inner, pb: (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BG}" align="center" style="background:{BG};padding:0 8px {pb}px 8px;text-align:center;">'
+                          f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td align="center" style="text-align:center;">{inner}</td></tr></table></td></tr></table>')
+B = [img("01-accroche.jpg"), img("00-bienvenue.jpg"),
      CELL(btn("Invite tes amis à&nbsp;s’abonner&nbsp;→", LINK_SUB, ORANGE, INK, INK), 4),
      img("00a-reseaux.jpg"),
      CELL(social("Instagram", LINK_IG, "instagram") + social("YouTube", LINK_YT, "youtube"), 18),
      img("00b-programme.jpg"), img("00c-temoignage.jpg"),
      img("02-abandon.jpg"), img("03-cout.jpg"), img("04-reception.jpg"), img("05-garanties.jpg"), img("06-decennale.jpg"), img("07-retenue.jpg"),
-     img("08-etape1.jpg"), img("09-etape2.jpg"), img("10-etape3.jpg"), img("11-etape4.jpg"), img("12-exemple.jpg"), img("13-calcul.gif"), img("14-fin.jpg"), img("15-mentorat.jpg"),
+     img("08-etape1.jpg"), img("09-etape2.jpg"), img("10-etape3.jpg"), img("11-etape4.jpg"), img("12-exemple.jpg"), img("13-calcul.jpg"), img("14-fin.jpg"), img("15-mentorat.jpg"),
      img("16-ps.jpg"), CELL(btn("Découvrir la mission de coach&nbsp;→", "https://www.mouvementlyannaj.com/newsletter-devenir-coach/", ORANGE, INK, INK), 18),
      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#F4E6D2" align="center" style="background:#F4E6D2;padding:18px 20px 20px 20px;">'
      + p("Qu’as-tu pensé de cette édition ? Dis-le-nous en répondant à ce mail (on lit tout !).", size=15, color=INK, align="center", mb=0) + '</td></tr></table>']
