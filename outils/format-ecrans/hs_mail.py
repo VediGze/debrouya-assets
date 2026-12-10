@@ -50,7 +50,7 @@ html = ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="
         '<body style="margin:0;padding:0;background:#FBF5EC;background-color:#FBF5EC;">\n<!-- ===== DÉBUT DU BLOC À COLLER DANS LE BLOC HTML DE LEARNYBOX ===== -->\n'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FBF5EC" style="background:#FBF5EC;background-color:#FBF5EC;"><tr><td align="center" style="padding:0 0 30px 0;">\n'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;"><tr><td>\n'
-        f'<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{PREVIEW}{"&zwnj;&nbsp;" * 90}</div>\n'
+        f'<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{PREVIEW}\n{chr(10).join(["&zwnj;&nbsp;" * 30] * 3)}</div>\n'
         + "\n".join(B) + '\n</td></tr></table></td></tr></table>\n<!-- ===== FIN DU BLOC ===== -->\n</body></html>\n')
 
 if BASE:
