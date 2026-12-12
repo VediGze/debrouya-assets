@@ -83,33 +83,35 @@ S1 = wrap(TEAL, f"""
 
 # ---------- 2 ----------
 S2 = wrap(CREAM, f"""
- <div class="h" style="font-size:64px;margin-bottom:34px">Donc petit retour en arrière.</div>
  <div class="fr">
   <img class="bg" src="{b64('src/02-valeur.png')}">
-  <div style="position:absolute;left:34px;right:34px;top:26px">{ink(nb("Depuis des mois, tu reçois de la valeur grâce au Journal Débrouya, à nos vidéos, à mes immersions, à mes challenges et à mes bootcamps sur l’immobilier."), fs=42)}</div>
- </div>""")
+  <div style="position:absolute;left:34px;right:34px;top:26px">{ink("Petit retour en arrière.", fs=60, w=900)}{ink(nb("Depuis des mois, tu reçois gratuitement toute notre valeur sur l’immobilier."), fs=46, extra="margin-top:10px")}</div>
+  {tag(P(30), P(268), "Immersions et bootcamps", fs=38, rot=-2)}
+  {tag(P(170), P(528), "Nos vidéos", bg="#136D68", fg="#fff", fs=38, rot=-3)}
+  {tag(P(400), P(812), "Le Journal Débrouya", bg="#E57638", fg="#fff", fs=38, rot=2)}
+ </div>""", pad="46px 46px 50px")
 
 # ---------- 3 ----------
-LIST3 = [("03a-financement", "les clés pour te faire financer par les banques (le financement créatif)"),
-         ("03b-complement", "la méthode pour te créer un complément de revenu de 750 € par bien, même en pleine crise"),
-         ("03c-biens", "les astuces pour trouver des biens rentables, et pourquoi Leboncoin est souvent le pire endroit"),
-         ("03d-erreurs", "les erreurs fatales à ne pas commettre en immobilier"),
-         ("03e-lives", "des lives et sessions de questions-réponses en illimité pour lever tes blocages")]
-cards3 = "".join(f"""<div style="display:flex;align-items:center;gap:24px;background:#fff;border:6px solid {INK};border-radius:24px;box-shadow:8px 8px 0 {INK};padding:10px 26px 10px 10px;margin-bottom:26px">
- <img src="{b64('src/' + f + '.png')}" style="flex:none;width:170px;height:170px;object-fit:cover;object-position:center 45%">
- <div style="font-size:40px;line-height:1.22;font-weight:700"><b style="color:{OR}">→</b> {nb(t)}</div></div>""" for f, t in LIST3)
+LIST3 = [("03a-financement", "le financement créatif pour convaincre les banques"),
+         ("03b-complement", "un complément de 750 € par bien"),
+         ("03c-biens", "comment trouver des biens hors Leboncoin"),
+         ("03d-erreurs", "les erreurs fatales à éviter"),
+         ("03e-lives", "des lives pour lever tes blocages")]
+cards3 = "".join(f"""<div style="display:flex;align-items:center;gap:26px;background:#fff;border:6px solid {INK};border-radius:24px;box-shadow:8px 8px 0 {INK};padding:8px 26px 8px 8px;margin-bottom:24px">
+ <div style="flex:none;width:210px;height:210px;overflow:hidden;border-radius:16px"><img src="{b64('src/' + f + '.png')}" style="width:210px;height:210px;transform:scale(1.45);transform-origin:center 48%"></div>
+ <div style="font-size:46px;line-height:1.18;font-weight:800">{nb(t)}</div></div>""" for f, t in LIST3)
 S3 = wrap(MINT, f'<div class="h" style="font-size:64px;margin-bottom:34px">Tu y as trouvé&nbsp;:</div>{cards3}', pad="60px 46px 40px")
 
 # ---------- 4 ----------
 S4 = wrap(CREAM, f"""
  <div class="fr">
   <img class="bg" src="{b64('src/04-challenges.png')}">
-  <div style="position:absolute;left:34px;right:34px;top:26px">{ink(nb("On a même lancé des challenges de 3 jours pour t’aider à trouver ton premier bien rentable et ton financement."), fs=46)}</div>
+  <div style="position:absolute;left:34px;right:34px;top:26px">{ink(nb("On a même lancé des challenges de 3 jours pour t’aider à trouver ton premier bien et ton financement."), fs=48)}</div>
   <div class="pill" style="position:absolute;left:{P(610)}px;top:{P(545)}px">Jour 1</div>
   <div class="pill" style="position:absolute;left:{P(600)}px;top:{P(345)}px">Jour 2</div>
   <div class="pill" style="position:absolute;left:{P(890)}px;top:{P(430)}px">Jour 3</div>
  </div>
- <div class="h" style="font-size:56px;margin-top:40px">Le but&nbsp;? <span style="color:{TEAL}">Que tu agisses, que tu sautes le pas, que tu passes enfin à l’action.</span></div>""")
+ <div class="h" style="font-size:62px;margin-top:40px">Le but&nbsp;? <span style="color:{TEAL}">Que tu passes enfin à l’action.</span></div>""")
 
 # ---------- 5 ----------
 S5 = wrap(INK, f"""
@@ -126,7 +128,7 @@ S6 = wrap(PEACH, f"""
  <div class="t" style="font-size:48px;margin-bottom:30px">Alors la vraie question à se poser, c’est&nbsp;:</div>
  <div class="fr">
   <img class="bg" src="{b64('src/06-william.png')}">
-  <div style="position:absolute;left:34px;top:28px;width:{P(500)}px">{arrows(["Pourquoi ?", "Qu’est-ce qui te bloque ?", "Comment ce jeune Antillais a-t-il pu le faire avec 46 000 € de dettes, et pas toi ?"], fs=40)}</div>
+  <div style="position:absolute;left:34px;top:28px;width:{P(470)}px">{arrows(["Pourquoi ?", "Qu’est-ce qui te bloque ?", "Comment a-t-il pu le faire avec 46 000 € de dettes, et pas toi ?"], fs=42)}</div>
  </div>""")
 
 # ---------- 7 ----------
@@ -169,11 +171,10 @@ S9 = wrap(PEACH, f"""
 
 # ---------- 10 ----------
 S10 = wrap(MINT, f"""
- <div class="h" style="font-size:58px">En fait, ton cerveau crée <span style="color:{TEAL}">de fausses barrières</span>, pour que tu ne sortes pas de ta zone de confort.</div>
- <div class="t" style="margin:22px 0 40px">Et ne t’inquiète pas, on est tous pareils à ce niveau-là.</div>
+ <div class="h" style="font-size:60px;margin-bottom:40px">Ton cerveau crée <span style="color:{TEAL}">de fausses barrières</span> pour te garder dans ta zone de confort.</div>
  <div class="fr">
   <img class="bg" src="{b64('src/10-barrieres.png')}">
-  <div style="position:absolute;left:34px;right:34px;top:30px"><div class="cap" style="background:{OR};font-size:48px;padding:22px 30px">Donc le vrai problème n’est pas d’avoir ces pensées, <span style="color:#fff">mais d’y croire…</span></div></div>
+  <div style="position:absolute;left:34px;right:34px;top:30px"><div class="cap" style="background:{OR};font-size:54px;padding:22px 30px">Le vrai problème, <span style="color:#fff">c’est d’y croire…</span></div></div>
   {tag(P(170), P(468), "La crise", fs=36, rot=-3)}
   {tag(P(410), P(460), "Les taux", fs=36, rot=2)}
   {tag(P(640), P(474), "Les banques", fs=36, rot=-2)}
@@ -186,10 +187,9 @@ def portrait(nm, label):
     return (f'<div style="flex:1;text-align:center"><img src="{b64(f"{W}/p-{nm}.png")}" style="width:230px;height:230px;border-radius:50%;border:7px solid {INK};background:#fff;box-shadow:8px 8px 0 {INK}">'
             f'<div style="margin-top:20px;font-weight:900;font-size:40px;color:#fff">{label}</div></div>')
 S11 = wrap(TEAL, f"""
- <div class="h" style="font-size:60px;color:#fff">Et c’est la seule chose qui te sépare de Denise, William, Lionel et Suzanne.</div>
+ <div class="h" style="font-size:58px;color:#fff">Leur petite voix leur disait exactement la même chose.</div>
  <div style="display:flex;gap:10px;margin:50px 0 50px">{portrait('denise', 'Denise')}{portrait('william', 'William')}{portrait('lionel', 'Lionel')}{portrait('suzanne', 'Suzanne')}</div>
- <div class="t" style="color:{PEACH}">Parce qu’il y a encore peu de temps, leur petite voix leur murmurait exactement les mêmes phrases.</div>
- <div class="cap" style="margin-top:40px;font-size:48px">Mais eux, ils ont arrêté d’y croire et <span style="color:{TEAL}">se sont fait accompagner par notre équipe Outsider.</span></div>""")
+ <div class="h" style="font-size:54px;color:{PEACH}">Mais eux ont arrêté d’y croire et <span style="color:#fff">se sont fait accompagner par notre équipe Outsider.</span></div>""")
 
 # ---------- 12 ----------
 s = k(1200)
@@ -198,14 +198,14 @@ def amount(x, y, big, small, hi=False):
     return (f'<div style="position:absolute;left:{x}px;top:{y}px;text-align:center;background:{bg};border:7px solid {INK};border-radius:24px;box-shadow:8px 8px 0 {INK};padding:10px 24px 12px">'
             f'<div style="font-weight:900;font-size:66px;line-height:1;color:{c}">{big}</div><div style="font-weight:800;font-size:30px;color:{c};margin-top:6px">{small}</div></div>')
 S12 = wrap(MINT, f"""
- <div class="t" style="font-size:46px;margin-bottom:40px">{nb("Résultat, le total investi par nos membres accompagnés est passé de 5 M€ il y a 3 ans à 14,9 M€ il y a 2 ans, puis à 24 M€ aujourd’hui.")}</div>
  <div class="fr">
   <img class="bg" src="{b64('src/12-croissance.png')}">
+  <div style="position:absolute;left:34px;top:30px;width:{P(760)}px">{ink("Le total investi par nos membres accompagnés", fs=56, w=900)}</div>
   {amount(round(40*s), round(470*s), "5&nbsp;M€", "il y a 3&nbsp;ans")}
   {amount(round(420*s), round(350*s), "14,9&nbsp;M€", "il y a 2&nbsp;ans")}
   {amount(round(850*s), round(150*s), "24&nbsp;M€", "aujourd’hui", True)}
  </div>
- <div class="h" style="font-size:54px;margin-top:42px">Pourtant, ils avaient les mêmes doutes que toi. <span style="color:{TEAL}">Donc s’ils ont réussi, toi aussi tu peux y arriver.</span> Regarde.</div>""")
+ <div class="h" style="font-size:58px;margin-top:42px">Pourtant, ils avaient les mêmes doutes que toi. <span style="color:{TEAL}">Regarde.</span></div>""")
 
 # ---------- 13 à 16 · les parcours ----------
 def parcours(img, name, sub, paras, foot="", st=()):
@@ -218,36 +218,32 @@ def parcours(img, name, sub, paras, foot="", st=()):
    <div style="font-weight:700;font-size:34px;line-height:1.2;margin-top:8px">{nb(sub)}</div></div>
   {"".join(tag(P(x), P(y), t, bg=bg, fg=fg, fs=40, rot=r) for x, y, t, bg, fg, r in st)}
  </div>
- <div class="cap" style="margin-top:40px;font-weight:700;font-size:42px;line-height:1.28;padding:30px 34px 14px">{body}</div>{foot}""")
+ <div style="margin-top:38px;font-weight:700;font-size:48px;line-height:1.25">{body}</div>{foot}""")
 S13 = parcours("13-denise", "Denise", "Retraitée de plus de 70 ans, en Guyane",
                st=((40, 252, "90&nbsp;000&nbsp;€ de financement", "#E57638", "#fff", -2), (430, 318, "3 logements meublés", "#fff", "#1E2A2F", 2), (660, 40, "Loyers ×&nbsp;2", "#136D68", "#fff", -3)),
-               paras=["Les banques refusaient de lui prêter à cause de son âge, et elle était prête à brader sa maison familiale.",
-                "Avec l’accompagnement, elle obtient <b style=\"color:#C65F25\">un financement de 90 000 €</b>, divise sa maison en 3 logements meublés, détenus dans une SCI (une société créée pour posséder de l’immobilier), et <b style=\"color:#136D68\">double ses loyers.</b>"])
-S14 = parcours("14-william", "William", "Agent RATP. C’est lui, le jeune Antillais du début.",
-               st=((40, 245, "46&nbsp;000&nbsp;€ de dettes", "#fff", "#C65F25", -2), (60, 352, "↓ deux mois plus tard", "#FBF5EC", "#1E2A2F", 0), (40, 455, "Maison de 5&nbsp;chambres", "#136D68", "#fff", -2), (60, 565, "+1&nbsp;400&nbsp;€ par mois", "#E57638", "#fff", 2)),
-               paras=["Avec ses 46 000 € de dettes, il commence par remettre ses finances à plat et regrouper ses crédits. Deux mois plus tard, il s’achète <b style=\"color:#136D68\">une maison de 5 chambres.</b>",
-                "Elle lui laisse <b style=\"color:#C65F25\">1 400 € de plus par mois</b>, une fois tout payé. Il a même pu quitter son emploi à la RATP."])
+               paras=["Les banques la refusaient à cause de son âge, et elle allait brader sa maison familiale. Avec l’accompagnement, elle l’a gardée, en SCI (une société pour posséder de l’immobilier)."])
+S14 = parcours("14-william", "William", "Agent RATP",
+               st=((40, 200, "46&nbsp;000&nbsp;€ de dettes", "#fff", "#C65F25", -2), (60, 310, "↓ deux mois plus tard", "#FBF5EC", "#1E2A2F", 0), (40, 415, "Maison de 5&nbsp;chambres", "#136D68", "#fff", -2), (60, 520, "+1&nbsp;400&nbsp;€ par mois", "#E57638", "#fff", 2), (80, 620, "une fois tout payé", "#fff", "#1E2A2F", -1)),
+               paras=["<b style=\"color:#136D68\">C’est lui, le jeune Antillais du début.</b> Il a remis ses finances à plat et regroupé ses crédits, puis il a même pu quitter la RATP."])
 S15 = parcours("15-lionel", "Lionel", "Premier achat",
                st=((40, 200, "1er appartement signé", "#136D68", "#fff", -2), (60, 310, "en moins de 3&nbsp;mois", "#E57638", "#fff", 2)),
-               paras=["Il a arrêté de tourner en rond et d’avancer seul dans son coin.",
-                "Il a trouvé et signé <b style=\"color:#136D68\">son premier appartement en moins de 3 mois.</b>"])
+               paras=["Il a arrêté de tourner en rond et d’avancer seul dans son coin."])
 S16 = parcours("16-suzanne", "Suzanne", "Maman solo de 2 enfants, en CDI dans la Caraïbe",
                st=((40, 245, "8 biens immobiliers", "#136D68", "#fff", -2), (40, 345, "+1&nbsp;150&nbsp;€ par mois", "#E57638", "#fff", 2), (60, 440, "avec un seul de ses biens", "#fff", "#1E2A2F", -1)),
-               paras=["Elle avait déjà acheté 3 fois, sans que ces achats lui rapportent.",
-                "Aujourd’hui, elle possède <b style=\"color:#136D68\">8 biens immobiliers</b>, dont un qui lui rapporte à lui seul <b style=\"color:#C65F25\">1 150 € par mois.</b>"],
+               paras=["Elle avait déjà acheté 3 fois, sans que ces achats lui rapportent."],
                foot=f'<div style="margin-top:30px;text-align:center;font-weight:600;font-size:30px;color:#6B767B">Ce sont leurs résultats, pas une promesse. Chaque situation est différente.</div>')
 
 # ---------- 17 ----------
 s = k(1200)
 S17 = wrap(SKY, f"""
- <div class="t" style="font-size:48px;font-weight:800;margin-bottom:40px">{nb("Imagine deux secondes recevoir, toi aussi, 1 150 € ou 1 400 € de plus chaque mois sur ton compte. De quoi :")}</div>
+ <div class="h" style="font-size:58px;margin-bottom:40px">{nb("Imagine recevoir 1 150 € ou 1 400 € de plus chaque mois.")} <span style="color:{TEAL}">De quoi&nbsp;:</span></div>
  <div class="fr">
   <img class="bg" src="{b64('src/17-imagine.png')}">
   <div style="position:absolute;left:{round(370*s)}px;top:{round(300*s)}px;background:#fff;border:7px solid {INK};border-radius:24px;box-shadow:8px 8px 0 {INK};padding:12px 28px;font-weight:900;font-size:58px;color:{TEAL}">+1&nbsp;150&nbsp;€
    <div class="tail" style="left:44px;bottom:-130px;border-left:26px solid transparent;border-right:26px solid transparent;border-top:124px solid {INK}"></div>
    <div class="tail" style="left:54px;bottom:-106px;border-left:16px solid transparent;border-right:16px solid transparent;border-top:100px solid #fff"></div></div>
  </div>
- <div class="cap" style="margin-top:44px;font-size:44px;padding:30px 34px 12px">{arrows(["payer tes factures avec beaucoup moins de stress", "offrir plus à ta femme ou ton mari, et à tes enfants", "reprendre la main sur ton temps et préparer sereinement ta sortie du salariat"], fs=42)}</div>""")
+ <div style="margin-top:44px">{arrows(["payer tes factures avec moins de stress", "offrir plus à ta famille", "reprendre ton temps et préparer ta sortie du salariat"], fs=50)}</div>""")
 
 # ---------- 18 ----------
 S18 = wrap(TEAL, f"""
@@ -260,43 +256,45 @@ S18 = wrap(TEAL, f"""
 
 # ---------- 19 ----------
 S19 = wrap(CREAM, f"""
- <div class="h" style="font-size:58px">Mais attention, nous ne pouvons pas accompagner tout le monde.</div>
- <div class="t" style="margin:20px 0 14px">Simplement parce que nous n’avons pas un nombre illimité de coachs.</div>
- <div class="t" style="margin-bottom:40px">Pour bien faire les choses, on se concentre uniquement sur <b style="color:{TEAL}">les personnes prêtes à se lancer.</b></div>
- <div class="fr"><img class="bg" src="{b64(f'{W}/06-haut.png')}"></div>
- <div style="display:flex;gap:26px;margin-top:36px">
-  <div class="cap" style="flex:1;font-size:38px;line-height:1.24">Tu n’es <span style="color:{ORD}">PAS prêt</span> si tu finis chaque mois à zéro, sans aucune épargne.</div>
-  <div class="cap" style="flex:1;font-size:38px;line-height:1.24;background:{TEAL};color:#fff">Tu es <span style="color:{PEACH}">prêt</span> si tu as des revenus réguliers, un minimum d’épargne de côté et l’envie réelle de passer à l’action en&nbsp;2027.</div>
+ <div class="h" style="font-size:56px;margin-bottom:40px">Mais attention, nous n’avons pas un nombre illimité de coachs. <span style="color:{TEAL}">On se concentre uniquement sur les personnes prêtes à se lancer.</span></div>
+ <div class="fr">
+  <img class="bg" src="{b64('src/19-pret.png')}">
+  {tag(P(40), P(40), "PAS PRÊT", bg="#fff", fg="#C65F25", fs=46, rot=-3)}
+  {tag(P(640), P(40), "PRÊT", bg="#E57638", fg="#fff", fs=46, rot=3)}
+  <div style="position:absolute;left:{P(36)}px;top:{P(800)}px;width:{P(530)}px">{ink("Tu n’es <span style='color:#C65F25'>PAS prêt</span> si tu finis chaque mois à zéro, sans aucune épargne.", fs=40, w=800)}</div>
+  <div style="position:absolute;left:{P(636)}px;top:{P(800)}px;width:{P(530)}px">{ink("Tu es <span style='color:#FFD3AE'>prêt</span> si tu as des revenus réguliers, un minimum d’épargne et l’envie réelle d’agir en&nbsp;2027.", fs=40, w=800, color="#fff")}</div>
  </div>""")
 
 # ---------- 20 ----------
 S20 = wrap(TEAL, f"""
- <div class="h" style="font-size:68px;color:#fff">Tu penses être prêt, mais tu n’en es pas sûr&nbsp;?</div>
- <div class="t" style="color:{PEACH};margin:22px 0 40px">Ne perds pas de temps, faisons le point ensemble lors d’un <b style="color:#fff">appel offert de 45&nbsp;minutes</b> avec un conseiller de notre équipe Outsider.</div>
- <div class="fr"><img class="bg" src="{b64(f'{W}/05-haut.png')}"></div>
- <div class="cap" style="margin-top:44px;font-size:44px;padding:28px 34px 12px">
-  <div style="font-weight:700;margin-bottom:20px">Et je préfère être transparent avec toi. Oui, ce rendez-vous sert à voir&nbsp;:</div>
-  {arrows(["où tu en es", "ce qui t’a bloqué cette année", "si on peut réellement t’aider"], fs=44, color=TEAL)}</div>""")
+ <div class="h" style="font-size:60px;color:#fff">Tu penses être prêt, mais tu n’en es pas sûr&nbsp;?</div>
+ <div class="t" style="color:{PEACH};font-size:50px;margin:18px 0 40px">Faisons le point lors d’un <b style="color:#fff">appel offert de 45&nbsp;minutes</b> avec notre équipe Outsider.</div>
+ <div class="fr">
+  <img class="bg" src="{b64(f'{W}/05-haut.png')}">
+  <div class="cap" style="position:absolute;left:{P(470)}px;top:{P(528)}px;width:{P(705)}px;font-size:36px;padding:14px 22px 2px">
+   <div class="tail" style="left:{P(420)}px;top:-50px;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:46px solid {INK}"></div>
+   <div class="tail" style="left:{P(420)+10}px;top:-32px;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:32px solid #fff"></div>
+   <div style="margin-bottom:8px">Ce rendez-vous sert à voir&nbsp;:</div>
+   {arrows(["où tu en es", "ce qui t’a bloqué cette année", "si on peut réellement t’aider"], fs=36, color=TEAL)}</div>
+ </div>""", pad="60px 46px 50px")
 
 # ---------- 21 ----------
 def icard(img, t):
     return (f'<div class="cap" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 22px 26px;font-size:38px;line-height:1.22;font-weight:700">'
             f'<img src="{b64("src/" + img + ".png")}" style="width:250px;height:250px;border-radius:20px">{nb(t)}</div>')
 S21 = wrap(CREAM, f"""
- <div class="h" style="font-size:54px">Mais si un accompagnement payant a du sens pour toi, le conseiller te le présentera clairement.</div>
- <div class="t" style="margin:22px 0 14px">Après, libre à toi d’accepter ou non.</div>
- <div class="t" style="margin-bottom:44px;color:{TEAL};font-weight:800">Dans tous les cas, tu repartiras avec un plan pour avancer.</div>
- <div style="display:flex;gap:30px">{icard("icone-3min", "Prévois aussi 3 minutes sur la page de réservation pour répondre aux questions.")}{icard("icone-a-deux", "Et si tu investis à deux, viens avec ton ou ta conjointe.")}</div>""")
+ <div class="h" style="font-size:52px">Si un accompagnement payant a du sens pour toi, le conseiller te le présentera clairement. <span style="color:{TEAL}">Après, libre à toi d’accepter ou non.</span></div>
+ <div class="t" style="margin:26px 0 44px;font-weight:800">Dans tous les cas, tu repartiras avec un plan pour avancer.</div>
+ <div style="display:flex;gap:30px">{icard("icone-3min", "Prévois 3 minutes sur la page de réservation pour répondre aux questions.")}{icard("icone-a-deux", "Et si tu investis à deux, viens avec ton ou ta conjointe.")}</div>""")
 
 # ---------- 22 ----------
 S22 = wrap(PEACH, f"""
- <div class="h" style="font-size:60px">Oh, et une dernière chose.</div>
- <div class="t" style="margin:22px 0 40px">Si tu es intéressé, ne te dis pas «&nbsp;j’ai le temps&nbsp;». Ce mail est envoyé à <b style="color:{ORD}">plus de 55&nbsp;000 futurs investisseurs</b>, et les créneaux, eux, ne sont pas illimités.</div>
+ <div class="h" style="font-size:56px;margin-bottom:40px">Ne te dis pas «&nbsp;j’ai le temps&nbsp;». <span style="color:{ORD}">Ce mail est envoyé à plus de 55&nbsp;000 futurs investisseurs</span>, et les créneaux ne sont pas illimités.</div>
  <div class="fr"><img class="bg" src="{b64('src/22-calendrier.png')}">
   {"".join(f'<div style="position:absolute;left:{P(x)-6}px;top:{P(y)-6}px;width:{P(72)+12}px;height:{P(76)+12}px;border:8px solid {TEAL};border-radius:14px;box-shadow:0 0 0 4px #fff"></div>' for x, y in ((622, 270), (412, 345), (692, 420), (552, 495)))}
   {tag(P(360), P(120), "Créneaux encore libres", bg=TEAL, fg="#fff", fs=40, rot=-2)}
  </div>
- <div class="h" style="font-size:56px;margin-top:44px">Donc si tu souhaites réellement un changement pour toi en 2027, <span style="color:{TEAL}">c’est ici et maintenant&nbsp;↓</span></div>""", pad="60px 46px 40px")
+ <div class="h" style="font-size:56px;margin-top:44px">Donc si tu souhaites un changement en 2027, <span style="color:{TEAL}">c’est ici et maintenant&nbsp;↓</span></div>""", pad="60px 46px 40px")
 
 # ---------- 23 ----------
 S23 = wrap(SKY, f"""
