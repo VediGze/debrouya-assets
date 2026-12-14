@@ -138,5 +138,21 @@
    "menton",
    "clin"
   ]
+ },
+ {
+  "date": "2027-01-05",
+  "edition": 161,
+  "poses": [
+   "nouvel-an",
+   "salut"
+  ]
+ },
+ {
+  "date": "2027-01-08",
+  "edition": 162,
+  "poses": [
+   "nouvel-an",
+   "celebre"
+  ]
  }
 ]

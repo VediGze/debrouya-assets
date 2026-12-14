@@ -1,0 +1,123 @@
+"""Format écrans (depuis #161) : code LearnyBox + aperçu PDF + aperçu web, pour une édition.
+Usage : python3 mail_ecrans.py 161            → aperçu local (images en base64) : PDF + captures
+        python3 mail_ecrans.py 161 <BASE_URL>  → code LearnyBox avec images épinglées (jsDelivr @SHA)"""
+import asyncio, base64, sys, os, re
+from playwright.async_api import async_playwright
+
+NUM = sys.argv[1]; BASE = sys.argv[2] if len(sys.argv) > 2 else None
+D = f"/home/claude/nl{NUM}"; O = f"{D}/out"
+BG, INK, TEAL, ORANGE, PEACH = "#FBF5EC", "#1E2A2F", "#136D68", "#E57638", "#FFD3AE"
+F = "font-family:Arial,Helvetica,sans-serif;"
+LINK_SUB = "https://www.mouvementlyannaj.com/lm-journal-debrouya-v2/"
+LINK_IG = "https://www.instagram.com/william.synesius?igsh=MXBzM2V3eWV2MHppOQ=="
+LINK_YT = "https://youtube.com/@williamsynesius?si=BuRt8bjDLE6m0Dnf"
+ICONS = "https://cdn.jsdelivr.net/gh/VediGze/debrouya-assets@a5b24fd10a10ad41c316fe2413e345aa7d7ad7d4/commun/"
+FIXE_BIENV = "Et bienvenue aux nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit."
+FIXE_RES = "Et pour voir nos contenus avant tout le monde, rejoins-nous sur Instagram et YouTube."
+FIXE_TEM = "Le témoignage de la semaine. Merci pour ton témoignage ! C’est un plaisir de t’avoir avec nous. Toi aussi, envoie-nous ton témoignage en réponse à ce mail. Chaque semaine, on en partage un."
+FIXE_MENT = "Tu veux être accompagné ? 1, on regarde ta situation. 2, on définit ta stratégie. 3, on crée ton plan d’action sur mesure. Et surtout, on avance ensemble. Intéressé ? Réponds simplement à ce mail avec ce mot, MENTORAT. Et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation. C’était Will. "
+
+ED = {
+ "161": dict(
+  titre="Journal Débrouya #161",
+  pre="Un rendement garanti, des places limitées, un ami qui a déjà touché ? Voici comment vérifier, avant de verser un euro.",
+  ordre=["01-accroche", "00-bienvenue", "BTN_SUB", "00a-reseaux", "BTN_RES", "00b-programme", "00c-temoignage", "05-collegue", "06-rendement", "07-pyramide",
+         "08-effondrement", "09-amf", "10-etape1", "11-etape2", "12-etape3", "13-etape4", "14-gerald", "15-bilan", "16-t2", "17-deux-chemins", "18-mentorat"],
+  alt={
+   "01-accroche": "Début janvier, un ancien collègue t’envoie ça sur WhatsApp : « Placement garanti, 2 % par mois. Places limitées jusqu’à dimanche. Moi, j’ai déjà touché 3 fois. » Et si c’était vrai ?",
+   "00-bienvenue": "Will te dit « Bonne année, la famille ! ». " + FIXE_BIENV,
+   "00a-reseaux": FIXE_RES,
+   "00b-programme": "Au programme aujourd’hui. 1, le message qui tombe en début d’année. 2, un vrai rendement, ça s’explique. 3, ta méthode en 4 étapes pour protéger ton épargne. 4, l’exemple chiffré, pour que ce soit clair.",
+   "00c-temoignage": FIXE_TEM,
+   "05-collegue": "Partie 1. Le message qui tombe en début d’année. 2 % par mois, ça fait 24 % par an. Et le plus troublant, c’est que ton collègue ne ment pas, il a vraiment été payé : trois virements reçus de 200 €.",
+   "06-rendement": "Partie 2. Un vrai rendement, ça s’explique. Oublie le pourcentage, et demande-toi d’où vient l’argent. Le loyer, ton locataire le paie chaque mois pour habiter chez toi. Les intérêts du livret, la banque te les paie parce qu’elle prête ton argent à d’autres.",
+   "07-pyramide": "Mais quand personne n’explique d’où viennent les 2 %, ils viennent souvent des suivants. C’est comme ça que ton collègue a touché sa part. Les premiers encaissent, les suivants paient.",
+   "08-effondrement": "Le système tient tant que de nouveaux participants arrivent. Le jour où ils s’arrêtent, tout s’effondre, et les derniers entrés perdent tout.",
+   "09-amf": "« Une promesse de rendement élevé et sans risque est toujours une arnaque ! », Autorité des marchés financiers. La bonne question n’est donc pas combien ça rapporte, mais d’où vient chaque euro.",
+   "10-etape1": "Partie 3. Ta méthode en 4 étapes pour protéger ton épargne. Étape 1, exige une réponse que tu peux vérifier toi-même. « Concrètement, il gagne de l’argent comment, ce placement ? » « Euh… c’est un peu secret… » Si la personne esquive ou s’agace quand tu insistes, tu as ta réponse.",
+   "11-etape2": "Étape 2, vérifie qui te le propose. Avant de verser un euro, vérifie le nom exact de la société sur les listes noires de l’AMF, le registre ORIAS si c’est un conseiller ou un intermédiaire, le registre REGAFI si c’est une banque ou un établissement financier. Ces listes ne sont pas complètes. Au moindre doute, appelle AMF Épargne Info Service au 01 53 45 62 00.",
+   "12-etape3": "Étape 3, ne décide jamais sous pression. Places limitées, jusqu’à dimanche : l’urgence sert à t’empêcher de vérifier. Et si on te réclame des frais pour récupérer ton argent, arrête tout. C’est un signal d’alerte listé par l’AMF. Un vrai placement sera encore là la semaine prochaine.",
+   "13-etape4": "Étape 4, mets ton épargne là où tout se vérifie. Un bien locatif n’a rien de magique, mais chaque chiffre se vérifie : le loyer du quartier, le crédit dans l’offre de prêt, les relevés de charges. Si le calcul ne tient pas, tu le vois avant de signer.",
+   "14-gerald": "Partie 4. L’exemple chiffré, pour que ce soit clair. Gérald, 45 ans, vit à Baie-Mahault et a 10 000 € d’épargne (exemple fictif aux chiffres ronds). Il verse ses 10 000 € et touche 200 € par mois pendant 3 mois. Pour retirer son argent, il doit payer 1 000 € de « frais de déblocage ». Il paie, et le site disparaît.",
+   "15-bilan": "Le bilan du placement miracle. Gérald a versé 10 000 € d’épargne et 1 000 € de frais, il a reçu 3 fois 200 €, soit 600 €. Au final, il a perdu 10 400 €.",
+   "16-t2": "Avec les mêmes 10 000 €, Gérald paie les frais de notaire, et la banque lui prête le reste pour un T2. Par mois, 450 € de crédit sur 25 ans et 130 € de charges, taxe foncière et assurance, soit 6 960 € par an. Le loyer de 650 € sur 11 mois rapporte 7 150 €. Il reste 190 € sur l’année. Il compte 11 mois de loyer sur 12, pour prévoir un mois vide entre deux locataires.",
+   "17-deux-chemins": "Le placement miracle promet de t’enrichir vite. Un bien dont tu as vérifié le calcul te prouve chaque mois qu’il tient. D’un côté, moins 10 400 € et plus rien. De l’autre, plus 190 € par an et un T2 à toi au bout de 25 ans.",
+   "18-mentorat": FIXE_MENT + "Ciao, et bonne année !",
+  }),
+ "162": dict(
+  titre="Journal Débrouya #162",
+  pre="Louer ton appart chambre par chambre peut rapporter plus. À condition de faire le vrai calcul avant d’acheter.",
+  ordre=["01-accroche", "00-bienvenue", "BTN_SUB", "00a-reseaux", "BTN_RES", "00b-programme", "00c-temoignage", "05-calcul", "06-qui-paie", "07-comparer",
+         "08-etape1", "09-etape2", "10-etape3", "11-etape4", "12-schoelcher", "13-famille", "14-colocation", "15-meubles", "16-chute", "17-mentorat"],
+  alt={
+   "01-accroche": "« 3 chambres à 450 €, ça fait 1 350 € par mois ! » Loué à une famille, ce serait 950 €. Tu sors la calculatrice, tu signes. Un an plus tard…",
+   "00-bienvenue": "Will te dit « Encore bonne année, la famille ! ». " + FIXE_BIENV,
+   "00a-reseaux": FIXE_RES,
+   "00b-programme": "Au programme aujourd’hui. 1, le calcul qui fait rêver. 2, en colocation, tu paies à la place de tes locataires. 3, ta méthode en 4 étapes pour une colocation qui rapporte vraiment. 4, l’exemple chiffré, pour que ce soit clair.",
+   "00c-temoignage": FIXE_TEM,
+   "05-calcul": "Partie 1. Le calcul qui fait rêver. Avec 930 € de coûts par mois, tu espérais garder 420 € par mois, soit plus de 5 000 € par an. Mais ton calcul avait oublié l’électricité, l’eau et internet pour trois, les meubles, payés avant le premier colocataire, et la chambre vide entre deux départs.",
+   "06-qui-paie": "Partie 2. En colocation, tu paies à la place de tes locataires. Une famille paie ses factures, apporte ses meubles, et tu n’as qu’un seul départ à gérer. Avec trois colocataires, tu paies les factures, tu fournis les meubles, et tu as trois départs à gérer.",
+   "07-comparer": "Ne compare donc pas 950 € à 1 350 €, mais ce qu’il te reste vraiment à la fin de l’année. Bail commun ou bail par chambre ? On en a parlé dans l’édition de juillet.",
+   "08-etape1": "Partie 3. Ta méthode en 4 étapes pour une colocation qui rapporte vraiment. Étape 1, mesure avant de faire ton offre. Avec un bail par chambre, au moins 9 m² et 20 m³ par chambre, sans compter le séjour. Un séjour et une cuisine assez grands pour trois. Idéalement, deux salles d’eau. Sinon, une chambre trop petite t’impose un bail commun, ou te coûte un loyer.",
+   "09-etape2": "Étape 2, meuble selon la liste officielle. Un logement meublé doit contenir les équipements fixés par décret : lit et couette, volets ou rideaux, plaques, four ou micro-ondes, frigo avec congélateur, vaisselle, ustensiles, table et chaises, rangements, luminaires, matériel de ménage. Compte ce budget dès le départ, car tu le paies avant le premier loyer.",
+   "10-etape3": "Étape 3, fixe un loyer charges comprises. Un forfait de charges, écrit dans le bail et payé avec le loyer, ne se régularise pas. Il doit rester raisonnable. Mais si trois clims font grimper la facture, c’est toi qui paies l’écart. Demande au vendeur ses factures passées.",
+   "11-etape4": "Étape 4, compte un mois vide par chambre. Trois colocataires, c’est trois départs possibles par an. Refais ton calcul avec un mois vide par chambre. Si le bien se paie à 100 %, tu avances. Sinon, tu négocies le prix ou tu passes au suivant.",
+   "12-schoelcher": "Partie 4. L’exemple chiffré, pour que ce soit clair. Prenons un T4 à Schœlcher, en Martinique. Crédit, charges de copropriété, taxe foncière et assurance coûtent 930 € par mois, soit 11 160 € par an. Exemple fictif aux chiffres ronds, pas des prix de marché.",
+   "13-famille": "Loué à une famille, 950 € fois 11 mois, 10 450 €, moins ce que coûte le bien, 11 160 €. Il manque 710 € sur l’année. Le bien ne se paie pas seul, ton salaire complète.",
+   "14-colocation": "Loué en colocation, 3 fois 450 €. 1 350 € fois 12 mois, 16 200 €, moins 1 mois vide par chambre, 1 350 €, moins ce que coûte le bien, 11 160 €, moins l’électricité, l’eau et internet, 200 € par mois, 2 400 €. Il reste 1 290 € sur l’année.",
+   "15-meubles": "On est loin des 5 000 € espérés, mais le bien se paie tout seul. Et les 6 000 € de meubles sont remboursés en moins de 5 ans.",
+   "16-chute": "Bref, trois loyers rapportent bien plus qu’un seul. À condition de compter aussi tout ce que tu paies à la place de tes colocataires.",
+   "17-mentorat": FIXE_MENT + "Ciao, et encore bonne année !",
+  }),
+}[NUM]
+
+def nb(s):
+    s = s.replace(" ?", "&nbsp;?").replace(" !", "&nbsp;!").replace("« ", "«&nbsp;").replace(" »", "&nbsp;»").replace(" €", "&nbsp;€").replace(" %", "&nbsp;%")
+    return re.sub(r"(\d) (?=[^\W\d_])", r"\1&nbsp;", s)
+esc = lambda t: t.replace('"', "&quot;")
+def img(n):
+    f = n + ".jpg"
+    src = BASE + f if BASE else "data:image/jpeg;base64," + base64.b64encode(open(f"{O}/{f}", "rb").read()).decode()
+    return f'<img src="{src}" alt="{esc(ED["alt"][n])}" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;margin:0;">'
+def p(t, size=17, color=INK, align="left", mb=14):
+    return f'<p style="margin:0 0 {mb}px 0;{F}font-size:{size}px;line-height:1.55;color:{color};text-align:{align};">{nb(t)}</p>'
+def btn(label, href, bg, fg, border):
+    return (f'<a href="{href}" target="_blank" style="display:inline-block;background:{bg};border:2px solid {border};color:{fg};text-decoration:none;'
+            f'{F}font-size:16px;font-weight:bold;line-height:1.2;border-radius:30px;padding:12px 22px;margin:0 6px 10px 6px;">{label}</a>')
+def social(label, href, icon):
+    src = (ICONS + icon + ".png") if BASE else ("data:image/png;base64," + base64.b64encode(open("/home/claude/debrouya-assets/commun/" + icon + ".png", "rb").read()).decode())
+    return (f'<a href="{href}" target="_blank" style="display:inline-block;background:#FFFFFF;border:2px solid {TEAL};color:{TEAL};text-decoration:none;'
+            f'{F}font-size:16px;font-weight:bold;line-height:22px;border-radius:30px;padding:11px 20px 11px 16px;margin:0 6px 10px 6px;min-width:118px;text-align:center;">'
+            f'<img src="{src}" width="22" height="22" alt="" style="display:inline-block;width:22px;height:22px;border:0;vertical-align:middle;margin:0 8px 2px 0;">'
+            f'<span style="vertical-align:middle;">{label}</span></a>')
+# boutons centrés : align + text-align en ligne + tableau centré (certaines messageries ignorent align seul)
+CELL = lambda inner, pb: (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BG}" align="center" style="background:{BG};padding:0 8px {pb}px 8px;text-align:center;">'
+                          f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td align="center" style="text-align:center;">{inner}</td></tr></table></td></tr></table>')
+B = []
+for n in ED["ordre"]:
+    if n == "BTN_SUB": B.append(CELL(btn("Invite tes amis à&nbsp;s’abonner&nbsp;→", LINK_SUB, ORANGE, INK, INK), 4))
+    elif n == "BTN_RES": B.append(CELL(social("Instagram", LINK_IG, "instagram") + social("YouTube", LINK_YT, "youtube"), 18))
+    else: B.append(img(n))
+B.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#F4E6D2" align="center" style="background:#F4E6D2;padding:18px 20px 20px 20px;">'
+         + p("Qu’as-tu pensé de cette édition ? Dis-le-nous en répondant à ce mail (on lit tout !).", size=15, align="center", mb=0) + '</td></tr></table>')
+html = ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>{ED["titre"]}</title></head>\n'
+        f'<body style="margin:0;padding:0;background:{BG};">\n<!-- ===== DÉBUT DU BLOC À COLLER DANS LE BLOC HTML DE LEARNYBOX ===== -->\n'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{BG}" style="background:{BG};"><tr><td align="center" style="padding:0 0 30px 0;">\n'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;"><tr><td>\n'
+        f'<div style="display:none;font-size:1px;line-height:1px;color:{BG};max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{nb(ED["pre"])}{"&zwnj;&nbsp;" * 60}</div>\n'
+        + "\n".join(B).replace("Dis-le-nous", '<span style="white-space:nowrap;">Dis-le-nous</span>')
+        + '\n</td></tr></table></td></tr></table>\n<!-- ===== FIN DU BLOC ===== -->\n</body></html>\n')
+if BASE:
+    out = f"{D}/{NUM} - CODE À COLLER dans LearnyBox.html"; open(out, "w").write(html)
+    print("HTML", len(html.encode()) // 1024, "Ko | images", html.count("<img"), "→", out)
+else:
+    async def pdf():
+        async with async_playwright() as pw:
+            br = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium"); pg = await br.new_page(viewport={"width": 414, "height": 900})
+            await pg.set_content(html, wait_until="load"); h = await pg.evaluate("document.documentElement.scrollHeight")
+            await pg.pdf(path=f"{D}/{NUM} - Aperçu téléphone.pdf", width="414px", height=f"{h+2}px", page_ranges="1", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+            await pg.screenshot(path=f"{D}/full.png", full_page=True)
+            pg2 = await br.new_page(viewport={"width": 320, "height": 900}); await pg2.set_content(html, wait_until="load")
+            await pg2.screenshot(path=f"{D}/full320.png", full_page=True); await br.close()
+    asyncio.run(pdf()); print("PDF ok", h if False else "")
