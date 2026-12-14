@@ -18,6 +18,32 @@ FIXE_TEM = "Le témoignage de la semaine. Merci pour ton témoignage ! C’est u
 FIXE_MENT = "Tu veux être accompagné ? 1, on regarde ta situation. 2, on définit ta stratégie. 3, on crée ton plan d’action sur mesure. Et surtout, on avance ensemble. Intéressé ? Réponds simplement à ce mail avec ce mot, MENTORAT. Et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation. C’était Will. "
 
 ED = {
+ "157": dict(
+  titre="Journal Débrouya #157",
+  pre="Nwèl approche, et avec lui la fameuse question sur ta maison. Et si tu commençais par l’autre bout ?",
+  ordre=["01-accroche", "00-bienvenue", "BTN_SUB", "00a-reseaux", "BTN_RES", "00b-programme", "00c-temoignage", "06-tiroir", "07-qui-paie", "08-banque", "09-ordre",
+         "10-etape1", "11-etape2", "12-etape3", "13-etape4", "14-johan", "15-t3", "16-deux-chemins", "17-chute", "18-mentorat", "19-coach", "BTN_COACH"],
+  alt={
+   "01-accroche": "Au repas de Nwèl, la même question finit toujours par tomber : « Alors, ta maison, c’est pour quand ? » Et si ton premier achat n’était pas ta maison ?",
+   "00-bienvenue": "Will te dit « Joyeux Nwèl, la famille ! ». Et bienvenue aux 25 nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
+   "00a-reseaux": FIXE_RES,
+   "00b-programme": "Au programme aujourd’hui. 1, la question qu’on te pose à chaque Nwèl. 2, ta maison et ton investissement ne pèsent pas pareil sur ton crédit. 3, ta méthode en 4 étapes pour investir avant d’acheter ta maison. 4, l’exemple chiffré, pour que ce soit clair.",
+   "00c-temoignage": "Le témoignage de la semaine. Merci Silla pour ton témoignage ! C’est un plaisir de t’avoir avec nous. « Au fait, je suis propriétaire d’un studio situé à la marina de Rivière-Sens, à Gourbeyre. » Toi aussi, envoie-nous ton témoignage en réponse à ce mail. Chaque semaine, on en partage un.",
+   "06-tiroir": "Partie 1. La question qu’on te pose à chaque Nwèl. Alors tu te dis que l’étape logique, c’est ta maison, et que le bien à louer viendra après. Le problème, c’est que cet « après » risque de ne jamais arriver. Si ta maison passe en premier, son crédit prend presque toute ta capacité d’emprunt. Et ton projet d’investir reste au fond du tiroir.",
+   "07-qui-paie": "Partie 2. Ta maison et ton investissement ne pèsent pas pareil sur ton crédit. Oublie un instant le prix d’achat. Ce qui compte, c’est qui rembourse le crédit, mois après mois. Pour ta maison, c’est ton salaire qui rembourse la mensualité. Pour ton bien loué, c’est le loyer de ton locataire qui rembourse le crédit.",
+   "08-banque": "La banque additionne tout ce que tu rembourses chaque mois. Et ce total ne doit pas dépasser 35 % de tes revenus. Pour ta maison, toute la mensualité pèse sur ton plafond. Pour ton bien loué, la banque ajoute 70 % du loyer à tes revenus. Avec la location, ton plafond est beaucoup moins entamé, et il te reste de la place pour la suite.",
+   "09-ordre": "Mais attention, cet ordre ne convient pas à tout le monde. Si ta famille a besoin de stabilité maintenant, ou si ton loyer te coûte déjà trop cher, commence par ta maison. L’idée, c’est de choisir l’ordre, pas de le subir.",
+   "10-etape1": "Partie 3. Ta méthode en 4 étapes pour investir avant d’acheter ta maison. Étape 1, sépare les deux projets dans ta tête. Ta maison se choisit avec ton cœur : la vue, ton quartier et la place pour les enfants. Ton investissement, avec une calculette : là où les locataires veulent vivre, près de l’emploi et des écoles. Et ce n’est pas toujours dans ta commune.",
+   "11-etape2": "Étape 2, fais le calcul de la banque avant d’aller la voir. Ton maximum : revenus nets × 35 %. Maison d’abord : maximum moins la mensualité de la maison, égale ce qui reste. Location d’abord : revenus plus 70 % du loyer, × 35 %, moins la mensualité du bien, égale ce qui reste. Tu vois tout de suite quel ordre te laisse de la place pour ton deuxième projet.",
+   "12-etape3": "Étape 3, choisis un premier bien qui se paie tout seul. Le loyer doit couvrir tout ce que le bien coûte : le crédit, les charges, la taxe foncière, l’assurance et les mois sans locataire. Sinon, c’est ton salaire qui complète chaque mois. Tu vis loin ? Une procuration chez le notaire permet à quelqu’un de signer pour toi, et un professionnel de confiance fait les visites.",
+   "13-etape4": "Étape 4, prépare déjà le deuxième achat. Une fois ton premier bien loué, garde une copie de chaque quittance et tes relevés de compte. Après quelques mois de loyers réguliers, ce dossier prouve à ta banque que ton projet tient la route. Et le prêt à taux zéro reste possible. Il demande de ne pas avoir été propriétaire de ta résidence principale depuis 2 ans, et ton logement loué ne compte pas pour cette condition. Fais quand même confirmer ton cas par ta banque.",
+   "14-johan": "Partie 4. L’exemple chiffré, pour que ce soit clair. Prenons Johan. Il vit dans l’Hexagone et hésite entre deux chemins. Acheter d’abord sa maison, ou d’abord un T3 en Guadeloupe à louer. Il gagne 2 800 € nets par mois, paie 900 € de loyer, et sa future maison lui coûterait 950 € par mois. Exemple fictif aux chiffres ronds, pas des prix de marché.",
+   "15-t3": "Ce T3, Johan l’a choisi pour qu’il se paie entièrement. Chaque mois, 800 € de loyer, moins 600 € de crédit, moins 150 € de charges, taxe foncière et assurance : il reste 50 € de marge pour les mois sans locataire. Reste à voir ce que la banque lui prêtera ensuite pour sa maison.",
+   "16-deux-chemins": "Avec le T3, la banque ajoute 70 % du loyer, soit 560 €, à ses revenus. Elle compte donc 2 800 € + 560 € = 3 360 €. Ce que la banque laisse à Johan pour un nouveau crédit, chaque mois. Maison d’abord : 35 % de 2 800 € = 980 €, moins 950 € de maison, il reste 30 €. T3 loué d’abord : 35 % de 3 360 € = 1 176 €, moins 600 € de T3, il reste 576 €. Dans le premier cas, la porte reste fermée pendant des années. Dans le second, Johan garde de quoi financer une bonne partie de sa maison.",
+   "17-chute": "Investir d’abord a aussi ses contraintes. Johan paie toujours son loyer, il gère un locataire, et ses loyers sont imposables. Mais il avance sur ses deux projets au lieu d’en sacrifier un. Ta maison, tu l’achèteras. Simplement, pas en premier.",
+   "18-mentorat": FIXE_MENT + "Ciao, et bon Nwèl !",
+   "19-coach": "P.S. Mission de coach. Si ton patrimoine locatif atteint au moins 500 000 €, ton expérience peut aider d’autres investisseurs à passer cette étape, avec MentorExpert Outsider School. Dans cette collaboration indépendante, Outsider School t’apporte les clients à accompagner, sa méthode et ses outils, de la formation continue et l’appui de l’équipe. Tu choisis ton rythme, et sur la page, une vidéo te présente la mission.",
+  }),
  "161": dict(
   titre="Journal Débrouya #161",
   pre="Un rendement garanti, des places limitées, un ami qui a déjà touché ? Voici comment vérifier, avant de verser un euro.",
@@ -97,6 +123,7 @@ CELL = lambda inner, pb: (f'<table role="presentation" width="100%" cellpadding=
 B = []
 for n in ED["ordre"]:
     if n == "BTN_SUB": B.append(CELL(btn("Invite tes amis à&nbsp;s’abonner&nbsp;→", LINK_SUB, ORANGE, INK, INK), 4))
+    elif n == "BTN_COACH": B.append(CELL(btn("Découvrir la mission de coach&nbsp;→", "https://www.mouvementlyannaj.com/newsletter-devenir-coach/", ORANGE, INK, INK), 18))
     elif n == "BTN_RES": B.append(CELL(social("Instagram", LINK_IG, "instagram") + social("YouTube", LINK_YT, "youtube"), 18))
     else: B.append(img(n))
 B.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#F4E6D2" align="center" style="background:#F4E6D2;padding:18px 20px 20px 20px;">'
