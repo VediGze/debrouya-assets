@@ -28,7 +28,8 @@ SB = programme(ed, ["La question qu’on te pose à chaque Nwèl", "Ta maison et
 STEM = f"""<div id="c" style="width:1200px;height:1690px;position:relative;background:url({b64('/home/claude/debrouya-assets/160/ecrans/00c-temoignage.jpg')}) 0 0/1200px 1690px">
  <div style="position:absolute;left:30px;top:100px;width:1140px;height:240px;background:{PEACH}"></div>
  <div class="h" style="position:absolute;left:46px;top:112px;width:1100px;font-size:66px;line-height:1.12">Merci Silla pour ton témoignage&nbsp;! C’est un plaisir de t’avoir avec nous.</div>
- <div style="position:absolute;left:436px;top:592px;width:353px;height:610px;background:#fff;padding:14px 8px">
+ <div style="position:absolute;left:779px;top:622px;width:2px;height:78px;background:rgb(203,207,212)"></div><div style="position:absolute;left:781px;top:622px;width:10px;height:78px;background:rgb(33,42,49)"></div>
+ <div style="position:absolute;left:434px;top:592px;width:345px;height:600px;background:#fff;padding:14px 10px">
   <div style="background:{MINT};border-radius:26px 26px 26px 6px;padding:20px 18px;font-weight:700;font-size:34px;line-height:1.25">{nb("Au fait, je suis propriétaire d’un studio dans une marina, en Guadeloupe 🔥")}</div>
   <div style="font-weight:800;font-size:38px;color:{TEAL};margin-top:18px">Silla</div>
  </div>
