@@ -123,7 +123,8 @@ CELL = lambda inner, pb: (f'<table role="presentation" width="100%" cellpadding=
 B = []
 for n in ED["ordre"]:
     if n == "BTN_SUB": B.append(CELL(btn("Invite tes amis à&nbsp;s’abonner&nbsp;→", LINK_SUB, ORANGE, INK, INK), 4))
-    elif n == "BTN_COACH": B.append(CELL(btn("Découvrir la mission de coach&nbsp;→", "https://www.mouvementlyannaj.com/newsletter-devenir-coach/", ORANGE, INK, INK), 18))
+    elif n == "BTN_COACH": B.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{PEACH}" align="center" style="background:{PEACH};padding:6px 16px 34px 16px;text-align:center;">'
+             f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td align="center" style="text-align:center;">{btn("Découvrir la mission de coach&nbsp;→", "https://www.mouvementlyannaj.com/newsletter-devenir-coach/", ORANGE, INK, INK)}</td></tr></table></td></tr></table>')
     elif n == "BTN_RES": B.append(CELL(social("Instagram", LINK_IG, "instagram") + social("YouTube", LINK_YT, "youtube"), 18))
     else: B.append(img(n))
 B.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#F4E6D2" align="center" style="background:#F4E6D2;padding:18px 20px 20px 20px;">'

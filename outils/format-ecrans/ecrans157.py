@@ -66,7 +66,7 @@ S08 = wrap(CREAM, f"""
 
 # ---------- 09 · choisir l'ordre ----------
 S09 = wrap(MINT, f"""
- <div class="fr"><img class="bg" src="{b64('src/05-choisir-ordre.png')}">
+ <div class="fr" style="height:{P(760)}px"><img class="bg" style="margin-top:-{P(0)}px" src="{b64('src/05-choisir-ordre.png')}">
   {at(40, 36, ink("Mais attention, cet ordre ne convient pas à tout le monde.", fs=52), w=1120)}
   {at(640, 352, ink("Ta maison", fs=36, w=900, extra="text-align:center"), w=300)}
   {at(655, 448, ink("Ton investissement", fs=27, w=900, extra="text-align:center;white-space:nowrap"), w=300)}
@@ -87,45 +87,45 @@ S10 = wrap(CREAM, f"""{kicker("PARTIE 3")}{title("Ta méthode en 4 étapes pour 
 
 # ---------- 11 · étape 2 ----------
 S11 = wrap(MINT, f"""{step(2, "Fais le calcul de la banque avant d’aller la voir", fs=54)}
- <div class="fr"><img class="bg" src="{b64('src/07-calcul.png')}">
-  {at(630, 20, "".join(f'<div class="cap" style="padding:16px 20px;margin-bottom:26px;font-size:33px;font-weight:700"><div style="color:{c};font-weight:900;font-size:26px;letter-spacing:2px;margin-bottom:6px">{h}</div>{nb(t)}</div>' for h, t, c in [("TON MAXIMUM", "Revenus nets × 35 %", TEAL), ("MAISON D’ABORD", "Maximum − mensualité de la maison = ce qui reste", ORD), ("LOCATION D’ABORD", "(Revenus + 70 % du loyer) × 35 % − mensualité du bien = ce qui reste", TEAL)]), w=545)}
+ <div class="fr" style="height:{P(790)}px"><img class="bg" style="margin-top:-{P(0)}px" src="{b64('src/07-calcul.png')}">
+  {at(630, 16, "".join(f'<div class="cap" style="padding:18px 22px;margin-bottom:28px;font-size:37px;font-weight:700"><div style="color:{c};font-weight:900;font-size:28px;letter-spacing:2px;margin-bottom:6px">{h}</div>{nb(t)}</div>' for h, t, c in [("TON MAXIMUM", "Revenus nets × 35 %", TEAL), ("MAISON D’ABORD", "Maximum − mensualité de la maison = ce qui reste", ORD), ("LOCATION D’ABORD", "(Revenus + 70 % du loyer) × 35 % − mensualité du bien = ce qui reste", TEAL)]), w=545)}
  </div>
  <div class="h" style="margin-top:46px;font-size:52px;line-height:1.18">Tu vois tout de suite <span style="color:{TEAL}">quel ordre te laisse de la place</span> pour ton deuxième projet.</div>""")
 
 # ---------- 12 · étape 3 ----------
 S12 = wrap(CREAM, f"""{step(3, "Choisis un premier bien qui se paie tout seul", fs=54)}
- <div class="fr"><img class="bg" src="{b64('src/08-couvrir.png')}">
+ <div class="fr" style="height:{P(800)}px"><img class="bg" style="margin-top:-{P(0)}px" src="{b64('src/08-couvrir.png')}">
   {at(40, 36, ink("Le loyer doit couvrir tout ce que le bien coûte. " + C("Sinon, c’est ton salaire qui complète chaque mois.", ORD), fs=48), w=1120)}
   {at(125, 548, ink("Le crédit", fs=36), w=300)}
   {at(115, 630, ink("Les charges", fs=36), w=300)}
   {at(122, 730, ink("La taxe foncière", fs=29), w=300)}
   {at(780, 566, ink("L’assurance", fs=36, extra="text-align:right"), w=300)}
   {at(720, 700, ink("Les mois sans locataire", fs=34, extra="text-align:right"), w=360)}
-  {at(40, 840, '<div class="cap" style="font-size:38px;font-weight:700">' + nb("Tu vis loin ? Une procuration chez le notaire permet à quelqu’un de signer pour toi, et un professionnel de confiance fait les visites.") + '</div>', w=1120)}
- </div>""")
+ </div>
+ <div class="cap" style="margin-top:46px;font-size:40px;font-weight:700"><b style="color:{TEAL}">Tu vis loin&nbsp;?</b> {nb("Une procuration chez le notaire permet à quelqu’un de signer pour toi, et un professionnel de confiance fait les visites.")}</div>""")
 
 # ---------- 13 · étape 4 ----------
 S13 = wrap(MINT, f"""{step(4, "Prépare déjà le deuxième achat", fs=54)}
- <div class="fr"><img class="bg" src="{b64('src/09-dossier.png')}">
-  {at(40, 36, ink("Une fois ton premier bien loué, garde une copie de chaque quittance et tes relevés de compte. " + C("Après quelques mois de loyers réguliers, ce dossier prouve à ta banque que ton projet tient la route.", TEAL), fs=44), w=1120)}
-  {tag(250, 838, "Quittances", fs=28, rot=-3, center=True)}
-  {tag(600, 838, "Relevés", fs=28, rot=2, center=True)}
+ {ink("Une fois ton premier bien loué, garde une copie de chaque quittance et tes relevés de compte. " + C("Après quelques mois de loyers réguliers, ce dossier prouve à ta banque que ton projet tient la route.", TEAL), fs=46, extra="margin-bottom:36px")}
+ <div class="fr" style="height:{P(520)}px"><img class="bg" style="margin-top:-{P(380)}px" src="{b64('src/09-dossier.png')}">
+  {tag(250, 458, "Quittances", fs=28, rot=-3, center=True)}
+  {tag(600, 458, "Relevés", fs=28, rot=2, center=True)}
  </div>
  <div class="cap" style="margin-top:46px;font-size:40px;font-weight:700"><b style="color:{TEAL}">Et le prêt à taux zéro reste possible.</b> {nb("Il demande de ne pas avoir été propriétaire de ta résidence principale depuis 2 ans, et ton logement loué ne compte pas pour cette condition. Fais quand même confirmer ton cas par ta banque.")}</div>""")
 
 # ---------- 14 · Johan ----------
 S14 = wrap(CREAM, f"""{kicker("PARTIE 4")}{title("L’exemple chiffré, pour que ce soit clair")}
- <div class="fr"><img class="bg" src="{b64('src/10-johan.png')}">
-  {at(40, 36, ink("Prenons Johan. Il vit dans l’Hexagone et hésite entre deux chemins. " + C("Acheter d’abord sa maison, ou d’abord un T3 en Guadeloupe à louer.", TEAL), fs=46), w=1120)}
-  {at(620, 430, ink("2 800 € nets par mois", fs=42) + ink("900 € de loyer actuel", fs=42, extra="margin-top:22px") + ink("Sa future maison, 950 € par mois", fs=42, color=ORD, extra="margin-top:22px"), w=520)}
+ {ink("Prenons Johan. Il vit dans l’Hexagone et hésite entre deux chemins. " + C("Acheter d’abord sa maison, ou d’abord un T3 en Guadeloupe à louer.", TEAL), fs=48, extra="margin-bottom:36px")}
+ <div class="fr" style="height:{P(570)}px"><img class="bg" style="margin-top:-{P(330)}px" src="{b64('src/10-johan.png')}">
+  {at(620, 100, ink("2 800 € nets par mois", fs=42) + ink("900 € de loyer actuel", fs=42, extra="margin-top:22px") + ink("Sa future maison, 950 € par mois", fs=42, color=ORD, extra="margin-top:22px"), w=520)}
  </div>
  <div style="margin-top:30px;font-size:34px;font-weight:600;color:{GRIS};text-align:center">(Exemple fictif aux chiffres ronds, pas des prix de marché.)</div>""")
 
 # ---------- 15 · le T3 ----------
 S15 = wrap(MINT, f"""
  <div class="h" style="font-size:52px;line-height:1.18;margin-bottom:36px">{nb("Ce T3, Johan l’a choisi ")}<span style="color:{TEAL}">pour qu’il se paie entièrement.</span></div>
- <div class="fr"><img class="bg" src="{b64('src/11-t3.png')}">
-  {at(640, 40, ticket("Le T3 de Johan, chaque mois", [("Loyer", "+ 800 €"), ("Crédit", "− 600 €"), ("Charges, taxe foncière, assurance", "− 150 €")], ("marge pour les mois sans locataire", "+ 50 €"), fs=34), w=530)}
+ <div class="fr" style="height:{P(940)}px"><img class="bg" style="margin-top:-{P(0)}px" src="{b64('src/11-t3.png')}">
+  {at(640, 40, ticket("Le T3 de Johan, chaque mois", [("Loyer", "+ 800 €"), ("Crédit", "− 600 €"), ("Charges, taxe foncière, assurance", "− 150 €")], ("marge pour les mois sans locataire", "+ 50 €"), fs=42), w=530)}
  </div>
  <div class="h" style="margin-top:46px;font-size:52px;line-height:1.18">Reste à voir ce que la banque lui prêtera ensuite <span style="color:{ORD}">pour sa maison.</span></div>""")
 
@@ -156,9 +156,9 @@ S18 = mentorat(ed, "src/14-mentorat-157.png", "clin", "Ciao, et bon Nwèl ! 🎄
 
 # ---------- 19 · mission de coach (P.S.) ----------
 S19 = wrap(PEACH, f"""{kicker("P.S. · MISSION DE COACH", ORD)}
- <div class="fr"><img class="bg" src="{b64('src/15-coach.png')}">
-  {at(40, 36, ink("Si ton patrimoine locatif atteint au moins 500 000 €, " + C("ton expérience peut aider d’autres investisseurs à passer cette étape.", TEAL), fs=46), w=1120)}
-  {at(470, 560, ink("MentorExpert<br>Outsider School", fs=40, color=TEALD, w=900, extra="text-align:center"), w=350)}
+ {ink("Si ton patrimoine locatif atteint au moins 500 000 €, " + C("ton expérience peut aider d’autres investisseurs à passer cette étape.", TEAL), fs=50, extra="margin-bottom:36px")}
+ <div class="fr" style="height:{P(395)}px"><img class="bg" style="margin-top:-{P(420)}px" src="{b64('src/15-coach.png')}">
+  {at(470, 140, ink("MentorExpert<br>Outsider School", fs=40, color=TEALD, w=900, extra="text-align:center"), w=350)}
  </div>
  <div style="margin-top:40px">{ink("Dans cette collaboration indépendante, Outsider School t’apporte :", fs=44, extra="margin-bottom:20px")}{arrows(["les clients à accompagner", "sa méthode et ses outils", "de la formation continue", "et l’appui de l’équipe."], fs=42)}</div>
  <div class="h" style="margin-top:20px;font-size:44px;line-height:1.2">{nb("Tu choisis ton rythme, et sur la page, une vidéo te présente la mission.")}</div>""", pad="50px 46px 40px")
