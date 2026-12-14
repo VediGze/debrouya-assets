@@ -149,7 +149,8 @@ def export(ed, screens, only=None, q=None):
     for n, _ in screens:
         if only and n not in only: continue
         im = Image.open(f"{ed.W}/{n}.png").convert("RGB")
-        qq = q.get(n, 76); im.save(f"{ed.O}/{n}.jpg", quality=qq, optimize=True, progressive=True)
+        im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)  # 1000 px : net sur téléphone, ~30 % plus léger (Steny, 14/12)
+        qq = q.get(n, 72); im.save(f"{ed.O}/{n}.jpg", quality=qq, optimize=True, progressive=True)
         while os.path.getsize(f"{ed.O}/{n}.jpg") > 290_000 and qq > 55:
             qq -= 4; im.save(f"{ed.O}/{n}.jpg", quality=qq, optimize=True, progressive=True)
         print(n, im.size, os.path.getsize(f"{ed.O}/{n}.jpg") // 1024, "Ko", "q", qq)
