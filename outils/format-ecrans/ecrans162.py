@@ -10,16 +10,16 @@ def col(t, c): return f"<span style='color:{c}'>{t}</span>"
 
 # ---------- 01 · accroche ----------
 S01 = wrap(TEAL, f"""
- <div class="kick" style="color:{PEACH};text-align:center;margin-bottom:30px">LE JOURNAL DÉBROUYA · #162</div>
+ <div class="kick" style="color:{PEACH};text-align:center;margin-bottom:24px">LE JOURNAL DÉBROUYA · #162</div>
+ <div class="h" style="color:#fff;font-size:58px;line-height:1.14;text-align:center;margin-bottom:34px">{nb("Ce T4 se loue 950 € à une famille.")}<br><span style="color:{PEACH}">{nb("Ou 3 × 450 € en colocation.")}</span></div>
  <div class="fr"><img class="bg" src="{b64('src/01-calcul.png')}">
-  <div class="cap" style="position:absolute;left:{P(60)}px;right:{P(60)}px;top:{P(40)}px;font-size:58px;line-height:1.12;text-align:center;padding:28px 30px">{nb("« 3 chambres à 450 €, ça fait 1 350 € par mois ! »")}{tail_down(P(560))}</div>
+  <div class="cap" style="position:absolute;left:{P(60)}px;right:{P(60)}px;top:{P(40)}px;font-size:54px;line-height:1.12;text-align:center;padding:26px 30px">{nb("« 1 350 € au lieu de 950 €, ça fait 400 € de plus chaque mois ! »")}{tail_down(P(560))}</div>
   {tag(400, 770, "450 €", bg=OR, fg="#fff", fs=40, rot=-3, center=True)}
   {tag(775, 640, "450 €", bg=OR, fg="#fff", fs=40, rot=2, center=True)}
   {tag(965, 640, "450 €", bg=OR, fg="#fff", fs=40, rot=-2, center=True)}
-  {tag(830, 1100, "Loué à une famille, ce serait 950 €", fs=28, center=True, extra="color:" + GRIS)}
  </div>
- <div class="h" style="margin-top:46px;text-align:center;font-size:58px;line-height:1.15;color:#fff">Tu sors la calculatrice, tu signes.</div>
- <div class="h" style="margin-top:14px;text-align:center;font-size:84px;color:{PEACH}">{nb("Un an plus tard…")}</div>""", pad="44px 46px 56px")
+ <div class="h" style="margin-top:46px;text-align:center;font-size:54px;line-height:1.16;color:#fff">{nb("Sauf qu’en colocation, tu paies des choses que la famille aurait payées ")}<span style="white-space:nowrap">elle-même.</span></div>
+ <div class="h" style="margin-top:22px;text-align:center;font-size:66px;color:{PEACH}">{nb("Alors, laquelle rapporte vraiment ? ↓")}</div>""", pad="44px 46px 56px")
 
 # ---------- blocs fixes ----------
 SA = bienvenue(ed, "src/00-accueil-162.png", "Encore bonne année, la famille ! 🎉", crop_top=30)
@@ -30,9 +30,9 @@ SB = programme(ed, ["Le calcul qui fait rêver", "En colocation, tu paies à la 
 
 # ---------- 05 · partie 1 ----------
 S05 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Le calcul qui fait rêver")}
- <div class="h" style="font-size:48px;line-height:1.2;margin-bottom:36px">{nb("Avec 850 € de coûts par mois, tu espérais garder 500 € par mois, ")}{col(nb("soit 6 000 € par an."), TEAL)}</div>
+ <div class="h" style="font-size:48px;line-height:1.2;margin-bottom:36px">{nb("Ce T4 te coûte 850 € par mois (crédit, charges, taxe foncière et assurance). En colocation, tu comptes donc garder 1 350 − 850 = 500 € par mois, ")}{col(nb("soit 6 000 € par an."), TEAL)}</div>
  <div class="fr"><img class="bg" src="{b64('src/02-releve.png')}">
-  {at(640, 40, ink("Mais ton calcul avait oublié :", fs=46, w=900, color=ORD, extra="margin-bottom:24px") + arrows(["l’électricité, l’eau et internet pour trois", "les meubles, payés avant le premier colocataire", "la chambre vide entre deux départs"], fs=42), w=530)}
+  {at(640, 40, ink("Mais ce calcul oublie ce que la colocation te coûte en plus :", fs=42, w=900, color=ORD, extra="margin-bottom:24px") + arrows(["l’électricité, l’eau et internet pour trois", "les meubles, payés avant le premier colocataire", "la chambre vide entre deux départs"], fs=38), w=530)}
  </div>""")
 
 # ---------- 06 · partie 2 ----------
@@ -90,7 +90,7 @@ S11 = wrap(MINT, f"""{step(4, "Compte un mois vide par chambre")}
 # ---------- 12 · partie 4 ----------
 S12 = wrap(CREAM, f"""{kicker("PARTIE 4")}{title("L’exemple chiffré, pour que ce soit clair")}
  <div class="fr"><img class="bg" src="{b64('src/09-schoelcher.png')}">
-  {at(34, 24, ink("Prenons un T4 à Schœlcher, en Martinique. Crédit, charges de copropriété, taxe foncière et assurance coûtent " + col("850 € par mois, soit 10 200 € par an.", ORD), fs=44), w=1132)}
+  {at(34, 24, ink("Reprenons ce T4 à Schœlcher, en Martinique, et faisons le vrai calcul. Crédit, charges de copropriété, taxe foncière et assurance coûtent " + col("850 € par mois, soit 10 200 € par an.", ORD), fs=44), w=1132)}
  </div>
  <div style="margin-top:30px;text-align:center;font-size:34px;font-weight:600;color:{GRIS}">(Exemple fictif aux chiffres ronds, pas des prix de marché.)</div>""")
 
