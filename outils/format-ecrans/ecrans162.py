@@ -30,7 +30,7 @@ SB = programme(ed, ["Le calcul qui fait rêver", "En colocation, tu paies à la 
 
 # ---------- 05 · partie 1 ----------
 S05 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Le calcul qui fait rêver")}
- <div class="h" style="font-size:48px;line-height:1.2;margin-bottom:36px">{nb("Avec 930 € de coûts par mois, tu espérais garder 420 € par mois, ")}{col(nb("soit plus de 5 000 € par an."), TEAL)}</div>
+ <div class="h" style="font-size:48px;line-height:1.2;margin-bottom:36px">{nb("Avec 850 € de coûts par mois, tu espérais garder 500 € par mois, ")}{col(nb("soit 6 000 € par an."), TEAL)}</div>
  <div class="fr"><img class="bg" src="{b64('src/02-releve.png')}">
   {at(640, 40, ink("Mais ton calcul avait oublié :", fs=46, w=900, color=ORD, extra="margin-bottom:24px") + arrows(["l’électricité, l’eau et internet pour trois", "les meubles, payés avant le premier colocataire", "la chambre vide entre deux départs"], fs=42), w=530)}
  </div>""")
@@ -85,33 +85,33 @@ S11 = wrap(MINT, f"""{step(4, "Compte un mois vide par chambre")}
   {at(34, 22, ink("Trois colocataires, c’est trois départs possibles par an. " + col("Refais ton calcul avec un mois vide par chambre.", TEAL), fs=44), w=1132)}
   {tag(700, 520, "Chambre à relouer", bg=OR, fg="#fff", fs=30, rot=-4, center=True)}
  </div>
- <div class="h" style="margin-top:46px;text-align:center;font-size:52px;line-height:1.18">{nb("Si le bien se paie à 100 %, tu avances.")}<br>{col("Sinon, tu négocies le prix ou tu passes au suivant.", ORD)}</div>""")
+ <div class="h" style="margin-top:46px;text-align:center;font-size:52px;line-height:1.18">{nb("Si le bien se paie déjà seul loué à une famille, la colocation devient un bonus.")}<br>{col("Sinon, tu négocies le prix ou tu passes au suivant.", ORD)}</div>""")
 
 # ---------- 12 · partie 4 ----------
 S12 = wrap(CREAM, f"""{kicker("PARTIE 4")}{title("L’exemple chiffré, pour que ce soit clair")}
  <div class="fr"><img class="bg" src="{b64('src/09-schoelcher.png')}">
-  {at(34, 24, ink("Prenons un T4 à Schœlcher, en Martinique. Crédit, charges de copropriété, taxe foncière et assurance coûtent " + col("930 € par mois, soit 11 160 € par an.", ORD), fs=44), w=1132)}
+  {at(34, 24, ink("Prenons un T4 à Schœlcher, en Martinique. Crédit, charges de copropriété, taxe foncière et assurance coûtent " + col("850 € par mois, soit 10 200 € par an.", ORD), fs=44), w=1132)}
  </div>
  <div style="margin-top:30px;text-align:center;font-size:34px;font-weight:600;color:{GRIS}">(Exemple fictif aux chiffres ronds, pas des prix de marché.)</div>""")
 
 # ---------- 13 · famille ----------
 S13 = wrap(PEACH, f"""
  <div class="fr"><img class="bg" src="{b64('src/10-famille.png')}">
-  {at(608, 26, ticket("Loué à une famille", [("950 € × 11 mois", "10 450 €"), ("− ce que coûte le bien", "11 160 €")], ("ce qui reste sur l’année", "− 710 €"), good=False, fs=33), w=575)}
+  {at(608, 26, ticket("Loué à une famille", [("950 € × 11 mois", "10 450 €"), ("− ce que coûte le bien", "10 200 €")], ("ce qui reste sur l’année", "+ 250 €"), good=True, fs=33), w=575)}
  </div>
- <div class="h" style="margin-top:46px;text-align:center;font-size:54px;line-height:1.15">Le bien ne se paie pas seul, {col("ton salaire complète.", ORD)}</div>""")
+ <div class="h" style="margin-top:46px;text-align:center;font-size:54px;line-height:1.15">Le bien se paie déjà tout seul. {col("Bonne base, mais il te rapporte peu.", TEAL)}</div>""")
 
 # ---------- 14 · colocation ----------
 S14 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64('src/11-colocs.png')}"></div>
- <div style="position:relative;z-index:2;margin:-150px 40px 0">{ticket("Loué en colocation, 3 × 450 €", [("1 350 € × 12 mois", "16 200 €"), ("− 1 mois vide par chambre", "1 350 €"), ("− ce que coûte le bien", "11 160 €"), ("− électricité, eau et internet, 200 € par mois", "2 400 €")], ("ce qui reste sur l’année", "+ 1 290 €"), fs=38)}</div>""")
+ <div style="position:relative;z-index:2;margin:-150px 40px 0">{ticket("Loué en colocation, 3 × 450 €", [("1 350 € × 12 mois", "16 200 €"), ("− 1 mois vide par chambre", "1 350 €"), ("− ce que coûte le bien", "10 200 €"), ("− électricité, eau et internet, 200 € par mois", "2 400 €")], ("ce qui reste sur l’année", "+ 2 250 €"), fs=38)}</div>""")
 
 # ---------- 15 · meubles ----------
 circ = "".join(f'<div style="position:absolute;left:{P(x) - 60}px;top:{P(785) - 30}px;width:120px;text-align:center;font-weight:900;font-size:40px">An&nbsp;{k}</div>' for k, x in enumerate((190, 395, 600, 805, 1010), 1))
 S15 = wrap(CREAM, f"""
  <div class="fr"><img class="bg" src="{b64('src/12-meubles-5ans.png')}">
-  {at(34, 24, ink("On est loin des 5 000 € espérés, mais le bien se paie tout seul. " + col("Et les 6 000 € de meubles sont remboursés en moins de 5 ans.", TEAL), fs=44), w=1132)}
-  {tag(780, 360, "Meubles · 6 000 €", bg=OR, fg="#fff", fs=34, rot=-2, center=True)}{circ}
+  {at(34, 24, ink("On est loin des 6 000 € espérés, mais c’est neuf fois plus qu’avec une famille. " + col("Et les 6 000 € de meubles sont remboursés en moins de 3 ans.", TEAL), fs=44), w=1132)}
+  {tag(780, 360, "Meubles · 6 000 €", bg=OR, fg="#fff", fs=34, rot=-2, center=True)}{circ}{tag(640, 645, "Remboursés ✓", bg=TEAL, fg="#fff", fs=30, rot=-3, center=True)}
  </div>""", pad="46px 46px 50px")
 
 # ---------- 16 · la chute ----------
