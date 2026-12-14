@@ -107,7 +107,7 @@ RESEAUX = f"""<div id="c" style="width:1200px;background:{CREAM};padding:44px 70
 def programme(ed, items):
     prog = "".join(f'''<div class="cap" style="display:flex;align-items:center;gap:30px;margin-bottom:34px;padding:22px 30px 22px 22px;box-shadow:10px 10px 0 {INK}"><div style="flex:none;width:96px;height:96px;border-radius:50%;background:{OR};border:6px solid {INK};font-weight:900;font-size:54px;display:flex;align-items:center;justify-content:center">{k}</div><img src="{ed.b64(f'{ed.W}/v{k}.png')}" style="flex:none;width:200px;height:200px;border-radius:50%;border:6px solid {INK};display:block"><div style="font-weight:800;font-size:48px;line-height:1.15">{nb(t)}</div></div>''' for k, t in enumerate(items, 1))
     return f'<div id="c" style="width:1200px;background:{MINT};padding:60px 46px 40px">{kicker("AU PROGRAMME AUJOURD’HUI", TEALD)}<div style="height:14px"></div>{prog}</div>'
-def mentorat(ed, src, will_pose, adieu, ext_top=700, sky=(205, 225, 228), will_w=640, bubble_top=None):
+def mentorat(ed, src, will_pose, adieu, ext_top=700, sky=(205, 225, 228), will_w=640, bubble_top=None, will_right=-60, tail_r=None):
     m = Image.open(f"{ed.D}/{src}").convert("RGB")
     H = m.height + ext_top
     e = Image.new("RGB", (1200, H), sky); e.paste(m, (0, ext_top))
@@ -131,8 +131,8 @@ def mentorat(ed, src, will_pose, adieu, ext_top=700, sky=(205, 225, 228), will_w
    <div style="margin:30px 0 26px"><span class="stk" style="font-size:66px;letter-spacing:6px;padding:16px 50px;transform:rotate(-2deg)">MENTORAT</span></div>
    <div style="font-weight:600;font-size:36px;line-height:1.25;color:{GRIS}">…et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation.</div></div>
  </div>
- <img src="{ed.will(will_pose)}" style="position:absolute;right:-60px;bottom:0;width:{will_w}px">
- <div class="cap" style="position:absolute;right:50px;top:{bt}px;font-size:52px;line-height:1.12;white-space:nowrap;text-align:center">C’était Will.<br><span style="color:{TEAL}">{nb(adieu)}</span>{tail_down(260)}</div>
+ <img src="{ed.will(will_pose)}" style="position:absolute;right:{will_right}px;bottom:0;width:{will_w}px">
+ <div class="cap" style="position:absolute;right:50px;top:{bt}px;font-size:52px;line-height:1.12;white-space:nowrap;text-align:center">C’était Will.<br><span style="color:{TEAL}">{nb(adieu)}</span>{tail_down(260) if tail_r is None else tail_down_r(tail_r)}</div>
 </div>"""
 
 async def render(ed, screens, only=None):
