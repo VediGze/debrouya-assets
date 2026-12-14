@@ -11,6 +11,7 @@ GRIS = "#6B767B"
 CSS = f"""<style>
 *{{box-sizing:border-box}} body{{margin:0;font-family:Inter,'Noto Color Emoji';color:{INK}}}
 .cap{{background:#fff;border:7px solid {INK};border-radius:26px;box-shadow:10px 10px 0 {INK};padding:24px 30px;font-weight:800;font-size:44px;line-height:1.2}}
+.cap:not([style*="position:absolute"]){{margin-right:10px}}
 .stk{{display:inline-block;background:{OR};border:7px solid {INK};border-radius:999px;padding:12px 36px;font-weight:900;font-size:46px;transform:rotate(-3deg);box-shadow:8px 8px 0 {INK};white-space:nowrap}}
 .h{{font-weight:900;line-height:1.1;letter-spacing:-1px}}
 .t{{font-weight:700;font-size:46px;line-height:1.25}}
@@ -98,7 +99,7 @@ def bienvenue(ed, src, bulle, will_pose="nouvel-an", crop_top=0, will_side="righ
   <img src="{ed.will(will_pose)}" style="position:absolute;{side};bottom:0;width:640px">
   <div class="cap" style="position:absolute;{bx};top:60px;font-size:56px;white-space:nowrap">{nb(bulle)}{tail_down_r(200) if will_side == 'right' else tail_down(200)}</div>
  </div>
- <div class="cap" style="position:relative;z-index:2;margin:-110px 60px 0 30px;font-size:48px;line-height:1.2">Et bienvenue aux {PH('[NB]')} nouveaux abonnés qui nous ont rejoints depuis la dernière édition&nbsp;!</div>
+ <div class="cap" style="position:relative;z-index:2;margin:-110px 40px 0 30px;font-size:48px;line-height:1.2">Et bienvenue aux {PH('[NB]')} nouveaux abonnés qui nous ont rejoints depuis la dernière édition&nbsp;!</div>
  <div class="h" style="margin-top:56px;text-align:center;font-size:54px;line-height:1.2">Et si le contenu te plaît, partage-le, <span style="color:{ORD}">c’est comme ça que la communauté grandit.</span></div>
 </div>"""
 RESEAUX = f"""<div id="c" style="width:1200px;background:{CREAM};padding:44px 70px 26px;text-align:center">
