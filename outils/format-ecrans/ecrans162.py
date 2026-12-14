@@ -137,7 +137,7 @@ S16 = wrap(TEALD, f"""
  <div class="fr"><img class="bg" src="{b64('src/13-terrasse.png')}"></div>""", pad="56px 46px 50px")
 
 # ---------- 17 · MENTORAT ----------
-S17 = mentorat(ed, "src/14-mentorat-162.png", "celebre", "Ciao, et encore bonne année ! 🎉", ext_top=820, sky=(250, 243, 233), will_right=10, will_w=620, tail_r=240)
+S17 = mentorat(ed, "src/14-mentorat-162.png", "pouce", "Ciao, et encore bonne année ! 🎉", ext_top=820, sky=(250, 243, 233), will_right=20, will_w=620, tail_r=250)
 
 SCREENS = [("01-accroche", S01), ("00-bienvenue", SA), ("00a-reseaux", RESEAUX), ("00b-programme", SB),
            ("05-calcul", S05), ("06-qui-paie", S06), ("06b-depart", S06b), ("07-comparer", S07), ("08-etape1", S08), ("09-etape2", S09),
