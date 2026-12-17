@@ -27,14 +27,14 @@ S01 = wrap(TEAL, f"""
  <div class="h" style="color:#fff;font-size:58px;text-align:center;margin-bottom:34px;line-height:1.15">{nb("Trois mois après l’achat de ton T2, tu ouvres cette lettre.")}</div>
  <div class="fr"><img class="bg" src="{b64('src/01-lettre-v2.png')}">
   {bubble(30, 30, 560, "« Des travaux ? Je n’ai rien voté ! »", fs=46, tail=P(300))}
-  {paper(760, 480, 1120, 1045, f'<div style="font-weight:900;font-size:22px;letter-spacing:2px;color:{TEAL};font-size:26px">SYNDIC DE LA RÉSIDENCE</div><div style="width:80%;border-top:3px solid #D9CFC2;margin:16px 0"></div><div style="font-weight:800;font-size:34px;line-height:1.2">Travaux d’étanchéité du toit</div><div style="font-weight:700;font-size:32px;margin-top:28px">Ta part</div><div class="h" style="font-size:84px;color:{ORD}">6&nbsp;000&nbsp;€</div><div style="font-weight:700;font-size:28px;color:{GRIS};margin-top:6px">payable en deux fois</div>')}
+  {paper(800, 480, 1120, 1045, f'<div style="font-weight:900;font-size:22px;letter-spacing:2px;color:{TEAL};font-size:26px">SYNDIC DE LA RÉSIDENCE</div><div style="width:80%;border-top:3px solid #D9CFC2;margin:16px 0"></div><div style="font-weight:800;font-size:31px;line-height:1.2">Travaux d’étanchéité du toit</div><div style="font-weight:700;font-size:32px;margin-top:28px">Ta part</div><div class="h" style="font-size:70px;color:{ORD}">6&nbsp;000&nbsp;€</div><div style="font-weight:700;font-size:28px;color:{GRIS};margin-top:6px">payable en deux fois</div>')}
  </div>
  <div class="h" style="margin-top:44px;text-align:center;font-size:52px;color:#fff;line-height:1.15">{nb("Ces travaux ont été votés avant ton achat.")}</div>
  <div class="h" style="margin-top:18px;text-align:center;font-size:74px;color:{PEACH}">{nb("Alors pourquoi c’est toi qui paies ?")}</div>""", pad="44px 46px 56px")
 # ---------- blocs fixes ----------
 SA = bienvenue(ed, "src/00-accueil-158.png", "Joyeux Nwèl, la famille ! 🎄", will_pose="noel", will_side="right").replace(PH("[NB]"), "21")
 ed.vignette("src/02-toit.png", (250, 370, 670, 790), "v1"); ed.vignette("src/03-immeuble-v2.png", (180, 150, 880, 850), "v2")
-ed.vignette("src/08-document.png", (0, 100, 760, 860), "v3"); ed.vignette("src/11-t2-v2.png", (130, 120, 1070, 1060), "v4")
+ed.vignette("src/08-document.png", (0, 100, 760, 860), "v3"); ed.vignette("src/11-t2-v2.png", (570, 80, 950, 460), "v4")
 SB = programme(ed, ["La facture qui arrive après les clés", "En copropriété, tu achètes aussi les comptes de l’immeuble",
                     "Ta méthode en 4 étapes pour lire une copropriété avant ton offre", "L’exemple chiffré, pour que ce soit clair"])
 
@@ -79,7 +79,7 @@ S08 = wrap(CREAM, f"""
 # ---------- 09 · la règle ----------
 S09 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64('src/05-cles.png')}">
-  {bubble(30, 30, 520, "« Voilà les clés, bonne installation ! »", fs=40, tail=P(290))}
+  {bubble(24, 16, 620, "« Voilà les clés, bonne installation ! »", fs=38, tail=P(300))}
   {paper(490, 590, 720, 875, f'<div style="font-weight:800;font-size:27px;line-height:1.2">Travaux du toit votés en mars</div><div style="width:70%;border-top:3px solid #D9CFC2;margin:12px 0"></div><div class="h" style="font-size:44px;line-height:1.05;color:{ORD}">La facture arrive…</div>', rot=0)}
  </div>
  <div class="h" style="margin-top:46px;font-size:48px;line-height:1.2">{nb("Le syndic envoie la facture à celui qui est propriétaire le jour où il faut payer. Peu importe qui a voté. ")}<span style="color:{ORD}">{nb("Ce jour-là, c’est toi.")}</span></div>""", pad="46px 46px 60px")
@@ -90,9 +90,9 @@ pan = lambda n, t, sub="", c=INK: (f'<div style="font-weight:900;font-size:22px;
 S10 = wrap(CREAM, f"""
  {over_top("Le vendeur doit te remettre " + C("un dossier sur l’immeuble.", TEAL) + " Mais à quel moment&nbsp;?", fs=42)}
  <div class="fr"><img class="bg" src="{b64('src/06-chemin.png')}">
-  {paper(262, 240, 422, 482, pan(1, "Ton offre", "Lis-le ici", ORD))}
+  {paper(262, 240, 422, 482, pan(1, "Ton offre", "Lis-le ici", ORD), extra="padding:0 10px")}
   {paper(530, 225, 728, 500, pan(2, "La promesse de vente", "Il arrive au plus tard ici"))}
-  {paper(845, 205, 1058, 512, pan(3, "La signature chez le notaire"))}
+  {paper(845, 205, 1058, 512, pan(3, "La signature chez le notaire"), extra="padding:0 14px")}
  </div>
  <div class="h" style="margin-top:46px;font-size:48px;line-height:1.2">{nb("Le problème, c’est qu’à la promesse, ton prix est déjà accepté. ")}<span style="color:{ORD}">{nb("Alors demande ce dossier dès ton offre.")}</span></div>""")
 
@@ -101,7 +101,7 @@ S11 = wrap(MINT, f"""{kicker("PARTIE 3", TEALD)}{title("Ta méthode en 4 étapes
  {step(1, "Demande les documents avant ton offre", fs=50)}
  <div class="fr"><img class="bg" src="{b64('src/07-visite-v2.png')}">
   {bubble(20, 20, 560, "« Avant mon offre, je peux voir les papiers de l’immeuble ? »", fs=34, tail=P(230))}
-  {paper(445, 580, 565, 770, '<div class="h" style="font-size:34px">Les PV</div><div style="font-weight:700;font-size:17px;line-height:1.15;margin-top:6px;padding:0 6px">des 3 dernières assemblées</div>', rot=-9)}
+  {paper(450, 585, 562, 715, '<div class="h" style="font-size:32px">Les PV</div><div style="font-weight:700;font-size:16px;line-height:1.15;margin-top:4px;padding:0 4px">des 3 dernières assemblées</div>', rot=-9)}
   {paper(590, 560, 724, 745, '<div class="h" style="font-size:26px;line-height:1.1">La fiche synthé&shy;tique</div>')}
   {paper(752, 580, 880, 770, '<div class="h" style="font-size:24px;line-height:1.1">Les charges payées</div>', rot=9)}
  </div>
@@ -119,7 +119,7 @@ pv = "".join(f'<div style="margin-bottom:6px">{l}</div>' for l in [
     f"{HL('Mise aux normes')} électrique, votée."])
 S12 = wrap(CREAM, f"""{step(2, "Cherche les travaux votés et ceux qui arrivent", fs=50)}
  <div class="fr"><img class="bg" src="{b64('src/08-document.png')}">
-  <div style="position:absolute;left:{P(470)}px;top:{P(160)}px;width:{P(450)}px;transform:rotate(3.7deg);transform-origin:0 0;font-weight:600;font-size:24px;line-height:1.2;color:#3A464B">{pv}</div>
+  <div style="position:absolute;left:{P(455)}px;top:{P(160)}px;width:{P(492)}px;transform:rotate(3.7deg);transform-origin:0 0;font-weight:600;font-size:23px;line-height:1.2;color:#3A464B;background:#F9F2E8;padding:6px 10px 10px">{pv}</div>
  </div>
  <div class="h" style="margin-top:46px;font-size:46px;line-height:1.2">{nb("Ces mots coûtent cher. Note si les travaux sont votés, et quand l’argent sera demandé. ")}<span style="color:{ORD}">{nb("Et un toit dont on parle depuis 3 ans finira bien par être refait.")}</span></div>""")
 
@@ -128,9 +128,9 @@ S13 = wrap(MINT, f"""{step(3, "Regarde si l’immeuble a de l’argent de côté
  <div class="fr"><img class="bg" src="{b64('src/09-trois-objets.png')}">
   {tag(220, 455, "Le fonds de travaux", bg=TEAL, fg="#fff", fs=28, rot=-2, center=True)}
   {paper(482, 724, 718, 803, '<div style="font-weight:900;font-size:34px;letter-spacing:3px;color:#C8323A">IMPAYÉS</div>', rot=0)}
-  {lab(905, 790, "Annonce", fs=24, rot=-22)}
-  {lab(1052, 775, "Payé", fs=26, rot=-20, color=ORD)}
-  {tag(985, 600, "Les mêmes ?", fs=28, rot=2, center=True)}
+  {lab(902, 792, "Annonce", fs=22, rot=-4)}
+  {lab(1053, 772, "Payées", fs=22, rot=-4)}
+  {tag(985, 590, "Charges de l’annonce<br>= charges payées ?", fs=24, rot=2, center=True, extra="text-align:center")}
  </div>
  <div class="h" style="margin-top:46px;font-size:46px;line-height:1.2">{nb("Plus la tirelire est pleine, moins tu sors d’argent. ")}<span style="color:{ORD}">{nb("Et beaucoup d’impayés, ce sont des travaux qui traînent.")}</span></div>""")
 
@@ -164,8 +164,8 @@ def case(k, big, line, c):
 S17 = wrap(MINT, f"""
  <div class="h" style="font-size:50px;line-height:1.18;margin-bottom:36px">{nb("Selon que tu lis les procès-verbaux ou non, ")}<span style="color:{TEAL}">{nb("ton T2 ne te coûte pas le même prix.")}</span></div>
  <div class="fr"><img class="bg" src="{b64('src/12-deux-chemins.png')}">
-  {lab(400, 372, "+ 6 000 €", fs=26, rot=-9, color=ORD)}
-  {lab(965, 420, "PV lus", fs=30, rot=-4, color="#fff")}
+  {lab(392, 352, "+ 6 000 €", fs=22, rot=-9, color=ORD)}
+  {lab(990, 372, "PV lus", fs=20, rot=-4, color="#fff")}
   {at(20, 700, case("SANS LIRE LES PV", "126 000 €", "120 000 € de prix + 6 000 € de travaux", ORD), w=560)}
   {at(620, 700, case("PV LUS AVANT TON OFFRE", "120 000 €", "le vendeur paie les travaux ou baisse son prix d’autant", TEAL), w=560)}
  </div>""", pad="46px 46px 60px")
@@ -175,7 +175,6 @@ S18 = wrap(TEALD, f"""
  <div class="fr" style="border-color:{INK}"><img class="bg" src="{b64('src/13-chute.png')}">
   {at(40, 40, ink("L’agent te fait visiter l’appartement.", fs=50, extra="text-align:center"), w=1120)}
   {at(40, 130, ink("Les procès-verbaux te font visiter l’immeuble.", fs=50, color=ORD, extra="text-align:center"), w=1120)}
-  {lab(400, 690, "3 ans de PV", fs=24, rot=-9, color="#fff")}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 19 · MENTORAT ----------
