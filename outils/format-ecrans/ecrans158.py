@@ -90,13 +90,13 @@ S09 = wrap(MINT, f"""
 pan = lambda n, t, sub="", c=INK: (f'<div style="font-weight:900;font-size:22px;color:{GRIS}">ÉTAPE {n}</div><div class="h" style="font-size:33px;line-height:1.08;color:{c}">{t}</div>'
                                    + (f'<div style="margin-top:12px;background:{OR};color:#fff;border-radius:12px;padding:6px 8px;font-weight:800;font-size:21px;line-height:1.15">{sub}</div>' if sub else ""))
 S10 = wrap(MINT, f"""
- {over_top("Le vendeur est obligé de te donner " + C("ces documents.", TEAL) + " Mais souvent trop tard.", fs=42)}
+ {over_top("La loi oblige le vendeur à te les donner " + C("au plus tard à la promesse de vente.", TEAL), fs=42)}
  <div class="fr"><img class="bg" src="{b64('src/06-chemin.png')}">
   {paper(262, 240, 422, 482, pan(1, "Ton offre", "Lis&#8209;les ici", ORD), extra="padding:0 10px")}
   {paper(530, 225, 728, 500, pan(2, "La promesse de vente", "Ils arrivent au plus tard ici"))}
   {paper(845, 205, 1058, 512, pan(3, "La signature chez le notaire"), extra="padding:0 14px")}
  </div>
- <div class="h" style="margin-top:46px;font-size:48px;line-height:1.2">{nb("À la promesse, ton prix est déjà accepté : trop tard pour négocier. ")}<span style="color:{ORD}">{nb("Alors demande-les dès ton offre. Et si le vendeur traîne, méfie-toi.")}</span></div>""")
+ <div class="h" style="margin-top:46px;font-size:44px;line-height:1.2">{nb("La promesse de vente, c’est le contrat que tu signes avec le vendeur avant la vente finale chez le notaire. Le prix y est déjà fixé : trop tard pour négocier. ")}<span style="color:{ORD}">{nb("Alors demande ces documents dès ton offre. Et si le vendeur traîne, méfie-toi.")}</span></div>""")
 
 # ---------- 11 · étape 1 ----------
 S11 = wrap(MINT, f"""{kicker("PARTIE 3", TEALD)}{title("Ta méthode en 4 étapes,<br>avant ton offre", fs=62, mb=24)}
