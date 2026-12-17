@@ -18,6 +18,32 @@ FIXE_TEM = "Le témoignage de la semaine. Merci pour ton témoignage ! C’est u
 FIXE_MENT = "Tu veux être accompagné ? 1, on regarde ta situation. 2, on définit ta stratégie. 3, on crée ton plan d’action sur mesure. Et surtout, on avance ensemble. Intéressé ? Réponds simplement à ce mail avec ce mot, MENTORAT. Et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation. C’était Will. "
 
 ED = {
+ "158": dict(
+  titre="Journal Débrouya #158",
+  pre="Des travaux votés avant ton achat ? C’est toi qui recevras la facture. Voici où regarder avant ton offre.",
+  ordre=["01-accroche", "00-bienvenue", "BTN_SUB", "00a-reseaux", "BTN_RES", "00b-programme", "00c-temoignage", "06-lettre", "07-immeuble", "08-milliemes", "09-assemblee", "10-dossier",
+         "11-etape1", "12-etape2", "13-etape3", "14-etape4", "15-t2", "16-calcul", "17-deux-chemins", "18-chute", "19-mentorat"],
+  alt={
+   "01-accroche": "Quelques mois après l’achat de ton T2, cette lettre te réclame 6 000 €, ta part des travaux du toit. « Des travaux ? Je n’ai rien voté ! » Ces travaux ont été votés avant ton arrivée. Alors pourquoi est-ce toi qui paies ?",
+   "00-bienvenue": "Will te dit « Joyeux Nwèl, la famille ! ». Et bienvenue aux 21 nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
+   "00a-reseaux": FIXE_RES,
+   "00b-programme": "Au programme aujourd’hui. 1, la facture qui arrive après les clés. 2, en copropriété, tu achètes aussi les comptes de l’immeuble. 3, ta méthode en 4 étapes pour lire une copropriété avant ton offre. 4, l’exemple chiffré, pour que ce soit clair.",
+   "00c-temoignage": "Le témoignage de la semaine. Merci Bernard pour ton témoignage ! C’est un plaisir de t’avoir avec nous. « J’ai reçu mon offre de prêt et je l’ai transmise au notaire. Il rédige l’acte de vente définitif. Si tout va bien, nous devrions signer chez le notaire avant la fin de l’année. » Toi aussi, envoie-nous ton témoignage en réponse à ce mail. Chaque semaine, on en partage un.",
+   "06-lettre": "Partie 1. La facture qui arrive après les clés. Cette lettre vient du syndic, la société qui gère l’immeuble pour tous les propriétaires. Là-haut, les ouvriers sont déjà au travail sur l’étanchéité du toit. Et c’est bien à toi que le syndic envoie la note.",
+   "07-immeuble": "Partie 2. En copropriété, tu achètes aussi les comptes de l’immeuble. Avec un appartement, tu n’achètes pas seulement tes murs. Tu deviens aussi propriétaire d’une part de tout le bâtiment, les parties communes : le toit, la façade, l’escalier, le parking.",
+   "08-milliemes": "Les dépenses de l’immeuble se partagent selon ta part, écrite dans le règlement de copropriété et comptée en millièmes. Un exemple simple : l’immeuble dépense 1 000 €, × ta part, 30/1 000, ce que tu paies, 30 €.",
+   "09-assemblee": "Tout se décide en assemblée générale, la réunion annuelle des copropriétaires. Mais pour les gros travaux, c’est le propriétaire du jour où chaque paiement est dû qui paie. Pas celui qui a levé la main.",
+   "10-dossier": "La loi oblige le vendeur à te remettre ce dossier au plus tard à la promesse de vente, le premier contrat. Ensuite, tu as 10 jours pour changer d’avis. Et ils ne démarrent pas tant que tu n’as pas les pièces principales. Le souci, c’est qu’une fois la promesse signée, tu as déjà accepté le prix. Alors lis ces documents avant ton offre.",
+   "11-etape1": "Partie 3. Ta méthode en 4 étapes pour lire une copropriété avant ton offre. Étape 1, demande les documents avant ton offre : les procès-verbaux (PV), les comptes rendus des 3 dernières assemblées ; la fiche synthétique, la carte d’identité de l’immeuble ; les charges payées par le vendeur ces 2 dernières années. Le vendeur traîne ? Passe ton chemin.",
+   "12-etape2": "Étape 2, cherche les travaux votés et ceux qui arrivent. Toiture, étanchéité ; façade, ravalement ; ascenseur ; mise aux normes. Repère ces mots dans les PV. Pour chaque chantier, note s’il est voté et quand l’argent sera demandé. Un toit dont on parle depuis 3 ans finira bien par être refait, peut-être juste après ton achat.",
+   "13-etape3": "Étape 3, regarde la santé financière de la copropriété. Beaucoup d’impayés ? Les chantiers prennent du retard. Plus le fonds de travaux, l’épargne de l’immeuble, est garni, moins tu sors d’argent. Compare les charges de l’annonce à celles vraiment payées.",
+   "14-etape4": "Étape 4, négocie, et fais-le écrire dans l’acte. Fais baisser le prix de ta part, ou fais payer le vendeur avec une clause. Comme le syndic t’écrira quand même, demande à la notaire de garder cette somme sur le prix de vente. Une assemblée avant la signature ? Demande au vendeur un pouvoir pour voter à sa place.",
+   "15-t2": "Partie 4. L’exemple chiffré, pour que ce soit clair. Ton T2 en Guadeloupe : prix affiché 120 000 €, ta part 30 millièmes, loyer prévu 750 € par mois. En mars dernier, l’assemblée a voté 200 000 € d’étanchéité du toit, payables en deux fois l’an prochain. Exemple fictif aux chiffres ronds, pas des prix de marché.",
+   "16-calcul": "Et comme l’argent sera demandé après ta signature, c’est à toi que le syndic écrira. Ta part des travaux : 200 000 €, × ta part, 30/1 000, le syndic te réclamera 6 000 €. Avec un loyer de 750 €, ça fait 8 mois de loyer.",
+   "17-deux-chemins": "Selon que tu lis les procès-verbaux ou non, ton T2 ne te coûte pas le même prix. Sans lire les PV, 126 000 € : 120 000 € de prix + 6 000 € de travaux. PV lus avant ton offre, 120 000 € : le vendeur paie les travaux ou baisse son prix d’autant.",
+   "18-chute": "L’agent te fait visiter l’appartement. Les procès-verbaux te font visiter l’immeuble.",
+   "19-mentorat": FIXE_MENT + "Ciao, et bon Nwèl !",
+  }),
  "157": dict(
   titre="Journal Débrouya #157",
   pre="Nwèl approche, et avec lui la fameuse question sur ta maison. Et si tu commençais par l’autre bout ?",
