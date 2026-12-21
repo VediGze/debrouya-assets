@@ -44,14 +44,14 @@ from PIL import Image
 Image.open(f"{ed.D}/src/02-vitrine.png").crop((0, 110, 1200, 900)).save(f"{ed.W}/02-crop.png")
 S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Lequel de vous deux est le plus riche ?", fs=64, mb=34)}
  <div class="fr"><img class="bg" src="{b64(f'{ed.W}/02-crop.png')}">
-  {paper(838, 255, 968, 485, f'<div style="font-weight:900;font-size:14px;letter-spacing:3px;color:{TEAL}">ACHAT</div><div style="font-weight:800;font-size:16px;margin-top:4px">SUV neuf</div><div style="width:80%;border-top:3px dashed #D9CFC2;margin:8px 0"></div><div class="h" style="font-size:21px;color:{ORD};white-space:nowrap">25&nbsp;000&nbsp;€</div>', rot=5)}
+  {tag(985, 40, "SUV neuf · 25 000 €", bg=OR, fs=32, rot=3, center=True)}
  </div>
  {over_bot(nb("Presque tout le monde répondrait Yannick. Pourtant, cette carrosserie montre seulement ce qu’il a dépensé. ") + C("Pas ce qu’il possède vraiment."))}""")
 
 # ---------- 07 · Stanley et Danko ----------
 S07 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64('src/03-maison-simple.png')}">
-  {sky(36, 24, 1128, nb("Et ce n’est pas qu’une impression. En 1996, les chercheurs américains Stanley et Danko ont enquêté sur des millionnaires. ") + C("La plupart vivaient en dessous de leurs moyens.", TEALD), fs=40)}
+  {sky(36, 24, 1128, nb("D’ailleurs, les vrais riches se remarquent rarement. En 1996, les chercheurs américains Stanley et Danko ont enquêté sur des millionnaires. ") + C("La plupart vivaient en dessous de leurs moyens.", TEALD), fs=40)}
   {tag(200, 530, "Millionnaire", bg=TEAL, fg="#fff", fs=30, rot=-3, center=True)}
   {tag(300, 820, "Quartier ordinaire", fs=32, rot=-2, center=True)}
   {tag(960, 455, "Voiture rarement neuve", bg=OR, fs=30, rot=2, center=True)}
@@ -60,10 +60,8 @@ S07 = wrap(MINT, f"""
 # ---------- 08 · le patrimoine net ----------
 S08 = wrap(CREAM, f"""
  {lead(nb("Alors comment mesurer qui est vraiment riche ? ") + C("Un seul calcul te donne la réponse."))}
- <div class="fr"><img class="bg" src="{b64('src/04-colonnes.png')}">
-  {paper(640, 170, 865, 520, f'<div class="h" style="font-size:36px;line-height:1.1;color:{TEAL}">Ce que tu possèdes</div><div style="font-weight:700;font-size:23px;line-height:1.25;margin-top:12px;color:{GRIS}">épargne, logement, voiture…</div>', rot=-4)}
-  {paper(890, 160, 1135, 520, f'<div class="h" style="font-size:36px;line-height:1.1;color:{ORD}">−&nbsp;Ce que tu dois encore</div><div style="font-weight:700;font-size:23px;line-height:1.25;margin-top:12px;color:{GRIS}">crédits, découvert…</div>', rot=-4)}
-  {tag(850, 625, "= Ton patrimoine net", bg=OR, fs=34, rot=-4, center=True)}
+ <div class="fr"><img class="bg" src="{b64('src/04-side.png')}">
+  {at(615, 0, f'<div style="height:{P(900)}px;display:flex;flex-direction:column;justify-content:center"><div class="h" style="font-size:42px;line-height:1.15;color:{TEAL}">{nb("Ce que tu possèdes")}</div><div class="h" style="font-size:42px;line-height:1.15;color:{ORD};white-space:nowrap;margin:26px 0 40px">{nb("− Ce que tu dois encore")}</div><div class="cap" style="background:{OR};text-align:center;font-size:42px;padding:18px 12px">{nb("= Ton patrimoine net")}</div></div>', w=530)}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 09 · Yannick au bout d'un an ----------
@@ -75,7 +73,6 @@ S09 = wrap(MINT, f"""
  {lead(nb("Appliquons ce calcul à Yannick. ") + C("Une voiture neuve perd environ 20 % de sa valeur dès la première année."))}
  <div class="fr"><img class="bg" src="{b64('src/05-un-an.png')}">
   {at(680, 150, card09, w=440)}
-  {lab(356, 348, "Crédit<br>auto", fs=17, rot=-10, color=TEAL)}
  </div>
  <div class="h" style="margin-top:46px;font-size:48px;line-height:1.2;text-align:center">{nb("Et sur 5 ans, ")}<span style="color:{ORD}">{nb("l’écart avec toi se creuse encore.")}</span></div>""", pad="46px 46px 60px")
 
@@ -84,7 +81,7 @@ band = lambda t: f'<div style="font-weight:800;font-size:38px;line-height:1.2;te
 S10 = wrap(CREAM, f"""{kicker("PARTIE 2")}{title("Ce que ça coûte d’avoir l’air riche,<br>en 5 ans", fs=58, mb=28)}
  {lead(nb("Imaginons que Yannick et toi gagniez le même salaire."), fs=46, mb=34)}
  <div class="fr"><img class="bg" src="{b64('src/06-deux-choix.png')}">
-  {lab(338, 600, "Crédit auto<br>" + nb("25 000 € · 5 %"), fs=19, rot=-15, color=INK)}
+  {tag(300, 30, "Crédit 25 000 € · 5 %", fs=28, rot=-2, center=True)}
   {tag(1050, 105, "+ 470 € / mois", bg=OR, fs=27, rot=-3, center=True)}
   {paper(20, 690, 580, 890, band(nb("Il rembourse ") + C("470 € par mois", ORD) + nb(" pendant 5 ans.")))}
   {paper(620, 690, 1180, 890, band(nb("Tu gardes ta voiture, avec ") + C("1 000 € par an", ORD) + nb(" de réparations.")))}
@@ -97,7 +94,7 @@ Image.open(f"{ed.D}/src/07-cinq-ans.png").crop((0, 0, 1200, 640)).save(f"{ed.W}/
 S11 = wrap(MINT, f"""
  {lead(nb("Cinq ans plus tard, ") + C("voici les comptes.", TEALD), fs=56)}
  <div class="fr"><img class="bg" src="{b64(f'{ed.W}/07-crop.png')}">
-  {lab(900, 405, "Projet T2", fs=19, color=TEAL)}
+  {tag(1080, 330, "Projet T2", bg=OR, fs=30, rot=3, center=True)}
  </div>
  <div style="display:flex;gap:34px;margin:-40px 16px 0 10px;position:relative;z-index:2;align-items:flex-start">
   <div style="flex:1">{ticket("Yannick", [("Remboursé", "28 200 €")], ("Il lui reste un SUV qui vaut", "12 500 €"), good=False, fs=34)}</div>
@@ -108,7 +105,7 @@ S11 = wrap(MINT, f"""
 # ---------- 12 · ce que permettent les 23 200 € ----------
 S12 = wrap(CREAM, f"""
  <div class="fr"><img class="bg" src="{b64('src/08-t2.png')}">
-  {at(640, 30, f'<div class="cap" style="font-size:38px;line-height:1.2">{nb("Ces 23 200 € paient les frais de notaire et une bonne partie de ton apport.")}<div style="height:18px"></div>{nb("Yannick n’a pas forcément eu tort. ")}{C("Le piège, c’est de dépenser pour paraître.", ORD)}</div>', w=530)}
+  {at(640, 30, f'<div class="cap" style="font-size:38px;line-height:1.2">{nb("Avec ces 23 200 €, tu paies les frais de notaire et une bonne partie de ton apport.")}<div style="height:18px"></div>{nb("Une belle voiture n’est pas un crime. ")}{C("Le piège, c’est de dépenser pour paraître.", ORD)}</div>', w=530)}
   {tag(505, 525, "Ton T2", bg=OR, fs=36, rot=-4, center=True)}
  </div>""", pad="46px 46px 60px")
 
@@ -116,12 +113,11 @@ S12 = wrap(CREAM, f"""
 arr_s = lambda items, fs=28: "".join(f'<div style="display:flex;gap:10px;font-weight:700;font-size:{fs}px;line-height:1.2;margin:0 0 10px;text-align:left"><b style="color:{OR}">→</b><span>{nb(t)}</span></div>' for t in items)
 S13 = wrap(MINT, f"""{kicker("PARTIE 3", TEALD)}{title("Ta méthode en 4 étapes pour mesurer ta vraie richesse", fs=60, mb=34)}
  {step(1, "Calcule ton patrimoine net", fs=52)}
- {lead(nb("Trace deux colonnes. Puis retire de ce que tu possèdes ") + C("tout ce que tu dois encore."), fs=44, mb=34)}
- <div class="fr"><img class="bg" src="{b64('src/09-feuille.png')}">
-  {paper(240, 400, 425, 760, f'<div class="h" style="font-size:27px;line-height:1.1;color:{TEAL};margin-bottom:14px">Ce que tu as</div><div style="align-self:flex-start;padding-left:4px">{arr_s(["Épargne", "Logement", "Voiture"], fs=24)}</div><div style="font-weight:700;font-size:19px;line-height:1.2;margin-top:6px;color:{GRIS}">à leur valeur de revente</div>', extra="justify-content:flex-start")}
-  {paper(455, 240, 960, 520, f'<div class="h" style="font-size:31px;line-height:1.1;color:{ORD};margin-bottom:14px;align-self:flex-start">−&nbsp;Ce que tu dois</div><div style="align-self:flex-start">{arr_s(["Crédit immobilier", "Crédit auto", "Prêts à la consommation", "Découvert"])}</div>', extra="justify-content:flex-start;padding-left:6px")}
-  {paper(455, 690, 800, 800, f'<div class="h" style="font-size:28px;line-height:1.15;color:{TEALD}">{nb("Même négatif, ce chiffre est ton point de départ.")}</div>')}
- </div>""", pad="46px 46px 60px")
+ {lead(nb("Prends une feuille et trace deux colonnes. ") + "<span style='white-space:nowrap;color:"+ORD+"'>Remplis-les</span>" + C(" honnêtement."), fs=44, mb=34)}
+ <div class="fr"><img class="bg" src="{b64('src/09-side.png')}">
+  {at(40, 50, f'<div class="h" style="font-size:44px;color:{TEAL};margin-bottom:12px">Ce que tu as</div>{arr_s(["Épargne", "Logement", "Voiture"], fs=38)}<div style="font-weight:700;font-size:30px;line-height:1.2;color:{GRIS};margin:6px 0 34px">{nb("à leur valeur de revente")}</div><div class="h" style="font-size:44px;color:{ORD};margin-bottom:12px">{nb("− Ce que tu dois")}</div>{arr_s(["Crédit immobilier", "Crédit auto", "Prêts à la consommation", "Découvert"], fs=38)}', w=500)}
+ </div>
+ <div class="h" style="margin-top:46px;font-size:46px;line-height:1.2;text-align:center">{nb("Puis fais la soustraction. ")}<span style="color:{ORD}">{nb("Même négatif, ce chiffre est ton point de départ.")}</span></div>""", pad="46px 46px 60px")
 
 # ---------- 14 · étape 2 ----------
 S14 = wrap(CREAM, f"""{step(2, "Pose-toi une question avant un gros achat", fs=52)}
@@ -135,16 +131,14 @@ S14 = wrap(CREAM, f"""{step(2, "Pose-toi une question avant un gros achat", fs=5
 S15 = wrap(MINT, f"""{step(3, "Garde un budget plaisir", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/11-plaisir.png')}">
   {sky(36, 22, 1128, nb("Car se priver de tout ne tient jamais longtemps. Fixe donc à l’avance une somme chaque mois pour profiter sans te justifier. ") + C("Le reste financera ton projet.", TEALD), fs=38)}
-  {tag(1030, 785, "Budget plaisir · fixe", bg=OR, fs=27, rot=-3, center=True)}
+  {tag(1030, 785, "Ton budget plaisir", bg=OR, fs=27, rot=-3, center=True)}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 16 · étape 4 ----------
 S16 = wrap(CREAM, f"""{step(4, "Refais ton calcul chaque mois de janvier", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/12-janvier.png')}">
-  {sky(330, 24, 840, nb("Pour vérifier que ta méthode fonctionne, note ce montant une fois par an, à date fixe. ") + C("C’est lui, pas la voiture de ton collègue, qui mesure ton avancée.", ORD), fs=38)}
-  {lab(875, 352, "JANVIER", fs=34, color=ORD)}
-  {lab(515, 832, "Patrimoine net", fs=15, rot=-6, color=TEAL)}
- </div>""", pad="46px 46px 60px")
+  {sky(330, 24, 840, nb("Compare-le à celui de l’an dernier, et tu sais tout de suite si tu avances. ") + C("C’est lui, pas la voiture de ton collègue, qui mesure ta richesse.", ORD), fs=38)}
+   </div>""", pad="46px 46px 60px")
 
 # ---------- 17 · conclusion ----------
 S17 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu dois faire ce soir", c="#fff", fs=64, mb=34)}

@@ -23,15 +23,20 @@ def sky(x, y, w, t, fs=46, extra=""): return at(x, y, f'<div class="h" style="fo
 from PIL import Image
 
 # ---------- 01 · accroche ----------
-sms = (f'<div style="position:absolute;left:{P(800)}px;top:{P(415)}px;width:{P(235)}px;height:{P(520)}px;overflow:hidden;text-align:left">'
-       f'<div style="font-weight:800;font-size:24px;color:{TEAL};text-align:center;padding:10px 0 8px;border-bottom:2px solid #E6E1DA">Ton locataire</div>'
-       f'<div style="margin:16px 8px 0 4px;background:#ECEFF1;border-radius:20px 20px 20px 6px;padding:12px 12px;font-weight:700;font-size:28px;line-height:1.2">{nb("Bonjour, je vous préviens, je vais quitter le logement. Je vous envoie mon préavis.")}</div>'
-       f'<div style="font-weight:600;font-size:16px;color:{GRIS};margin:8px 0 0 8px">8:02</div></div>')
+def bars(x, y, w, h):  # écran de téléphone : fil de discussion sans texte (pas de texte posé sur les objets)
+    return (f'<div style="position:absolute;left:{P(x)}px;top:{P(y)}px;width:{P(w)}px;height:{P(h)}px;overflow:hidden">'
+            f'<div style="height:34px;border-bottom:2px solid #E6E1DA"></div>'
+            + "".join(f'<div style="margin:16px {12 if i % 2 == 0 else 6}px 0 {6 if i % 2 == 0 else 40}px;height:{hh}px;border-radius:14px;background:{"#ECEFF1" if i % 2 == 0 else MINT}"></div>' for i, hh in enumerate((70, 44, 90, 40)))
+            + '</div>')
 S01 = wrap(TEAL, f"""
  <div class="kick" style="color:{PEACH};text-align:center;margin-bottom:24px">LE JOURNAL DÉBROUYA · #164</div>
+ <div class="h" style="color:#fff;font-size:54px;text-align:center;margin-bottom:34px;line-height:1.18">{nb("Depuis 4 ans, tu as le locataire idéal. Discret, soigneux, jamais un souci. ")+"<br>"}<span style="color:{PEACH}">{nb("Ce matin, il t’écrit.")}</span></div>
  <div class="fr"><img class="bg" src="{b64('src/01-message.png')}">
-  {sky(40, 30, 1120, nb("Depuis 4 ans, ton locataire paie toujours le 5, sans retard. ") + C("Ce matin, tu reçois ça.", ORD), fs=52, extra="text-align:center")}
-  {sms}
+  {bars(800, 415, 235, 520)}
+  <div style="position:absolute;left:{P(40)}px;right:{P(40)}px;top:{P(30)}px;background:#fff;border:7px solid {INK};border-radius:30px;box-shadow:10px 10px 0 {INK};padding:18px 30px 22px">
+   <div style="font-weight:800;font-size:30px;color:{TEAL};margin-bottom:6px">Ton locataire</div>
+   <div style="font-weight:700;font-size:44px;line-height:1.2">{nb("« Bonjour, je tenais à vous prévenir que je vais quitter le logement. Je vous envoie mon préavis cette semaine. »")}</div>
+   {tail_down_r(170)}</div>
  </div>
  <div class="h" style="margin-top:46px;text-align:center;font-size:72px;color:{PEACH}">Pourquoi un si bon locataire<br>{nb("s’en va-t-il ?")}</div>""", pad="44px 46px 60px")
 
@@ -45,7 +50,7 @@ SB = programme(ed, ["Pourquoi ton meilleur locataire s’en va", "Ce que son dé
 # ---------- 06 · partie 1 ----------
 S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Pourquoi ton meilleur locataire s’en va", fs=55, mb=34)}
  <div class="fr"><img class="bg" src="{b64('src/02-departs.png')}">
-  {sky(40, 50, 1120, nb("Commençons par une évidence. ") + C("Certains départs ne dépendent pas de toi, parce que sa vie change.", TEALD), fs=48, extra="text-align:center")}
+  {sky(40, 50, 1120, nb("Commençons par une évidence. ") + C("Un locataire peut partir pour des raisons qui n’ont rien à voir avec toi.", TEALD), fs=48, extra="text-align:center")}
   {tag(220, 800, "Mutation", bg=OR, fs=32, rot=-2, center=True)}
   {tag(600, 800, "Il achète sa maison", bg=OR, fs=30, rot=2, center=True)}
   {tag(980, 800, "Bébé en route", bg=OR, fs=32, rot=-2, center=True)}
@@ -55,14 +60,13 @@ S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Pourquoi ton meilleur locatair
 arr_s = lambda items, fs=36: "".join(f'<div style="display:flex;gap:14px;font-weight:700;font-size:{fs}px;line-height:1.2;margin:0 0 16px;text-align:left"><b style="color:{OR};flex:none">→</b><span>{nb(t)}</span></div>' for t in items)
 S07 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64('src/03-attente.png')}">
-  {lab(505, 252, "Des mois…", fs=12, color=ORD)}
-  {at(625, 70, f'<div class="h" style="font-size:42px;line-height:1.18;margin-bottom:26px">{nb("Mais d’autres départs mûrissent en silence :")}</div>' + arr_s(["<span style='white-space:nowrap'>Chauffe-eau</span> en panne, signalé trois fois", "Messages sans réponse pendant des semaines", "Grosse hausse de loyer d’un coup"]) + f'<div class="h" style="font-size:42px;line-height:1.18;margin-top:28px;color:{ORD}">{nb("Il paie, il patiente, puis il visite ailleurs.")}</div>', w=550)}
+  {at(625, 70, f'<div class="h" style="font-size:42px;line-height:1.18;margin-bottom:26px">{nb("Mais d’autres départs mûrissent en silence :")}</div>' + arr_s(["<span style='white-space:nowrap'>Chauffe-eau</span> en panne, signalé trois fois", "Messages sans réponse pendant des semaines", "Grosse hausse de loyer au renouvellement du bail"]) + f'<div class="h" style="font-size:42px;line-height:1.18;margin-top:28px;color:{ORD}">{nb("Il paie, il patiente des mois, puis il visite ailleurs.")}</div>', w=550)}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 08 · la loi ----------
 S08 = wrap(TEALD, f"""
  <div class="fr"><img class="bg" src="{b64('src/04-chauffe-eau.png')}">
-  {sky(40, 28, 1120, nb("Et pourtant, la loi t’oblige à remplacer ce <span style='white-space:nowrap'>chauffe-eau</span>. ") + C("Ton locataire ne doit que le petit entretien, comme le détartrage.", TEALD), fs=42)}
+  {sky(40, 28, 1120, nb("Or ce <span style='white-space:nowrap'>chauffe-eau</span> en panne, c’est à toi de le remplacer. La loi l’impose. ") + C("Ton locataire, lui, s’occupe seulement du petit entretien, comme le détartrage.", TEALD), fs=42)}
  </div>
  <div class="h" style="margin-top:50px;text-align:center;font-size:52px;line-height:1.2;color:#fff">{nb("Quand il part pour ça, ce n’est pas ton logement qu’il quitte.")}</div>
  <div class="h" style="margin-top:16px;text-align:center;font-size:76px;color:{PEACH}">{nb("C’est toi.")}</div>""", pad="46px 46px 64px")
@@ -81,7 +85,7 @@ S09 = wrap(CREAM, f"""{kicker("PARTIE 2")}{title("Ce que son départ te coûte v
 Image.open(f"{ed.D}/src/06-deux-chemins.png").crop((0, 0, 1200, 672)).save(f"{ed.W}/06-crop.png")
 S10 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64(f'{ed.W}/06-crop.png')}">
-  {lab(1060, 270, "À LOUER", fs=23, color=ORD)}
+  {tag(1060, 225, "À louer", bg=OR, fs=30, rot=-3, center=True)}
  </div>
  <div style="display:flex;gap:30px;margin:-40px 12px 0 8px;position:relative;z-index:2;align-items:flex-start">
   <div style="flex:1">{ticket("Tu répares tout de suite", [("Ta marge de l’année", "1 200 €"), ("<span style='white-space:nowrap'>Chauffe-eau</span>", "− 700 €")], ("Bilan de ton année", "+ 500 €"), good=True, fs=30)}
@@ -92,37 +96,34 @@ S10 = wrap(MINT, f"""
 # ---------- 11 · l'écart ----------
 Image.open(f"{ed.D}/src/06-deux-chemins.png").crop((0, 95, 1200, 520)).save(f"{ed.W}/06-strip.png")
 S11 = wrap(CREAM, f"""
- <div class="fr"><img class="bg" src="{b64(f'{ed.W}/06-strip.png')}"></div>
+ <div class="fr"><img class="bg" src="{b64(f'{ed.W}/06-strip.png')}">{tag(1060, 130, "À louer", bg=OR, fs=30, rot=-3, center=True)}</div>
  <div style="text-align:center;margin-top:-70px;position:relative;z-index:2"><span class="stk" style="font-size:64px;padding:14px 44px">{nb("1 520 € d’écart")}</span></div>
- <div class="h" style="margin-top:50px;font-size:48px;line-height:1.2">{nb("Un seul départ efface toute ton année. Et ce chiffre ne compte ni ton temps, ni les visites, ni le risque d’un locataire moins sérieux.")}</div>
- <div class="h" style="margin-top:30px;font-size:58px;line-height:1.15;color:{ORD}">{nb("Alors comment garder ton bon locataire ?")}</div>""", pad="46px 46px 64px")
+ <div class="h" style="margin-top:50px;font-size:48px;line-height:1.2">{nb("Un seul départ efface ton année entière, et te met dans le rouge. ")}<span style="color:{ORD}">{nb("Et ce chiffre ne compte ni ton temps, ni les visites, ni le risque d’un locataire moins sérieux.")}</span></div>""", pad="46px 46px 64px")
 
 # ---------- 12 · étape 1 ----------
-sms12 = (f'<div style="position:absolute;left:{P(765)}px;top:{P(300)}px;width:{P(230)}px;height:{P(520)}px;overflow:hidden;text-align:left">'
-         f'<div style="font-weight:800;font-size:23px;color:{TEAL};text-align:center;padding:12px 0 8px;border-bottom:2px solid #E6E1DA">Ton locataire</div>'
-         f'<div style="margin:18px 16px 0 4px;background:#ECEFF1;border-radius:18px 18px 18px 6px;padding:10px 12px;font-weight:700;font-size:27px;line-height:1.2">{nb("Bonjour, le <span style='white-space:nowrap'>chauffe-eau</span> ne chauffe plus.")}</div>'
-         f'<div style="margin:18px 4px 0 16px;background:{MINT};border-radius:18px 18px 6px 18px;padding:10px 12px;font-weight:700;font-size:27px;line-height:1.2">{nb("Bien reçu ! Je fais passer un artisan cette semaine.")}</div>'
-         f'<div style="font-weight:600;font-size:18px;color:{GRIS};margin:6px 6px 0 0;text-align:right">Envoyé · 10 min après</div></div>')
 S12 = wrap(MINT, f"""{kicker("PARTIE 3", TEALD)}{title("Ta méthode en 4 étapes pour garder un bon locataire", fs=58, mb=34)}
  {step(1, "Réponds vite, même sans solution", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/08-reponse.png')}">
-  {sky(36, 24, 1128, nb("Un message court rassure plus qu’un long silence. ") + C("Note ensuite chaque date de demande et d’intervention.", TEALD), fs=42)}
-  {sms12}
+  {sky(36, 24, 1128, nb("Un message court rassure plus qu’un long silence. ") + C("Et garde une trace de chaque demande et de chaque réparation, avec la date.", TEALD), fs=42)}
+  {bars(765, 300, 230, 520)}
+ </div>
+ <div style="margin:-40px 20px 0 20px;position:relative;z-index:2">
+  <div class="cap" style="width:760px;font-size:40px;line-height:1.2;background:#ECEFF1"><div style="font-weight:800;font-size:28px;color:{GRIS};margin-bottom:4px">Ton locataire</div>{nb("« Bonjour, le <span style='white-space:nowrap'>chauffe-eau</span> ne chauffe plus. »")}</div>
+  <div class="cap" style="width:760px;margin:30px 0 0 auto;font-size:40px;line-height:1.2;background:{MINT}"><div style="font-weight:800;font-size:28px;color:{TEAL};margin-bottom:4px">Toi, 10 minutes après</div>{nb("« Bien reçu, merci de me prévenir. Je cherche un artisan et je reviens vers vous demain. »")}</div>
  </div>""", pad="46px 46px 60px")
 
 # ---------- 13 · étape 2 ----------
 S13 = wrap(CREAM, f"""{step(2, "Entretiens avant que ça casse", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/09-entretien.png')}">
-  {at(625, 60, f'<div class="h" style="font-size:38px;line-height:1.18;margin-bottom:26px">{nb("Fais le tour une fois par an, et prévois un budget pour ce qui vieillit :")}</div>' + arr_s(["Le <span style='white-space:nowrap'>chauffe-eau</span>", "La clim", "Les joints de salle de bain", "La peinture"], fs=36) + f'<div class="h" style="font-size:38px;line-height:1.18;margin-top:22px;color:{TEALD}">{nb("Et fixe toujours la date des travaux avec ton locataire.")}</div>', w=550)}
+  {at(625, 60, f'<div class="h" style="font-size:38px;line-height:1.18;margin-bottom:26px">{nb("Fais le tour du logement une fois par an, et prévois un budget pour ce qui vieillit :")}</div>' + arr_s(["Le <span style='white-space:nowrap'>chauffe-eau</span>", "La clim", "Les joints de salle de bain", "La peinture"], fs=36) + f'<div class="h" style="font-size:38px;line-height:1.18;margin-top:22px;color:{TEALD}">{nb("Et fixe toujours la date des travaux avec ton locataire.")}</div>', w=550)}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 14 · étape 3 ----------
 S14 = wrap(MINT, f"""{step(3, "Révise ton loyer un peu chaque année", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/10-loyer.png')}">
-  {sky(500, 24, 670, nb("Pour éviter une grosse hausse d’un coup, révise-le chaque année selon l’IRL, l’indice officiel des loyers. ") + C("Attention, si ton logement est classé F ou G au diagnostic énergétique (DPE), le loyer est gelé.", ORD), fs=38)}
-  {lab(420, 815, "Clause de<br>révision", fs=19, rot=-4, color=TEAL)}
-  {lab(772, 772, "Demande<br>dans l’année", fs=13, rot=9, color=ORD)}
- </div>""", pad="46px 46px 60px")
+  {sky(500, 24, 670, nb("Applique la petite révision annuelle prévue par ton bail, selon l’IRL, l’indice officiel des loyers. ") + C("Ton locataire s’y attend, et tu n’auras jamais besoin d’une grosse hausse.", TEALD), fs=40)}
+ </div>
+ <div class="h" style="margin-top:46px;font-size:44px;line-height:1.2;color:{ORD}">{nb("Attention, si ton logement est classé F ou G au diagnostic énergétique (DPE), son loyer est gelé.")}</div>""", pad="46px 46px 60px")
 
 # ---------- 15 · étape 4 ----------
 S15 = wrap(CREAM, f"""{step(4, "S’il part quand même, prépare la relève", fs=52)}
