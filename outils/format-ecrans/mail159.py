@@ -11,7 +11,7 @@ LINK_SUB = "https://www.mouvementlyannaj.com/lm-journal-debrouya-v2/"
 LINK_IG = "https://www.instagram.com/william.synesius?igsh=MXBzM2V3eWV2MHppOQ=="
 LINK_YT = "https://youtube.com/@williamsynesius?si=BuRt8bjDLE6m0Dnf"
 ICONS = "https://cdn.jsdelivr.net/gh/VediGze/debrouya-assets@a5b24fd10a10ad41c316fe2413e345aa7d7ad7d4/commun/"
-PRE = "Ton conjoint dit non à ton projet d’investissement ? Voici comment transformer ce non en projet à deux."
+PRE = "Son « non » cache souvent une peur précise. Trouve-la, réponds-y avec des chiffres, et ce non peut devenir un oui."
 NB = 66   # nombre de nouveaux abonnés (fourni par Steny, 21/12)
 TEM = None  # {"prenom": ..., "paras": [...]} (fourni par Steny)
 PH = lambda t: f'<span style="background:#FFF3A0;color:#B00020;font-weight:bold;">{t}</span>'
