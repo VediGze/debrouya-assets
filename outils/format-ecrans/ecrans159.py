@@ -49,7 +49,7 @@ S2 = f"""<div id="c" style="width:1200px;background:{CREAM};padding:60px 46px 70
  <div class="h" style="font-size:78px;margin-bottom:44px">Le projet qui s’arrête à cause de ton couple</div>
  <div class="cap" style="position:relative;z-index:2;margin:0 70px -44px 0">Tu insistes un peu, il se braque, et la discussion finit mal.</div>
  <img class="ill" src="{b64('src/02-tiroir.png')}">
- <div class="cap" style="position:relative;z-index:2;margin:-50px 0 0 60px">Alors ton projet finit dans un tiroir. Parce que sans son accord, <span style="color:{ORD}">pas de banque et pas d’offre.</span></div>
+ <div class="cap" style="position:relative;z-index:2;margin:-50px 0 0 60px">Alors ton projet finit dans un tiroir, <span style="color:{ORD}">et vous n’en parlez plus.</span></div>
 </div>"""
 
 # ---------- 3 · bien commun ----------
@@ -94,9 +94,9 @@ S5 = f"""<div id="c" style="width:1200px;background:{CREAM};padding:60px 46px 70
 </div>"""
 
 # ---------- 6 · étape 2 ----------
-REP = [("Peur de la dette&nbsp;?", "Le loyer doit payer crédit et charges à 100&nbsp;%, sinon on n’achète pas."),
-       ("Peur pour l’épargne&nbsp;?", "Un matelas de sécurité reste à part, quoi qu’il arrive."),
-       ("Pas le temps&nbsp;?", "Une agence peut gérer le bien, contre une part du loyer.")]
+REP = [("Peur de la dette&nbsp;?", "Faites le calcul ensemble. Le loyer, moins le crédit et les charges. S’il ne reste rien, on n’achète pas."),
+       ("Peur pour l’épargne&nbsp;?", "Chiffrez votre matelas de sécurité, par exemple 3 à 6&nbsp;mois de dépenses. Cet argent ne sert pas à l’achat."),
+       ("Pas le temps&nbsp;?", "Une agence peut gérer le bien. Ajoutez ses frais au calcul, et voyez s’il reste du positif.")]
 cards6 = "".join(f'<div class="cap" style="margin-top:34px;font-size:46px;box-shadow:10px 10px 0 {INK}"><div style="color:{ORD};font-weight:900;margin-bottom:8px">{q}</div><div style="font-weight:700">{a}</div></div>' for q, a in REP)
 S6 = f"""<div id="c" style="width:1200px;background:{MINT};padding:60px 46px 76px">
  {step(2, "Réponds à sa crainte avec des chiffres")}
@@ -151,22 +151,22 @@ def calc(k):  # k lignes visibles (0-3), k=4 résultat, k=5 phrase
   <div class="h" style="font-size:58px;margin-bottom:16px">Le T2 de Stéphanie et Didier, chaque&nbsp;mois</div>
   {rows}{res}
  </div>
- <div class="h" style="margin-top:56px;text-align:center;font-size:56px;line-height:1.2;opacity:{1 if k >= 5 else 0}">Même avec un mois vide par an, il reste positif. Et leurs <span style="color:{ORD}">6&nbsp;000&nbsp;€ d’épargne</span> restent à part.</div>
+ <div class="h" style="margin-top:56px;text-align:center;font-size:56px;line-height:1.2;opacity:{1 if k >= 5 else 0}">Même avec un mois sans locataire par an, <span style="color:{ORD}">il reste du positif.</span></div>
 </div>"""
 
 # ---------- 11 · avant / après ----------
 S11 = f"""<div id="c" style="width:1200px;background:{TEALD};padding:0 0 70px">
- <div style="padding:56px 46px 50px;text-align:center;color:#fff;font-weight:900;font-size:62px;line-height:1.15">Le loyer couvre tout, leur budget est protégé. Alors <span style="color:{PEACH}">Didier dit oui.</span></div>
+ <div style="padding:56px 46px 50px;text-align:center;color:#fff;font-weight:900;font-size:62px;line-height:1.15">Le loyer couvre tout. Alors <span style="color:{PEACH}">Didier dit oui.</span></div>
  <div style="position:relative">
   <img src="{b64('src/11-cles.png')}" style="display:block;width:1200px">
   <div style="position:absolute;top:56px;left:46px;right:46px;display:flex;gap:30px">
    <div class="cap" style="flex:1;background:{CREAM};font-size:44px;padding:28px"><div style="color:#6B767B;font-size:34px;letter-spacing:3px;margin-bottom:10px">AVANT</div>Deux ans à insister. <span style="color:{ORD}">0&nbsp;€ par mois</span>, aucun bien, et des disputes.</div>
-   <div class="cap" style="flex:1;background:{TEAL};color:#fff;font-size:44px;padding:28px"><div style="color:{PEACH};font-size:34px;letter-spacing:3px;margin-bottom:10px">APRÈS</div>Avec leurs règles écrites. <span style="color:{PEACH}">+&nbsp;100&nbsp;€ par mois</span>, un T2 qui se paie tout seul.</div>
+   <div class="cap" style="flex:1;background:{TEAL};color:#fff;font-size:44px;padding:28px"><div style="color:{PEACH};font-size:34px;letter-spacing:3px;margin-bottom:10px">APRÈS</div>Le calcul fait ensemble. <span style="color:{PEACH}">+&nbsp;100&nbsp;€ par mois</span>, un T2 qui se paie tout seul.</div>
   </div>
  </div>
  <div style="padding:0 46px">
   <div style="margin-top:56px;text-align:center;color:#fff;font-weight:800;font-size:54px;line-height:1.2">Même couple, même salaire, même île. Seule la question posée a changé.</div>
-  <div class="cap" style="margin-top:50px;text-align:center;font-size:56px">Donc non, ton conjoint ne freine pas ton projet. <span style="color:{TEAL}">Il t’aide à le solidifier.</span></div>
+  <div class="cap" style="margin-top:50px;text-align:center;font-size:56px">Alors ne force pas. <span style="color:{TEAL}">Trouve sa peur, et réponds-y avec des chiffres.</span></div>
  </div>
 </div>"""
 
@@ -187,7 +187,7 @@ SA = f"""<div id="c" style="width:1200px;position:relative;background:{CREAM};pa
   <img src="{WILL('noel')}" style="position:absolute;left:-30px;bottom:0;width:700px">
  </div>
  <div class="cap" style="position:absolute;left:470px;top:110px;font-size:62px;white-space:nowrap">Salut la famille&nbsp;! 🎄{tail_down(70)}</div>
- <div class="cap" style="position:relative;z-index:2;margin:-120px 0 0 70px;font-size:50px;font-weight:800;line-height:1.2">Et bienvenue aux {NBX} nouveaux abonnés qui nous ont rejoints depuis la dernière édition&nbsp;!</div>
+ <div class="cap" style="position:relative;z-index:2;margin:-120px 0 0 70px;font-size:50px;font-weight:800;line-height:1.2">Et bienvenue aux 66 nouveaux abonnés qui nous ont rejoints depuis la dernière édition&nbsp;!</div>
  <div class="h" style="margin-top:56px;text-align:center;font-size:54px;line-height:1.2">Et si le contenu te plaît, partage-le, <span style="color:{ORD}">c’est comme ça que la communauté grandit.</span></div>
 </div>"""
 SA2 = f"""<div id="c" style="width:1200px;background:{CREAM};padding:44px 70px 26px;text-align:center">
@@ -206,28 +206,27 @@ prog = "".join(f'''<div class="cap" style="display:flex;align-items:center;gap:3
 SB = f"""<div id="c" style="width:1200px;background:{MINT};padding:60px 46px 40px">
  {kicker("AU PROGRAMME AUJOURD’HUI", TEALD)}<div style="height:14px"></div>{prog}</div>"""
 # ---------- C · témoignage ----------
+TEMO = "J’ai obtenu mon prêt immobilier de 116 000 € et j’ai signé chez le notaire en octobre. C’est un lot de 2 appartements que je transforme en 3 appartements."
 SC = f"""<div id="c" style="width:1200px;background:{PEACH};padding:60px 46px 70px">
  {kicker("LE TÉMOIGNAGE DE LA SEMAINE", ORD)}
- <div class="h" style="font-size:66px;margin-bottom:44px">Merci <span style="background:#FFF3A0;color:#B00020;padding:0 8px">[PRÉNOM]</span> pour ton témoignage&nbsp;! C’est un plaisir de t’avoir avec nous.</div>
+ <div class="h" style="font-size:66px;margin-bottom:44px">Merci Sarah pour ton témoignage&nbsp;! C’est un plaisir de t’avoir avec nous.</div>
  <div style="position:relative;height:1000px;border:7px solid {INK};border-radius:30px;overflow:hidden">
   <img src="{b64('src/temoignage.png')}" style="position:absolute;left:-46px;top:-120px;width:1200px">
   <div style="position:absolute;left:382px;top:76px;width:344px;height:760px;padding:30px 20px;display:flex;flex-direction:column;gap:20px">
    <div style="font-weight:800;font-size:34px;color:{TEAL};text-align:center;border-bottom:3px solid #E3DBCF;padding-bottom:14px">Le Journal Débrouya</div>
-   <div style="background:{MINT};border-radius:26px 26px 26px 6px;padding:22px;font-weight:700;font-size:42px;line-height:1.25"><span style="background:#FFF3A0;color:#B00020">[TÉMOIGNAGE À AJOUTER]</span></div>
-   <div style="font-weight:800;font-size:40px;color:#B00020">[PRÉNOM]</div>
+   <div style="background:{MINT};border-radius:26px 26px 26px 6px;padding:20px;font-weight:700;font-size:31px;line-height:1.24">{nb(TEMO)}</div>
+   <div style="font-weight:800;font-size:38px;color:{TEAL}">Sarah</div>
   </div>
  </div>
  <div class="h" style="margin-top:56px;text-align:center;font-size:52px;line-height:1.2">Toi aussi, envoie-nous ton témoignage en réponse à ce mail. <span style="color:{ORD}">Chaque semaine, on en partage un&nbsp;❤️</span></div>
 </div>"""
 # ---------- D · ils changent de méthode ----------
-RECIT = ["Ensemble, ils écrivent leur règle numéro un. <b style='color:#C65F25'>Le bien doit se payer à 100&nbsp;% tout seul, sinon c’est non.</b>",
-         "Et ils laissent leurs <b style='color:#C65F25'>6&nbsp;000&nbsp;€ d’épargne</b> sur un compte à part, quoi qu’il arrive.",
-         "Puis ils font le calcul sur le T2 qu’ils ont repéré&nbsp;↓"]
-recit = "".join(f'<div class="cap" style="margin-top:34px;font-size:46px;font-weight:700;display:flex;gap:24px;align-items:center"><div style="flex:none;width:76px;height:76px;border-radius:50%;background:{TEAL};color:#fff;font-weight:900;font-size:42px;display:flex;align-items:center;justify-content:center">{k}</div><div>{t}</div></div>' for k, t in enumerate(RECIT, 1))
+RECIT = ["Stéphanie n’insiste plus. Ils prennent le T2 qu’elle a repéré <b style='color:#C65F25'>et font le calcul ensemble&nbsp;↓</b>"]
+recit = "".join(f'<div class="cap" style="margin-top:40px;font-size:50px;font-weight:700;text-align:center">{t}</div>' for t in RECIT)
 SD = f"""<div id="c" style="width:1200px;background:{MINT};padding:60px 46px 76px">
  <div style="position:relative">
   <img class="ill" src="{b64('src/09b-regle.png')}">
-  <div class="h" style="position:absolute;top:56px;left:0;right:0;text-align:center;font-size:80px">Alors ils changent de méthode</div>
+  <div class="h" style="position:absolute;top:56px;left:0;right:0;text-align:center;font-size:80px">Alors elle lui répond<br>avec des chiffres</div>
  </div>{recit}</div>"""
 # ---------- F · mentorat : une seule image, ciel prolongé vers le haut ----------
 _m = Image.open(f"{D}/src/12b-mentorat.png").convert("RGB")
@@ -250,7 +249,7 @@ SF = f"""<div id="c" style="width:1200px;height:2350px;position:relative;overflo
 
 async def main():
     async with async_playwright() as pw:
-        br = await pw.chromium.launch(); pg = await br.new_page(viewport={"width": 1200, "height": 900})
+        br = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium" if __import__("os").path.isfile("/opt/pw-browsers/chromium") else None); pg = await br.new_page(viewport={"width": 1200, "height": 900})
         async def shot(h, path):
             await pg.set_content(f"<html><head><meta charset='utf-8'>{CSS}</head><body>{h}</body></html>", wait_until="load")
             await pg.locator("#c").screenshot(path=path)

@@ -12,32 +12,28 @@ LINK_IG = "https://www.instagram.com/william.synesius?igsh=MXBzM2V3eWV2MHppOQ=="
 LINK_YT = "https://youtube.com/@williamsynesius?si=BuRt8bjDLE6m0Dnf"
 ICONS = "https://cdn.jsdelivr.net/gh/VediGze/debrouya-assets@a5b24fd10a10ad41c316fe2413e345aa7d7ad7d4/commun/"
 PRE = "Ton conjoint dit non à ton projet d’investissement ? Voici comment transformer ce non en projet à deux."
-NB = None   # nombre de nouveaux abonnés (fourni par Steny)
+NB = 66   # nombre de nouveaux abonnés (fourni par Steny, 21/12)
 TEM = None  # {"prenom": ..., "paras": [...]} (fourni par Steny)
 PH = lambda t: f'<span style="background:#FFF3A0;color:#B00020;font-weight:bold;">{t}</span>'
 
-# poids : l'image la plus lourde repasse sous 300 Ko
-for _n, _q in (("11-avant-apres", 58), ("12-mentorat", 66), ("00-bienvenue", 68)):
-    Image.open(f"{D}/work/{_n}.png").convert("RGB").save(f"{O}/{_n}.jpg", quality=_q, optimize=True, progressive=True)
-
 ALT = {
  "01-accroche.jpg": "Ton conjoint te dit « Investir ? Ah non, pas question ! ». Ce « non » peut encore devenir un oui. Voici comment faire sans forcer.",
- "00-bienvenue.jpg": "Will te dit « Salut la famille ! ». Et bienvenue aux nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
+ "00-bienvenue.jpg": "Will te dit « Salut la famille ! ». Et bienvenue aux 66 nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
  "00a-reseaux.jpg": "Et pour voir nos contenus avant tout le monde, rejoins-nous sur Instagram et YouTube.",
  "00b-programme.jpg": "Au programme aujourd’hui. 1, le projet qui s’arrête à cause de ton couple. 2, son « non » n’est pas un mur, c’est une question. 3, ta méthode en 4 étapes pour avancer à deux. 4, l’exemple chiffré, pour que ce soit clair.",
- "00c-temoignage.jpg": "Le témoignage de la semaine. Merci pour ton témoignage ! C’est un plaisir de t’avoir avec nous. Toi aussi, envoie-nous ton témoignage en réponse à ce mail. Chaque semaine, on en partage un.",
- "09b-methode.jpg": "Alors ils changent de méthode. Ensemble, ils écrivent leur règle numéro un. Le bien doit se payer à 100 % tout seul, sinon c’est non. Et ils laissent leurs 6 000 € d’épargne sur un compte à part, quoi qu’il arrive. Puis ils font le calcul sur le T2 qu’ils ont repéré.",
+ "00c-temoignage.jpg": "Le témoignage de la semaine. Merci Sarah pour ton témoignage ! C’est un plaisir de t’avoir avec nous. « J’ai obtenu mon prêt immobilier de 116 000 € et j’ai signé chez le notaire en octobre. C’est un lot de 2 appartements que je transforme en 3 appartements. » Toi aussi, envoie-nous ton témoignage en réponse à ce mail. Chaque semaine, on en partage un.",
+ "09b-methode.jpg": "Alors elle lui répond avec des chiffres. Stéphanie n’insiste plus. Ils prennent le T2 qu’elle a repéré et font le calcul ensemble.",
  "12-mentorat.jpg": "Tu veux être accompagné ? 1, on regarde ta situation. 2, on définit ta stratégie. 3, on crée ton plan d’action sur mesure. Et surtout, on avance ensemble. Intéressé ? Réponds simplement à ce mail avec ce mot, MENTORAT. Et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation. C’était Will. Ciao, et bon Nwèl !",
- "02-tiroir.jpg": "Partie 1. Le projet qui s’arrête à cause de ton couple. Tu insistes un peu, il se braque, et la discussion finit mal. Alors ton projet finit dans un tiroir. Parce que sans son accord, pas de banque et pas d’offre.",
+ "02-tiroir.jpg": "Partie 1. Le projet qui s’arrête à cause de ton couple. Tu insistes un peu, il se braque, et la discussion finit mal. Alors ton projet finit dans un tiroir, et vous n’en parlez plus.",
  "03-bien-commun.jpg": "Et investir sans lui en parler ? Mauvaise idée. Si vous êtes mariés sans contrat, le bien est en principe commun, même s’il n’a rien signé. Donc ton conjoint n’est pas un détail. Tu vivras ce projet avec lui pendant 20 ou 25 ans.",
  "04-iceberg.jpg": "Partie 2. Son « non » n’est pas un mur, c’est une question. Sous le non se cachent quatre peurs. « J’ai peur de m’endetter pour 25 ans. » « J’ai peur de perdre nos économies. » « On n’aura jamais le temps de gérer ça. » « Ça s’est mal passé pour un proche. » Donc ton rôle n’est pas de forcer plus fort. C’est de comprendre ce qu’il protège. Et parfois, il a raison. Une épargne trop juste ou un bien qui ne se paie pas seul, c’est un vrai danger.",
  "05-etape1.jpg": "Partie 3. Ta méthode en 4 étapes pour avancer à deux. Étape 1, demande-lui pourquoi, et écoute jusqu’au bout. « Qu’est-ce qui te fait peur dans ce projet ? » Écoute sans le couper ni te justifier, puis note ses peurs avec ses propres mots.",
- "06-etape2.jpg": "Étape 2, réponds à sa crainte avec des chiffres. Peur de la dette ? Le loyer doit payer crédit et charges à 100 %, sinon on n’achète pas. Peur pour l’épargne ? Un matelas de sécurité reste à part, quoi qu’il arrive. Pas le temps ? Une agence peut gérer le bien, contre une part du loyer.",
+ "06-etape2.jpg": "Étape 2, réponds à sa crainte avec des chiffres. Peur de la dette ? Faites le calcul ensemble. Le loyer, moins le crédit et les charges. S’il ne reste rien, on n’achète pas. Peur pour l’épargne ? Chiffrez votre matelas de sécurité, par exemple 3 à 6 mois de dépenses. Cet argent ne sert pas à l’achat. Pas le temps ? Une agence peut gérer le bien. Ajoutez ses frais au calcul, et voyez s’il reste du positif.",
  "07-etape3.jpg": "Étape 3, écrivez vos règles du jeu. Un, le bien se paie à 100 % tout seul, sinon c’est non. Deux, notre épargne de sécurité, on n’y touche pas. Trois, avant chaque offre, on décide à deux. Ces règles le rassurent, car il sait où tu t’arrêtes. Et toi, tu n’as plus à tout renégocier.",
  "08-etape4.jpg": "Étape 4, faites le premier pas ensemble. « Et nous, combien pourrait-on emprunter ? » Un rendez-vous à deux avec la banque ou un courtier, ou une visite ensemble. Rien qui vous engage. Un projet que vous décidez à deux, vous le tenez à deux.",
  "09-didier.jpg": "Partie 4. L’exemple chiffré, pour que ce soit clair. Stéphanie veut un T2 à louer, Didier refuse. Pendant deux ans, ça bloque. Un jour, elle lui demande ce qui lui fait peur. « Mon frère paie chaque mois un appartement que le loyer ne couvre pas. Je ne veux pas vivre ça. » C’est un exemple fictif aux chiffres ronds, pas des prix de marché.",
- "10-calcul.jpg": "Le T2 de Stéphanie et Didier, chaque mois. Le loyer, 700 €, moins le crédit, 490 €, moins les charges, la taxe foncière et l’assurance, 110 €. Il reste 100 €. Même avec un mois vide par an, il reste positif. Et leurs 6 000 € d’épargne restent à part.",
- "11-avant-apres.jpg": "Le loyer couvre tout, leur budget est protégé. Alors Didier dit oui. Avant, deux ans à insister, 0 € par mois, aucun bien, et des disputes. Après, avec leurs règles écrites, 100 € de plus par mois, un T2 qui se paie tout seul. Même couple, même salaire, même île. Seule la question posée a changé. Donc non, ton conjoint ne freine pas ton projet. Il t’aide à le solidifier.",
+ "10-calcul.jpg": "Le T2 de Stéphanie et Didier, chaque mois. Le loyer, 700 €, moins le crédit, 490 €, moins les charges, la taxe foncière et l’assurance, 110 €. Il reste 100 €. Même avec un mois sans locataire par an, il reste du positif.",
+ "11-avant-apres.jpg": "Le loyer couvre tout. Alors Didier dit oui. Avant, deux ans à insister, 0 € par mois, aucun bien, et des disputes. Après, le calcul fait ensemble, 100 € de plus par mois, un T2 qui se paie tout seul. Même couple, même salaire, même île. Seule la question posée a changé. Alors ne force pas. Trouve sa peur, et réponds-y avec des chiffres.",
  "13-fin.jpg": "C’était Will. Ciao, et bon Nwèl !",
 }
 def nb(s):
@@ -109,7 +105,7 @@ if BASE:
 else:
     async def pdf():
         async with async_playwright() as pw:
-            br = await pw.chromium.launch(); pg = await br.new_page(viewport={"width": 414, "height": 900})
+            br = await pw.chromium.launch(executable_path="/opt/pw-browsers/chromium"); pg = await br.new_page(viewport={"width": 414, "height": 900})
             await pg.set_content(html, wait_until="load"); h = await pg.evaluate("document.documentElement.scrollHeight")
             await pg.pdf(path=f"{D}/159 - Journal Debrouya - apercu.pdf", width="414px", height=f"{h+2}px", page_ranges="1", print_background=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
             await pg.screenshot(path=f"{D}/full.png", full_page=True)
