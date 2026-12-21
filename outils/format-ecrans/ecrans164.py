@@ -40,7 +40,7 @@ SA = bienvenue(ed, "src/00-accueil-164.png", "Salut la famille ! 👋", will_pos
 ed.vignette("src/03-attente.png", (90, 60, 450, 420), "v1"); ed.vignette("src/05-t2.png", (120, 330, 620, 830), "v2")
 ed.vignette("src/08-reponse.png", (200, 180, 640, 620), "v3"); ed.vignette("src/12-chute.png", (470, 420, 890, 840), "v4")
 SB = programme(ed, ["Pourquoi ton meilleur locataire s’en va", "Ce que son départ te coûte vraiment",
-                    "Ta méthode en 4 étapes pour garder un bon locataire", "Ce que tu fais dès cette semaine"])
+                    "Ta méthode en 4 étapes pour garder un bon locataire", "Ce que tu dois faire cette semaine"])
 
 # ---------- 06 · partie 1 ----------
 S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Pourquoi ton meilleur locataire s’en va", fs=55, mb=34)}
@@ -55,7 +55,7 @@ S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Pourquoi ton meilleur locatair
 arr_s = lambda items, fs=36: "".join(f'<div style="display:flex;gap:14px;font-weight:700;font-size:{fs}px;line-height:1.2;margin:0 0 16px;text-align:left"><b style="color:{OR};flex:none">→</b><span>{nb(t)}</span></div>' for t in items)
 S07 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64('src/03-attente.png')}">
-  {lab(508, 252, "Des mois…", fs=16, color=ORD)}
+  {lab(505, 252, "Des mois…", fs=12, color=ORD)}
   {at(625, 70, f'<div class="h" style="font-size:42px;line-height:1.18;margin-bottom:26px">{nb("Mais d’autres départs mûrissent en silence :")}</div>' + arr_s(["<span style='white-space:nowrap'>Chauffe-eau</span> en panne, signalé trois fois", "Messages sans réponse pendant des semaines", "Grosse hausse de loyer d’un coup"]) + f'<div class="h" style="font-size:42px;line-height:1.18;margin-top:28px;color:{ORD}">{nb("Il paie, il patiente, puis il visite ailleurs.")}</div>', w=550)}
  </div>""", pad="46px 46px 60px")
 
@@ -81,7 +81,7 @@ S09 = wrap(CREAM, f"""{kicker("PARTIE 2")}{title("Ce que son départ te coûte v
 Image.open(f"{ed.D}/src/06-deux-chemins.png").crop((0, 0, 1200, 672)).save(f"{ed.W}/06-crop.png")
 S10 = wrap(MINT, f"""
  <div class="fr"><img class="bg" src="{b64(f'{ed.W}/06-crop.png')}">
-  {lab(1062, 270, "À LOUER", fs=28, color=ORD)}
+  {lab(1060, 270, "À LOUER", fs=23, color=ORD)}
  </div>
  <div style="display:flex;gap:30px;margin:-40px 12px 0 8px;position:relative;z-index:2;align-items:flex-start">
   <div style="flex:1">{ticket("Tu répares tout de suite", [("Ta marge de l’année", "1 200 €"), ("<span style='white-space:nowrap'>Chauffe-eau</span>", "− 700 €")], ("Bilan de ton année", "+ 500 €"), good=True, fs=30)}
@@ -121,7 +121,7 @@ S14 = wrap(MINT, f"""{step(3, "Révise ton loyer un peu chaque année", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/10-loyer.png')}">
   {sky(500, 24, 670, nb("Pour éviter une grosse hausse d’un coup, révise-le chaque année selon l’IRL, l’indice officiel des loyers. ") + C("Attention, si ton logement est classé F ou G au diagnostic énergétique (DPE), le loyer est gelé.", ORD), fs=38)}
   {lab(420, 815, "Clause de<br>révision", fs=19, rot=-4, color=TEAL)}
-  {lab(760, 770, "Demande<br>dans l’année", fs=14, rot=9, color=ORD)}
+  {lab(772, 772, "Demande<br>dans l’année", fs=13, rot=9, color=ORD)}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 15 · étape 4 ----------
@@ -134,7 +134,7 @@ S15 = wrap(CREAM, f"""{step(4, "S’il part quand même, prépare la relève", f
  {over_bot(f'<div style="font-weight:900;font-size:26px;letter-spacing:3px;color:{ORD};margin-bottom:8px">LES VISITES, CE QUE DIT LA LOI</div>' + nb("Des horaires fixés ensemble, 2 h maximum par jour ouvrable, jamais le dimanche ni un jour férié."), fs=38)}""")
 
 # ---------- 16 · conclusion ----------
-S16 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu fais dès cette semaine", c="#fff", fs=62, mb=34)}
+S16 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu dois faire cette semaine", c="#fff", fs=62, mb=34)}
  <div class="fr"><img class="bg" src="{b64('src/12-chute.png')}">
   {sky(40, 30, 1120, nb("N’attends pas son préavis. ") + C("Écris-lui simplement pour lui demander si tout va bien dans le logement.", ORD), fs=46)}
  </div>

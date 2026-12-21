@@ -1,4 +1,4 @@
-"""#163 (mar. 12/01/2027) « L’air riche, les poches vides » : format écrans (21/12).
+"""#163 (mar. 12/01/2027) « Avoir l’air riche, les poches vides » : format écrans (21/12).
 Textes : Doc « 163 - format écrans - textes Gemini », corrigés par Claude (21/12). Images Gemini : Drive « 163 / 3 - Images Gemini ».
 Témoignage et [NB] : en attente (écran témoignage = gabarit à trous de la #160, comme #161-#162).
 Usage : python3 ecrans163.py [noms d'écrans…]"""
@@ -36,15 +36,15 @@ S01 = wrap(TEAL, f"""
 SA = bienvenue(ed, "src/00-accueil-163.png", "Salut la famille ! 👋", will_pose="salut", will_side="right")
 ed.vignette("src/02-vitrine.png", (560, 130, 1010, 580), "v1"); ed.vignette("src/06-deux-choix.png", (620, 40, 1180, 600), "v2")
 ed.vignette("src/12-janvier.png", (150, 260, 650, 760), "v3"); ed.vignette("src/13-chute.png", (130, 170, 630, 670), "v4")
-SB = programme(ed, ["Lequel de vous deux est le plus riche ?", "Ce que coûte l’air riche, en 5 ans",
-                    "Ta méthode en 4 étapes pour mesurer ta vraie richesse", "Ce que tu fais dès ce soir"])
+SB = programme(ed, ["Lequel de vous deux est le plus riche ?", "Ce que ça coûte d’avoir l’air riche, en 5 ans",
+                    "Ta méthode en 4 étapes pour mesurer ta vraie richesse", "Ce que tu dois faire ce soir"])
 
 # ---------- 06 · partie 1 ----------
 from PIL import Image
 Image.open(f"{ed.D}/src/02-vitrine.png").crop((0, 110, 1200, 900)).save(f"{ed.W}/02-crop.png")
 S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Lequel de vous deux est le plus riche ?", fs=64, mb=34)}
  <div class="fr"><img class="bg" src="{b64(f'{ed.W}/02-crop.png')}">
-  {paper(843, 250, 973, 480, f'<div style="font-weight:900;font-size:16px;letter-spacing:3px;color:{TEAL}">ACHAT</div><div style="font-weight:800;font-size:18px;margin-top:4px">SUV neuf</div><div style="width:80%;border-top:3px dashed #D9CFC2;margin:8px 0"></div><div class="h" style="font-size:24px;color:{ORD};white-space:nowrap">25&nbsp;000&nbsp;€</div>', rot=5)}
+  {paper(838, 255, 968, 485, f'<div style="font-weight:900;font-size:14px;letter-spacing:3px;color:{TEAL}">ACHAT</div><div style="font-weight:800;font-size:16px;margin-top:4px">SUV neuf</div><div style="width:80%;border-top:3px dashed #D9CFC2;margin:8px 0"></div><div class="h" style="font-size:21px;color:{ORD};white-space:nowrap">25&nbsp;000&nbsp;€</div>', rot=5)}
  </div>
  {over_bot(nb("Presque tout le monde répondrait Yannick. Pourtant, cette carrosserie montre seulement ce qu’il a dépensé. ") + C("Pas ce qu’il possède vraiment."))}""")
 
@@ -81,10 +81,10 @@ S09 = wrap(MINT, f"""
 
 # ---------- 10 · partie 2 ----------
 band = lambda t: f'<div style="font-weight:800;font-size:38px;line-height:1.2;text-align:center">{t}</div>'
-S10 = wrap(CREAM, f"""{kicker("PARTIE 2")}{title("Ce que coûte l’air riche, en 5 ans", fs=64, mb=28)}
+S10 = wrap(CREAM, f"""{kicker("PARTIE 2")}{title("Ce que ça coûte d’avoir l’air riche,<br>en 5 ans", fs=58, mb=28)}
  {lead(nb("Imaginons que Yannick et toi gagniez le même salaire."), fs=46, mb=34)}
  <div class="fr"><img class="bg" src="{b64('src/06-deux-choix.png')}">
-  {lab(330, 600, nb("Crédit 25 000 € · 5 %"), fs=20, rot=8, color=INK)}
+  {lab(338, 600, "Crédit auto<br>" + nb("25 000 € · 5 %"), fs=19, rot=-15, color=INK)}
   {tag(1050, 105, "+ 470 € / mois", bg=OR, fs=27, rot=-3, center=True)}
   {paper(20, 690, 580, 890, band(nb("Il rembourse ") + C("470 € par mois", ORD) + nb(" pendant 5 ans.")))}
   {paper(620, 690, 1180, 890, band(nb("Tu gardes ta voiture, avec ") + C("1 000 € par an", ORD) + nb(" de réparations.")))}
@@ -97,7 +97,7 @@ Image.open(f"{ed.D}/src/07-cinq-ans.png").crop((0, 0, 1200, 640)).save(f"{ed.W}/
 S11 = wrap(MINT, f"""
  {lead(nb("Cinq ans plus tard, ") + C("voici les comptes.", TEALD), fs=56)}
  <div class="fr"><img class="bg" src="{b64(f'{ed.W}/07-crop.png')}">
-  {lab(905, 405, "Projet T2", fs=22, color=TEAL)}
+  {lab(900, 405, "Projet T2", fs=19, color=TEAL)}
  </div>
  <div style="display:flex;gap:34px;margin:-40px 16px 0 10px;position:relative;z-index:2;align-items:flex-start">
   <div style="flex:1">{ticket("Yannick", [("Remboursé", "28 200 €")], ("Il lui reste un SUV qui vaut", "12 500 €"), good=False, fs=34)}</div>
@@ -108,7 +108,7 @@ S11 = wrap(MINT, f"""
 # ---------- 12 · ce que permettent les 23 200 € ----------
 S12 = wrap(CREAM, f"""
  <div class="fr"><img class="bg" src="{b64('src/08-t2.png')}">
-  {at(640, 30, f'<div class="cap" style="font-size:38px;line-height:1.2">{nb("Ces 23 200 € paient les frais de notaire et une bonne partie de ton apport.")}<div style="height:18px"></div>{nb("Yannick n’a pas forcément eu tort. Le piège, c’est de dépenser pour paraître.")}<div style="height:18px"></div>{C("Comment l’éviter sans vivre comme un moine ?", ORD)}</div>', w=530)}
+  {at(640, 30, f'<div class="cap" style="font-size:38px;line-height:1.2">{nb("Ces 23 200 € paient les frais de notaire et une bonne partie de ton apport.")}<div style="height:18px"></div>{nb("Yannick n’a pas forcément eu tort. ")}{C("Le piège, c’est de dépenser pour paraître.", ORD)}</div>', w=530)}
   {tag(505, 525, "Ton T2", bg=OR, fs=36, rot=-4, center=True)}
  </div>""", pad="46px 46px 60px")
 
@@ -134,7 +134,7 @@ S14 = wrap(CREAM, f"""{step(2, "Pose-toi une question avant un gros achat", fs=5
 # ---------- 15 · étape 3 ----------
 S15 = wrap(MINT, f"""{step(3, "Garde un budget plaisir", fs=52)}
  <div class="fr"><img class="bg" src="{b64('src/11-plaisir.png')}">
-  {sky(36, 22, 1128, nb("Mais se priver de tout ne tient jamais longtemps. Fixe donc à l’avance une somme chaque mois pour profiter sans te justifier. ") + C("Le reste finance ton projet.", TEALD), fs=38)}
+  {sky(36, 22, 1128, nb("Car se priver de tout ne tient jamais longtemps. Fixe donc à l’avance une somme chaque mois pour profiter sans te justifier. ") + C("Le reste financera ton projet.", TEALD), fs=38)}
   {tag(1030, 785, "Budget plaisir · fixe", bg=OR, fs=27, rot=-3, center=True)}
  </div>""", pad="46px 46px 60px")
 
@@ -143,15 +143,15 @@ S16 = wrap(CREAM, f"""{step(4, "Refais ton calcul chaque mois de janvier", fs=52
  <div class="fr"><img class="bg" src="{b64('src/12-janvier.png')}">
   {sky(330, 24, 840, nb("Pour vérifier que ta méthode fonctionne, note ce montant une fois par an, à date fixe. ") + C("C’est lui, pas la voiture de ton collègue, qui mesure ton avancée.", ORD), fs=38)}
   {lab(875, 352, "JANVIER", fs=34, color=ORD)}
-  {lab(498, 834, "Patrimoine net", fs=16, rot=-5, color=TEAL)}
+  {lab(515, 832, "Patrimoine net", fs=15, rot=-6, color=TEAL)}
  </div>""", pad="46px 46px 60px")
 
 # ---------- 17 · conclusion ----------
-S17 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu fais dès ce soir", c="#fff", fs=64, mb=34)}
+S17 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu dois faire ce soir", c="#fff", fs=64, mb=34)}
  <div class="fr"><img class="bg" src="{b64('src/13-chute.png')}">
-  {sky(470, 40, 700, nb("Prends 15 minutes. Fais ton calcul, ") + C("puis note la date pour dans un an.", ORD), fs=46)}
+  {sky(470, 40, 700, nb("Prends 15 minutes pour faire ton calcul. ") + C("Puis note dans ton agenda de le refaire l’an&nbsp;prochain.", ORD), fs=46)}
  </div>
- <div class="h" style="margin-top:50px;text-align:center;font-size:56px;line-height:1.2;color:#fff">{nb("L’air riche, ça se voit sur le parking.")}</div>
+ <div class="h" style="margin-top:50px;text-align:center;font-size:56px;line-height:1.2;color:#fff">{nb("Avoir l’air riche, ça se voit sur le parking.")}</div>
  <div class="h" style="margin-top:14px;text-align:center;font-size:56px;line-height:1.2;color:{PEACH}">{nb("Être riche, ça ne fait pas de bruit.")}</div>""", pad="46px 46px 64px")
 
 # ---------- 18 · MENTORAT ----------
