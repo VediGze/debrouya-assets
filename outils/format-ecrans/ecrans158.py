@@ -39,7 +39,7 @@ ed.vignette("src/08-document.png", (0, 100, 760, 860), "v3")
 SB = programme(ed, ["Pourquoi c’est toi qui paies", "Combien ça te coûte", "Ta méthode en 4 étapes, avant ton offre"])
 
 TEM = "J’ai reçu mon offre de prêt et je l’ai transmise au notaire. Il rédige l’acte de vente définitif. Si tout va bien, nous devrions signer chez le notaire avant la fin de l’année."
-STEM = f"""<div id="c" style="width:1200px;height:1690px;position:relative;background:url({b64('/home/claude/debrouya-assets/160/ecrans/00c-temoignage.jpg')}) 0 0/1200px 1690px">
+STEM = f"""<div id="c" style="width:1200px;height:1690px;position:relative;background:url({b64('/home/claude/debrouya-assets/commun/00c-temoignage-gabarit.jpg')}) 0 0/1200px 1690px">
  <div style="position:absolute;left:30px;top:100px;width:1140px;height:240px;background:{PEACH}"></div>
  <div class="h" style="position:absolute;left:46px;top:112px;width:1100px;font-size:66px;line-height:1.12">Merci Bernard pour ton témoignage&nbsp;! C’est un plaisir de t’avoir avec nous.</div>
  <div style="position:absolute;left:779px;top:622px;width:2px;height:78px;background:rgb(203,207,212)"></div><div style="position:absolute;left:781px;top:622px;width:10px;height:78px;background:rgb(33,42,49)"></div>

@@ -18,6 +18,29 @@ FIXE_TEM = "Le témoignage de la semaine. Merci pour ton témoignage ! C’est u
 FIXE_MENT = "Tu veux être accompagné ? 1, on regarde ta situation. 2, on définit ta stratégie. 3, on crée ton plan d’action sur mesure. Et surtout, on avance ensemble. Intéressé ? Réponds simplement à ce mail avec ce mot, MENTORAT. Et je te recontacterai pour en discuter. Aucun engagement. Juste une conversation. C’était Will. "
 
 ED = {
+ "160": dict(
+  titre="Journal Débrouya #160",
+  pre="L’agent annonce 780 €, le bail est signé à 680 €. Voici comment trouver le vrai loyer avant ton offre.",
+  ordre=["01-accroche", "00-bienvenue", "BTN_SUB", "00a-reseaux", "BTN_RES", "00b-programme", "00c-temoignage", "03-chute", "04-promis-signe", "05-compare",
+         "06-etape1", "07-etape2", "08-etape3", "09-etape4", "10-robert", "11-calcul", "12-negociation", "13-mentorat"],
+  alt={
+   "01-accroche": "L’agent te dit « Celui-là, il se loue 780 € sans problème ! ». 3 mois après ton achat, bail signé à 680 € par mois. Ce loyer-là n’a jamais existé. Voici comment trouver le vrai.",
+   "00-bienvenue": "Will te dit « Joyeux Nwèl, la famille ! ». Et bienvenue aux 107 nouveaux abonnés qui nous ont rejoints depuis la dernière édition ! Et si le contenu te plaît, partage-le, c’est comme ça que la communauté grandit.",
+   "00a-reseaux": FIXE_RES,
+   "00b-programme": "Au programme aujourd’hui. 1, ce que te coûte un loyer gonflé. 2, le loyer, c’est ton locataire qui le fixe. 3, ta méthode en 4 étapes pour trouver ton vrai loyer. 4, l’exemple chiffré, pour que ce soit clair.",
+   "00c-temoignage": "Le témoignage de la semaine. Merci Frantz pour ton témoignage ! C’est un plaisir de t’avoir avec nous. « Bonjour à la communauté ! En août, j’ai signé pour un immeuble en Martinique, avec un prêt de 405 000 €. Les travaux sont en cours, avec un prêt à 1 % de 81 000 €. Et en mars, j’avais déjà signé pour un appartement dans l’Hexagone, avec un prêt de 50 000 €. Là, les travaux sont terminés. » Toi aussi, envoie-nous ton témoignage en réponse à ce mail. Chaque semaine, on en partage un.",
+   "03-chute": "Partie 1. Ce que te coûte un loyer gonflé. 1, trois mois sans locataire, à 650 € de crédit et de charges, 1 950 € sortis de ta poche. 2, puis un loyer 100 € plus bas que prévu, 1 200 € de moins chaque année. 3, et c’est ton salaire qui comble le trou. Le problème ne vient pas de ton bien. Il vient du loyer que tu as cru.",
+   "04-promis-signe": "Partie 2. Le loyer, c’est ton locataire qui le fixe. Le loyer promis, c’est ce que l’agent t’annonce. Le loyer signé, c’est ce que le locataire accepte de payer.",
+   "05-compare": "Ton locataire ne connaît pas ton crédit. Il compare ton logement aux autres annonces du même coin, au même moment : des T2 à 680 €, 720 €, 750 € et 790 €. Donc la vraie question, c’est combien un locataire paiera ici et maintenant. Et ça se vérifie avant ton offre.",
+   "06-etape1": "Partie 3. Ta méthode en 4 étapes pour trouver ton vrai loyer. Étape 1, relève 5 à 10 annonces vraiment comparables. Pour chaque annonce, note la commune et le quartier, le nombre de pièces et la surface, vide ou meublé, le loyer avec ou sans charges, la date de mise en ligne. Sinon, tu compares ton T2 vide à un T2 meublé, et tu peux te tromper de 100 € par mois.",
+   "07-etape2": "Étape 2, regarde lesquelles restent en ligne. Trois semaines plus tard, l’annonce du T2 vide à 680 € est partie en 1 semaine. Celle du T2 vide à 790 € est toujours en ligne. Une annonce qui part vite est sans doute au bon prix. Celle qui reste est sans doute trop chère.",
+   "08-etape3": "Étape 3, vérifie avec la carte officielle et deux agences. Le ministère du Logement publie chaque année avec l’ANIL une carte des loyers par commune, Guadeloupe et Martinique comprises. C’est un repère tiré des annonces, charges comprises, pas un loyer signé. Pour confirmer, appelle deux agences de location du quartier. « À quel loyer je peux louer ce T2 ? Et en combien de temps il sera loué ? » Car leur métier, c’est de trouver des locataires, pas de vendre des appartements.",
+   "09-etape4": "Étape 4, refais ton calcul avec le loyer prudent. Les annonces parties vite vont de 680 € à 720 €. Tu gardes le plus bas par prudence, 680 €. Compte 11 mois loués sur 12, pour prévoir un mois vide entre deux locataires. Puis compare ces 11 loyers à ce que le bien te coûte sur l’année.",
+   "10-robert": "Partie 4. L’exemple chiffré, pour que ce soit clair. Ton T2 est au Robert, en Martinique. Il te coûte 650 € par mois (500 € de crédit et 150 € de charges, taxe foncière, assurance), soit 7 800 € par an. Exemple fictif aux chiffres ronds, pas des prix de marché.",
+   "11-calcul": "Avec le loyer de l’agent, 780 € fois 12 mois, 9 360 €, moins ce que coûte le bien, 7 800 €. Il reste 1 560 € sur l’année. Avec le vrai loyer et 1 mois vide, 680 € fois 11 mois, 7 480 €, moins 7 800 €. Il manque 320 € sur l’année.",
+   "12-negociation": "Mais si tu fais ce calcul avant ton offre, tu peux négocier le prix. Au prix affiché, moins 320 € par an, payés par ton salaire. Sur 20 ans de crédit, 6 400 €. Au prix négocié, prix baissé de 8 %, le crédit passe de 500 € à 460 € (610 € tout compris), soit plus 160 € par an, mois vide compris. Et si le vendeur refuse, tu passes au bien suivant. Bref, le loyer promis fait rêver. Le loyer du quartier, lui, te dit si tu peux acheter.",
+   "13-mentorat": FIXE_MENT + "Ciao, et joyeux Nwèl !",
+  }),
  "158": dict(
   titre="Journal Débrouya #158",
   pre="Des travaux votés avant ton achat ? C’est toi qui recevras la facture. Voici où regarder avant ton offre.",
