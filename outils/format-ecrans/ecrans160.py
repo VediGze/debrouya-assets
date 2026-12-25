@@ -1,4 +1,4 @@
-"""#160 « Le loyer qu'on t'a promis n'existe pas » : format écrans. Finalisée le 25/12 (107 abonnés, témoignage Frantz,
+"""#160 « Un loyer presque parfait » : format écrans. Finalisée le 25/12 (107 abonnés, témoignage Frantz,
 plus aucun texte sur un objet dessiné, répétitions retirées, export 1000 px). Mail : mail_ecrans.py 160."""
 import asyncio, base64, os
 from PIL import Image
