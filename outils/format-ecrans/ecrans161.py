@@ -147,4 +147,4 @@ SCREENS = [("01-accroche", S01), ("00-bienvenue", SA), ("00a-reseaux", RESEAUX),
 if __name__ == "__main__":
     only = sys.argv[1:] or None
     asyncio.run(render(ed, SCREENS, only)); export(ed, SCREENS, only)
-    shutil.copy("/home/claude/debrouya-assets/160/ecrans/00c-temoignage.jpg", f"{ed.O}/00c-temoignage.jpg")
+    shutil.copy("/home/claude/debrouya-assets/commun/00c-temoignage-gabarit.jpg", f"{ed.O}/00c-temoignage.jpg")

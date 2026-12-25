@@ -1,6 +1,7 @@
 # Format écrans — scripts de fabrication (depuis le 09/12/2026)
 
-Gabarits validés par Steny : `ecrans159.py` + `mail159.py` (#159), `ecrans160.py` + `mail160.py` (#160).
+Gabarits validés par Steny : `ecrans159.py` + `mail159.py` (#159), `ecrans160.py` (#160, mail fait par `mail_ecrans.py 160` depuis le 25/12).
+Gabarit témoignage à trous des #161 à #164 : `commun/00c-temoignage-gabarit.jpg` (ancien écran de la #160).
 Hors-série du 30/12/2026 : première version `hs_ecrans.py` + `hs_mail.py` ; refonte du 12/12 (23 écrans, textes corrigés, images Gemini « Série 3 ») `hs3_ecrans.py` + `hs3_mail.py` (images du Drive dans `/home/claude/hs3/src`).
 
 - `ecransNNN.py` : chaque écran est une page HTML/CSS (police Inter, palette TEAL #136D68, TEALD #0D524E,
