@@ -206,7 +206,7 @@ ED = {
    "00b-programme": "Au programme aujourd’hui. 1, ce que ta famille ne te dit pas. 2, ce que ce silence vous coûte. 3, ta méthode en 4 étapes pour parler d’argent en famille. 4, ce que tu dois faire cette semaine.",
    "00c-temoignage": FIXE_TEM,
    "06-silence": "Partie 1. Ce que ta famille ne te dit pas. À table, si tu dis que tu gagnes bien ta vie, on croit que tu te vantes. Et si tu dis que c’est dur, on croit que tu te plains. Alors chacun finit par se taire.",
-   "07-france": "Et ta famille est loin d’être la seule. Enfant, à Pointe-à-Pitre ou à Fort-de-France, tu savais combien gagnaient tes parents ? Si c’est non, tu es comme 63 % des gens interrogés. Enquête nationale Flashs pour Ymanci, 2025.",
+   "07-france": "Et ta famille est loin d’être la seule. Enfant, tu savais combien gagnaient tes parents ? Si c’est non, tu es comme 63 % des gens interrogés. Enquête nationale Flashs pour Ymanci, 2025.",
    "08-terrasse": "Mais après le repas, ton oncle te rejoint sur la terrasse. Et là, loin des autres, il se confie. « Moi, j’ai signé la première offre de ma banque, sans comparer. Je l’ai regretté. »",
    "09-cousine": "Il n’en avait jamais parlé à personne, parce qu’il avait honte. L’an dernier, ta cousine Mélissa est donc tombée dans le même piège. Et toi, tu allais les imiter. Ce que ta famille te cache, c’est rarement une fortune. C’est souvent une erreur.",
    "10-t2": "Partie 2. Ce que ce silence vous coûte. Reprenons ton T2. Pour l’acheter, tu dois emprunter 120 000 € sur 20 ans. Chaque mois, assurance comprise : 730 € avec l’offre de ta banque, 700 € avec une autre banque. L’écart : 30 €. 30 € par mois, ça paraît petit. Mais sur 20 ans, ça fait 7 200 €. Exemple fictif aux chiffres ronds.",
@@ -225,7 +225,7 @@ ED = {
   ordre=["01-accroche", "00-bienvenue", "BTN_SUB", "00a-reseaux", "BTN_RES", "00b-programme", "00c-temoignage", "06-cadastre", "07-bornage", "08-resultat", "09-demolition",
          "10-mur", "11-deux-chemins", "12-ecart", "13-etape1", "14-etape2", "15-etape3", "16-etape4", "17-chute", "18-mentorat"],
   alt={
-   "01-accroche": "Samedi matin, au Moule, en Guadeloupe. Ton mur de clôture est fini, sur le terrain où tu vas construire un logement à louer. Et ton voisin arrive, furieux. « Touche pas à mon terrain ! Ton mur est chez moi. » Pourtant, sur le plan du cadastre, le mur est bien chez toi. Qui de vous deux a raison ?",
+   "01-accroche": "Tu veux construire un logement à louer sur ton terrain. Tu viens juste de finir le mur de clôture. Et là, ton voisin arrive, furieux. « Ton mur est chez moi ! » Pourtant, sur le plan du cadastre, le mur est bien chez toi. Qui de vous deux a raison ?",
    "00-bienvenue": "Will te dit « Salut la famille ! ». " + FIXE_BIENV,
    "00a-reseaux": FIXE_RES,
    "00b-programme": "Au programme aujourd’hui. 1, qui de vous deux a raison ? 2, ce que coûtent 20 centimètres. 3, ta méthode en 4 étapes pour connaître tes vraies limites. 4, ce que tu dois faire cette semaine.",

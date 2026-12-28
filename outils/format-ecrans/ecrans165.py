@@ -46,7 +46,7 @@ S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Ce que ta famille ne te dit pa
 def perso(c): return f'<svg viewBox="0 0 40 52" width="74" height="96" style="display:block"><circle cx="20" cy="13" r="10" fill="{c}" stroke="{INK}" stroke-width="3"/><path d="M4 50 V42 Q4 27 20 27 Q36 27 36 42 V50 Z" fill="{c}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/></svg>'
 FOULE = "".join(perso(OR if i < 63 else "#fff") for i in range(100))
 S07 = wrap(MINT, f"""
- {lead(nb("Et ta famille est loin d’être la seule. ") + C("Enfant, à Pointe-à-Pitre ou à Fort-de-France, tu savais combien gagnaient tes parents ?"), fs=50)}
+ {lead(nb("Et ta famille est loin d’être la seule.") + "<br>" + C("Enfant, tu savais combien gagnaient tes parents ?"), fs=50)}
  <div class="fr" style="background:{SKY};padding:34px 40px"><div style="display:grid;grid-template-columns:repeat(20,1fr);justify-items:center;row-gap:20px">{FOULE.replace('width="74" height="96"', 'width="46" height="60"')}</div>
   <div style="display:flex;justify-content:center;gap:60px;margin-top:34px;font-weight:800;font-size:36px"><span style="display:flex;align-items:center;gap:14px"><i style="width:34px;height:34px;border-radius:50%;background:{OR};border:4px solid {INK}"></i>Ne savaient pas</span><span style="display:flex;align-items:center;gap:14px"><i style="width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid {INK}"></i>Les autres</span></div></div>
  {after(nb("Si c’est non, tu es comme 63 % des gens interrogés."), fs=54)}

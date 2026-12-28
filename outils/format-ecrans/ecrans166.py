@@ -26,8 +26,8 @@ FICTIF = f'<div style="margin-top:26px;font-size:32px;font-weight:600;color:{GRI
 # ---------- 01 · accroche ----------
 S01 = wrap(TEAL, f"""
  <div class="kick" style="color:{PEACH};text-align:center;margin-bottom:24px">LE JOURNAL DÉBROUYA · #166</div>
- <div class="h" style="color:#fff;font-size:52px;text-align:center;margin-bottom:34px;line-height:1.18">{nb("Samedi matin, au Moule, en Guadeloupe.")}<br>{nb("Ton mur de clôture est fini, sur le terrain où tu vas construire un logement à louer.")}<br><span style="color:{PEACH}">{nb("Et ton voisin arrive, furieux.")}</span></div>
- {pic('src/01-voisin.png', bubble(50, 60, 760, "« Touche pas à mon terrain !<br>Ton mur est chez moi. »", fs=44, tail=P(215)))}
+ <div class="h" style="color:#fff;font-size:52px;text-align:center;margin-bottom:34px;line-height:1.18">{nb("Tu veux construire un logement à louer sur ton terrain.")}<br>{nb("Tu viens juste de finir le mur de clôture.")}<br><span style="color:{PEACH}">{nb("Et là, ton voisin arrive, furieux.")}</span></div>
+ {pic('src/01-voisin.png', bubble(50, 120, 500, nb("« Ton mur est chez moi ! »"), fs=56, tail=P(215)))}
  <div class="h" style="margin-top:44px;text-align:center;font-size:50px;line-height:1.2;color:#fff">{nb("Pourtant, sur le plan du cadastre,<br>le mur est bien chez toi.")}</div>
  <div class="h" style="margin-top:24px;text-align:center;font-size:74px;color:{PEACH}">{nb("Qui de vous deux a raison ?")}</div>""", pad="44px 46px 60px")
 
