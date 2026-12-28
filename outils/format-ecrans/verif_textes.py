@@ -17,7 +17,7 @@ JS = """() => {
     if(e.classList.contains('fr')){fr=e;break;}
     if(cs.backgroundColor!=='rgba(0, 0, 0, 0)' || e.classList.contains('cap')) own=true; e=e.parentElement; }
   if(!fr || own) continue;
-  const img=fr.querySelector('img.bg'); const ir=img.getBoundingClientRect();
+  const img=fr.querySelector('img.bg'); if(!img) continue; const ir=img.getBoundingClientRect();
   const r=document.createRange(); r.selectNodeContents(n);
   for(const b of r.getClientRects()) out.push({t:n.textContent.trim().slice(0,40), src:img.src.slice(0,60), k:img.naturalWidth/ir.width,
      x:b.left-ir.left, y:b.top-ir.top, w:b.width, h:b.height, iw:ir.width, rx:b.left-c.getBoundingClientRect().left, ry:b.top-c.getBoundingClientRect().top});

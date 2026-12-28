@@ -113,7 +113,7 @@ def mentorat(ed, src, will_pose, adieu, ext_top=700, sky=(205, 225, 228), will_w
     H = m.height + ext_top
     e = Image.new("RGB", (1200, H), sky); e.paste(m, (0, ext_top))
     # fondu du raccord : dégradé de la couleur unie vers le haut de l'image
-    top = m.crop((0, 0, 1200, 1)).resize((1200, 1))
+    top = m.crop((0, 0, 1200, 1)).resize((12, 1), Image.BOX).resize((1200, 1), Image.BICUBIC)  # lissé : sinon le grain de la 1re ligne fait des rayures verticales
     for y in range(ext_top):
         a = y / ext_top
         row = Image.blend(Image.new("RGB", (1200, 1), sky), top, a)
@@ -122,7 +122,7 @@ def mentorat(ed, src, will_pose, adieu, ext_top=700, sky=(205, 225, 228), will_w
     TEMPS = ["On regarde ta situation.", "On définit ta stratégie.", "On crée ton plan d’action sur mesure."]
     temps = "".join(f'<div class="cap" style="display:flex;gap:22px;align-items:center;font-size:46px;padding:20px 26px;margin-bottom:24px;box-shadow:8px 8px 0 {INK}"><div style="flex:none;width:72px;height:72px;border-radius:50%;background:{OR};border:5px solid {INK};font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center">{k}</div>{t}</div>' for k, t in enumerate(TEMPS, 1))
     bt = bubble_top if bubble_top is not None else H - 820
-    return f"""<div id="c" style="width:1200px;height:{H}px;position:relative;overflow:hidden">
+    return f"""<div id="c" style="width:1200px;height:{H}px;position:relative;overflow:hidden;text-wrap:balance">
  <img src="{ed.b64(f'{ed.W}/mentorat-ext.jpg')}" style="display:block;width:1200px">
  <div style="position:absolute;left:46px;right:46px;top:60px">
   <div class="cap" style="display:inline-block;font-size:64px;background:{OR}">Tu veux être accompagné&nbsp;?</div>
@@ -148,7 +148,7 @@ def export(ed, screens, only=None, q=None):
     q = q or {}
     for n, _ in screens:
         if only and n not in only: continue
-        im = Image.open(f"{ed.W}/{n}.png").convert("RGB")
+        im = Image.open(f"{ed.W}/{n}.png").convert("RGB"); im = im.crop((0, 0, im.width, im.height - 2))  # hauteur fractionnaire : sans ça, filet clair en bas
         im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)  # 1000 px : net sur téléphone, ~30 % plus léger (Steny, 14/12)
         qq = q.get(n, 72); im.save(f"{ed.O}/{n}.jpg", quality=qq, optimize=True, progressive=True)
         while os.path.getsize(f"{ed.O}/{n}.jpg") > 290_000 and qq > 55:
