@@ -1,6 +1,6 @@
 """#161 (ven. 01/01/2027) « Ce placement trop beau pour être vrai » : écrans fixes.
 Montée le 14/12, reprise le 28/12 : entonnoir (piège, coût, méthode, bien à louer), textes sur fond blanc,
-29 abonnés, témoignage Christelle. Images Gemini : Drive « 161 / 3 - Images Gemini » (+ temoignage.png de la #160).
+29 abonnés, témoignage Christelle. Images Gemini : Drive « 161 / 3 - Images Gemini ».
 Usage : python3 ecrans161.py [noms d'écrans…]"""
 import asyncio, sys
 sys.path.insert(0, "/home/claude/debrouya-assets/outils/format-ecrans")
@@ -40,24 +40,16 @@ ed.vignette("src/08-verif.png", (180, 150, 720, 690), "v3"); ed.vignette("src/13
 SB = programme(ed, ["Où est le piège ?", "Ce que ce message a coûté à Gérald",
                     "Ta méthode en 4 étapes pour protéger ton épargne", "Le même argent, dans un bien à louer"])
 
-# ---------- C · témoignage (montage de la #160 : téléphone sans texte, message dans une bulle) ----------
-TEMO = ["Bonjour, moi ça va. J’ai eu un retour de la banque, et après 5 mois d’attente, mon prêt a été accordé.",
+# ---------- C · témoignage (sans téléphone, demande de Steny du 28/12 : le message seul, en grand) ----------
+TEMO = ["Bonjour, moi ça va. J’ai eu un retour de la banque, et après 5 mois d’attente, " + C("mon prêt a été accordé.", TEAL),
         "Je suis en période de rétractation, et l’agent immobilier essaie de faire les signatures avec le notaire."]
-barre = lambda w, m=0, bg=MINT, al="flex-start": f'<div style="align-self:{al};width:{w}%;height:{54 + m}px;border-radius:18px;background:{bg}"></div>'
-SC = f"""<div id="c" style="width:1200px;background:{PEACH};padding:60px 46px 70px">
+SC = f"""<div id="c" style="width:1200px;background:{PEACH};padding:60px 46px 70px;text-wrap:balance">
  {kicker("LE TÉMOIGNAGE DE LA SEMAINE", ORD)}
  <div class="h" style="font-size:66px;margin-bottom:44px">Merci Christelle pour ton témoignage&nbsp;! C’est un plaisir de t’avoir avec nous.</div>
- <div style="display:flex;gap:56px;align-items:center;margin-right:12px">
-  <div style="flex:none;position:relative;width:450px;height:860px;border:7px solid {INK};border-radius:30px;overflow:hidden">
-   <img src="{b64('src/temoignage.png')}" style="position:absolute;left:-322px;top:-116px;width:1140px">
-   <div style="position:absolute;left:83px;top:69px;width:331px;height:726px;padding:44px 22px;display:flex;flex-direction:column;gap:22px">
-    {barre(86, 90)}{barre(70, 20)}{barre(90, 110)}{barre(56, 0, PEACH, "flex-end")}{barre(64, 10, PEACH, "flex-end")}</div>
-  </div>
-  <div class="cap" style="flex:1;position:relative;padding:38px 36px 34px;font-size:46px;font-weight:700;line-height:1.28">{tail_left(150)}
-   {"".join(f'<div style="margin-bottom:28px">{nb(t)}</div>' for t in TEMO)}
-   <div style="font-weight:900;font-size:50px;color:{TEAL}">Christelle</div>
-  </div>
+ <div class="cap" style="position:relative;padding:44px 48px 46px;font-size:54px;font-weight:700;line-height:1.3;text-wrap:pretty">
+  {"".join(f'<div style="margin-top:{34 if k else 0}px">{nb(t)}</div>' for k, t in enumerate(TEMO))}{tail_down(90)}
  </div>
+ <div style="margin:62px 0 0 70px;font-weight:900;font-size:58px;color:{TEAL}">Christelle</div>
  <div class="h" style="margin-top:56px;text-align:center;font-size:52px;line-height:1.2">Toi aussi, envoie-nous ton témoignage en réponse à ce mail. <span style="color:{ORD}">Chaque semaine, on en partage un&nbsp;❤️</span></div>
 </div>"""
 
