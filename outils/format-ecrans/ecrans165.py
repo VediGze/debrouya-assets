@@ -26,7 +26,7 @@ FICTIF = f'<div style="margin-top:26px;font-size:32px;font-weight:600;color:{GRI
 # ---------- 01 · accroche ----------
 S01 = wrap(TEAL, f"""
  <div class="kick" style="color:{PEACH};text-align:center;margin-bottom:24px">LE JOURNAL DÉBROUYA · #165</div>
- <div class="h" style="color:#fff;font-size:52px;text-align:center;margin-bottom:34px;line-height:1.18">{nb("Dimanche midi, chez ta mère.")}<br>{nb("Ta banque vient de t’envoyer son offre de crédit pour un T2 à louer.")}<br><span style="color:{PEACH}">{nb("Alors tu demandes conseil à ton oncle.")}</span></div>
+ <div class="h" style="color:#fff;font-size:50px;text-align:center;margin-bottom:34px;line-height:1.18">{nb("Dimanche midi, chez ta mère.")}<br>{nb("Tu veux acheter un T2 pour")}<br>{nb("le mettre en location, et ta banque")}<br>{nb("vient de t’envoyer son offre de crédit.")}<br><span style="color:{PEACH}">{nb("Alors tu demandes conseil à ton oncle.")}</span></div>
  {pic('src/01-table.png', bubble(28, 180, 405, "« Et toi, tonton,<br>ton crédit,<br>tu l’avais négocié<br>comment ? »", fs=36, tail=P(150), hpad=14) + bubble(462, 300, 540, "« On ne parle pas d’argent à table. »", fs=42, tail=6))}
  <div class="h" style="margin-top:46px;text-align:center;font-size:76px;color:{PEACH}">Qu’est-ce que ta famille<br>{nb("ne te dit pas ?")}</div>""", pad="44px 46px 60px")
 
@@ -39,17 +39,18 @@ SB = programme(ed, ["Ce que ta famille ne te dit pas", "Ce que ce silence vous c
 
 # ---------- 06 · partie 1 ----------
 S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Ce que ta famille ne te dit pas", fs=66, mb=34)}
- {pic('src/02-silence.png', sky(215, 118, 950, nb("Chez ta mère, ce silence n’a rien de méchant. Si tu dis que tu gagnes bien ta vie, on croit que tu te vantes. Si tu dis que c’est dur, on croit que tu te plains."), fs=39))}
+ {pic('src/02-silence.png', bubble(35, 34, 1118, "À table, si tu dis que tu gagnes bien ta vie,<br>on croit que tu te vantes.<br>Et si tu dis que c’est dur, on croit que tu te plains.", fs=39, hpad=16))}
  {after(nb("Alors chacun finit par se taire."), fs=58, c=ORD)}""", pad="46px 46px 60px")
 
 # ---------- 07 · 63 personnes sur 100 ----------
 def perso(c): return f'<svg viewBox="0 0 40 52" width="74" height="96" style="display:block"><circle cx="20" cy="13" r="10" fill="{c}" stroke="{INK}" stroke-width="3"/><path d="M4 50 V42 Q4 27 20 27 Q36 27 36 42 V50 Z" fill="{c}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/></svg>'
 FOULE = "".join(perso(OR if i < 63 else "#fff") for i in range(100))
 S07 = wrap(MINT, f"""
- {lead(nb("Et ta famille est loin d’être la seule. En France, 63 % des gens ne savaient pas, enfants, combien gagnaient leurs parents."), fs=50)}
+ {lead(nb("Et ta famille est loin d’être la seule. ") + C("Enfant, à Pointe-à-Pitre ou à Fort-de-France, tu savais combien gagnaient tes parents ?"), fs=50)}
  <div class="fr" style="background:{SKY};padding:34px 40px"><div style="display:grid;grid-template-columns:repeat(20,1fr);justify-items:center;row-gap:20px">{FOULE.replace('width="74" height="96"', 'width="46" height="60"')}</div>
   <div style="display:flex;justify-content:center;gap:60px;margin-top:34px;font-weight:800;font-size:36px"><span style="display:flex;align-items:center;gap:14px"><i style="width:34px;height:34px;border-radius:50%;background:{OR};border:4px solid {INK}"></i>Ne savaient pas</span><span style="display:flex;align-items:center;gap:14px"><i style="width:34px;height:34px;border-radius:50%;background:#fff;border:4px solid {INK}"></i>Les autres</span></div></div>
- <div style="margin-top:26px;font-size:32px;font-weight:600;color:{GRIS};text-align:center">(Enquête Flashs pour Ymanci, 2025.)</div>""", pad="56px 46px 50px")
+ {after(nb("Si c’est non, tu es comme 63 % des gens interrogés."), fs=54)}
+ <div style="margin-top:22px;font-size:32px;font-weight:600;color:{GRIS};text-align:center">(Enquête nationale Flashs pour Ymanci, 2025.)</div>""", pad="56px 46px 50px")
 
 # ---------- 08 · la terrasse ----------
 S08 = wrap(CREAM, f"""
@@ -59,7 +60,7 @@ S08 = wrap(CREAM, f"""
 # ---------- 09 · la cousine ----------
 S09 = wrap(TEALD, f"""
  {lead(nb("Il n’en avait jamais parlé à personne, parce qu’il avait honte."), fs=52, c="#fff")}
- {pic('src/04-cousine.png', sky(40, 40, 710, nb("Résultat, l’an dernier, ta cousine Mélissa est tombée dans le même piège. ") + C("Et toi, tu allais les imiter."), fs=44))}
+ {pic('src/04-cousine.png', bubble(28, 16, 1132, nb("L’an dernier, ta cousine Mélissa est donc tombée") + "<br>" + nb("dans le même piège. ") + C("Et toi, tu allais les imiter."), fs=39, vpad=14, hpad=16))}
  {after(nb("Ce que ta famille te cache, c’est rarement une fortune."), fs=50, c="#fff")}
  {after(nb("C’est souvent une erreur."), fs=68, mt=16, c=PEACH)}""", pad="56px 46px 64px")
 
@@ -98,16 +99,16 @@ S14 = wrap(CREAM, f"""{step(2, "Raconte d’abord ton histoire", fs=56)}
 # ---------- 15 · étape 3 ----------
 S15 = wrap(MINT, f"""{step(3, "Demande une leçon, pas un montant", fs=56)}
  {lead(nb("Combien ton oncle gagne, ça ne regarde que lui. ") + C("Mais ce qu’il a appris peut te servir."), fs=46)}
- {pic('src/10-lecon.png', at(795, 34, f'<div class="h" style="font-size:36px;line-height:1.15;margin-bottom:22px">Trois questions à lui poser&nbsp;:</div>' + arr_s(["Si c’était<br>à refaire, tu<br>changerais quoi ?", "Qu’est-ce que<br>personne ne<br>t’avait expliqué ?", "Qu’est-ce que<br>tu aurais dû<br>demander à<br>la banque ?"], fs=33), w=395))}""", pad="56px 46px 60px")
+ {pic('src/10-lecon.png', at(762, 24, f'<div class="cap" style="padding:20px 14px 6px 20px;margin-right:0"><div class="h" style="font-size:35px;line-height:1.15;margin-bottom:22px">Trois questions à lui poser&nbsp;:</div>' + arr_s(["Si c’était<br>à refaire, tu<br>changerais quoi ?", "Qu’est-ce que<br>personne ne<br>t’avait expliqué ?", "Qu’est-ce que<br>tu aurais dû<br>demander à<br>la banque ?"], fs=33) + "</div>", w=418))}""", pad="56px 46px 60px")
 
 # ---------- 16 · étape 4 ----------
 S16 = wrap(CREAM, f"""{step(4, "Vérifie le conseil, puis transmets-le", fs=56)}
- {pic('src/11-transmettre.png', sky(120, 40, 960, nb("Car les taux et les règles changent. Même donné avec le cœur, un conseil peut être dépassé. ") + C("Contrôle-le sur un site officiel ou auprès d’un professionnel."), fs=42, extra="text-align:center"))}
+ {pic('src/11-transmettre.png', bubble(35, 26, 1118, nb("Car les taux et les règles changent. Même donné avec le cœur, un conseil peut être dépassé. ") + C("Contrôle-le sur un site officiel ou auprès d’un professionnel."), fs=39, vpad=18, hpad=16))}
  {over_bot(nb("Et s’il est toujours bon, passe-le à ton tour à un petit frère, à une nièce ou à tes enfants."))}""", pad="56px 46px 60px")
 
 # ---------- 17 · conclusion ----------
 S17 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu dois faire cette semaine", c="#fff", fs=62, mb=34)}
- {pic('src/12-chute.png', sky(40, 30, 1120, nb("Appelle quelqu’un de ta famille qui a déjà acheté un bien. ") + "Raconte-lui ton projet, puis demande-lui ce qu’il ferait autrement aujourd’hui.", fs=43, extra="text-align:center"))}
+ {pic('src/12-chute.png', bubble(35, 28, 1118, "Appelle quelqu’un de ta famille qui a déjà acheté<br>un bien. Raconte-lui ton projet, puis demande-lui<br>ce qu’il ferait autrement aujourd’hui.", fs=40, vpad=20, hpad=16))}
  {after("Une erreur qu’on cache,<br>toute la famille la paie.", fs=54, c="#fff", mt=50)}
  {after("Une erreur qu’on raconte,<br>toute la famille y gagne.", fs=62, mt=24, c=PEACH)}""", pad="46px 46px 64px")
 

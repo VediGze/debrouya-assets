@@ -40,7 +40,7 @@ SB = programme(ed, ["Qui de vous deux a raison ?", "Ce que coûtent 20 centimèt
 
 # ---------- 06 · partie 1 ----------
 S06 = wrap(CREAM, f"""{kicker("PARTIE 1")}{title("Qui de vous deux a raison ?", fs=68, mb=34)}
- {pic('src/02-cadastre-mur-neuf.png', sky(40, 34, 1120, nb("Avec ton plan, impossible de le savoir. Le cadastre sert à calculer les impôts."), fs=46, extra="text-align:center")
+ {pic('src/02-cadastre-mur-neuf.png', bubble(130, 28, 930, "Avec ton plan, impossible de le savoir.<br>Le cadastre sert à calculer les impôts.", fs=42, vpad=18, hpad=16)
    + tag(215, 330, "Chez toi ?", bg=OR, fs=32, rot=-3, center=True) + tag(1000, 330, "Chez lui ?", bg=OR, fs=32, rot=3, center=True))}
  {over_bot(nb("Il montre à peu près la forme de ton terrain. ") + C("Mais il ne fixe pas ses limites."), fs=44)}""", pad="46px 46px 60px")
 
@@ -68,7 +68,7 @@ S09 = wrap(TEALD, f"""
 
 # ---------- 10 · partie 2 ----------
 S10 = wrap(CREAM, f"""{kicker("PARTIE 2")}{title("Ce que coûtent 20 centimètres", fs=66, mb=34)}
- {pic('src/05-mur.png', sky(40, 40, 1120, nb("Ton mur t’a coûté 6 000 €. ") + C("Maintenant, tu dois le démolir, puis le reconstruire au bon endroit."), fs=50, extra="text-align:center"))}
+ {pic('src/05-mur.png', bubble(110, 34, 970, nb("Ton mur t’a coûté 6 000 €. ") + "<br>" + C("Maintenant, tu dois le démolir, puis le reconstruire au bon endroit."), fs=44, vpad=20, hpad=16))}
  {after(nb("Le bornage, lui, coûte 1 200 €. Comme les voisins partagent en général les frais, ta part est de 600 €."), fs=48)}
  {FICTIF}""")
 
@@ -92,7 +92,7 @@ S12 = wrap(CREAM, f"""
 S13 = wrap(MINT, f"""{kicker("PARTIE 3", TEALD)}{title("Ta méthode en 4 étapes pour connaître tes vraies limites", fs=58, mb=34)}
  {step(1, "Cherche si un bornage existe déjà", fs=54)}
  {lead(nb("Car s’il a déjà été fait, tu n’as pas à en payer un deuxième."), fs=46)}
- {pic('src/08-chercher.png', at(715, 46, f'<div class="h" style="font-size:44px;line-height:1.15;margin-bottom:26px">Où chercher&nbsp;:</div>' + arr_s(["Dans ton acte de propriété et ses annexes", "Auprès de ton notaire", "Sur geofoncier.fr, le site des géomètres-experts"], fs=38), w=450))}""", pad="56px 46px 60px")
+ {pic('src/08-chercher.png', at(690, 28, f'<div class="cap" style="padding:22px 14px 8px 22px;margin-right:0"><div class="h" style="font-size:42px;line-height:1.15;margin-bottom:22px">Où chercher&nbsp;:</div>' + arr_s(["Dans ton acte de propriété et ses annexes", "Auprès de ton notaire", "Sur geofoncier.fr, le site des géomètres-experts"], fs=36) + "</div>", w=486))}""", pad="56px 46px 60px")
 
 # ---------- 14 · étape 2 ----------
 Image.open(f"{ed.D}/src/09-promesse.png").crop((0, 140, 1200, 900)).save(f"{ed.W}/09-crop.png")
@@ -103,18 +103,19 @@ S14 = wrap(CREAM, f"""{step(2, "Avant d’acheter, lis la promesse de vente", fs
 
 # ---------- 15 · étape 3 ----------
 S15 = wrap(MINT, f"""{step(3, "Fais borner avant de construire", fs=56)}
- {pic('src/10-borner.png', sky(40, 32, 1120, nb("Seul un géomètre-expert peut le faire. Compte en général entre 500 et 2 000 €, selon le terrain."), fs=44, extra="text-align:center"))}
+ {pic('src/10-borner.png', bubble(45, 14, 1100, nb("Seul un géomètre-expert peut le faire.") + "<br>" + nb("Compte entre 500 et 2 000 €, selon le terrain."), fs=40, vpad=14, hpad=14))}
  {over_bot(nb("Et une fois le procès-verbal signé par les deux voisins, ") + C("plus personne ne peut contester la limite."), fs=44)}""", pad="56px 46px 60px")
 
 # ---------- 16 · étape 4 ----------
 S16 = wrap(CREAM, f"""{step(4, "Parle à ton voisin avant de te fâcher", fs=56)}
  {lead(nb("Propose-lui un bornage à frais partagés, de préférence par lettre recommandée."), fs=46)}
- {pic('src/11-accord.png', sky(180, 112, 800, nb("S’il refuse, fais appel à un conciliateur de justice. C’est gratuit."), fs=46, extra="text-align:center"))}
+ {pic('src/11-accord.png', bubble(110, 80, 960, nb("S’il refuse, fais appel à un conciliateur") + "<br>" + nb("de justice. C’est gratuit."), fs=42, vpad=18, hpad=16))}
  {over_bot(nb("Et si ça ne suffit pas, tu peux demander au tribunal d’imposer le bornage."), fs=44)}""", pad="56px 46px 60px")
 
 # ---------- 17 · conclusion ----------
 S17 = wrap(TEALD, f"""{kicker("PARTIE 4", PEACH)}{title("Ce que tu dois faire cette semaine", c="#fff", fs=62, mb=34)}
- {pic('src/12-chute.png', sky(40, 20, 1120, nb("Ressors ton acte de propriété et cherche le mot « bornage »."), fs=44, extra="text-align:center"))}
+ {lead(nb("Ressors ton acte de propriété et cherche le mot « bornage »."), fs=48, c="#fff")}
+ {pic('src/12-chute.png')}
  {over_bot(nb("S’il n’y est pas, demande un devis à un géomètre-expert avant de construire quoi que ce soit."), fs=44)}
  {after(nb("Un bornage, tu le paies une fois."), fs=54, c="#fff", mt=56)}
  {after(nb("Un mur mal placé,<br>tu le paies deux fois."), fs=66, mt=18, c=PEACH)}""", pad="46px 46px 64px")
